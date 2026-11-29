@@ -1,5 +1,5 @@
 ---
-tags: [orra-erp, ui-ux, refactoring-brief, procore, monday, roles]
+tags: [orra-erp, ui-ux, refactoring-brief, procore, monday, autodesk, fieldwire, roles]
 aliases: [UI-UX Design Plan, Refactoring Brief, UX Strategy, Complete Project Understanding]
 Up: [[00 Start Here]]
 ---
@@ -1165,6 +1165,9 @@ Borrow:
 
 Construction-oriented functionality presented through accessible, role-centered, and visually understandable interactions.
 
+> [!note] Refined in PART 16
+> The two-platform framing above is the coarser first pass. **PART 16 — UI/UX Design Reference Scope** below is the authoritative, more detailed version: it adds Autodesk Construction Cloud/Forma and Fieldwire as explicit references, assigns rough design-priority weights, and critiques Orra-ERP's actual current screens. Treat PART 16 as the scope for the UI/UX refactor.
+
 ### 9.3 Interface principles
 
 **A. Role-centered dashboards**
@@ -1872,6 +1875,104 @@ It should provide sufficient functionality for the company without introducing u
 
 That is the foundation of the Orra-ERP refactoring initiative.
 
+---
+
+## PART 16 — UI/UX DESIGN REFERENCE SCOPE (monday.com × Autodesk Forma × Procore × Fieldwire)
+
+> [!summary] This is the scope for the UI/UX refactor
+> Four reference platforms, not one, each addressing a different part of the problem: **monday.com** for interaction and visual dashboards, **Autodesk Construction Cloud/Forma** for project and document organization, **Procore** for construction-specific workflow structure (not its navigation density), and **Fieldwire** for site-personnel task interaction. This refines PART 9.2's two-platform framing above.
+
+### 16.1 What is actually wrong with the current interface
+
+A review of Orra-ERP's actual current Dashboard, Projects, and Documents screens found:
+
+- **Dashboard:** too much emphasis on numerical KPI cards; important actions are presented as lists rather than guided tasks; users must interpret information instead of immediately understanding what to do.
+- **Projects:** heavy dependence on tables; project information is presented as administrative data; limited visual storytelling of project progress and activities.
+- **Documents:** document records look like a database listing; limited emphasis on document categories and contextual organization; finding and understanding documents requires familiarity with the interface.
+
+These match the problems already named elsewhere in this wiki: excessive information on one screen, fragmented document organization, difficult retrieval, unnecessary interface complexity, and mixed computer familiarity among staff (§9.1 above).
+
+### 16.2 Four reference platforms, not one
+
+Do not copy any single platform entirely.
+
+| Platform | Role | Design weight |
+|---|---|---|
+| [monday.com](https://monday.com/) | User experience, navigation, visual dashboards, simplified interactions | 40% |
+| [Autodesk Construction Cloud / Forma](https://construction.autodesk.com/) | Project organization, document management, project visibility, enterprise presentation | 35% |
+| [Procore](https://www.procore.com/) | Construction-specific workflows, project lifecycle, RFIs, technical records | 25% |
+| [Fieldwire](https://www.fieldwire.com/) | Simple, task-oriented interactions for site/non-technical personnel | Additional reference (mobile/site interactions specifically) |
+
+These percentages are suggested design priorities, not measured product scores.
+
+**monday.com — primary UX reference.** Borrow: action-oriented dashboard widgets in place of numerical KPI cards, role-based workspace navigation in place of long static navigation, table/board/timeline views of the same data in place of a single static project table, visual status indicators in place of plain status labels, and My-Work/task-first navigation in place of module-first navigation.
+
+**Autodesk Construction Cloud / Forma — primary construction-management structure reference.** Borrow: a project-centered workspace where opening a project surfaces its details, client information, contract/NOA, NTP and completion documents, correspondence, and files together, instead of requiring users to search across unrelated modules; organized project document registers; a contextual project dashboard (project address, conditions, quality/safety risks, issues, RFIs, submittals) instead of unrelated numerical statistics; dedicated RFI/RFA correspondence tracking; visual issue/progress indicators; centralized project history.
+
+**Procore — construction workflow reference.** Borrow: project lifecycle organization, project-specific records, clear activity tracking, document/correspondence management, workflow status and overdue indicators. **Do not** copy Procore's full navigation structure — its layered menus and specialized terminology are exactly the complexity problem Orra-ERP needs to avoid for a mixed-literacy team (see also [[16 Platform Benchmarking (Procore, Monday, Payroll)]] §1).
+
+**Fieldwire — site-personnel interaction reference.** Borrow: task-oriented interfaces, clear responsibility assignment, checklists, photo/attachment capture, drawing access, mobile-friendly interaction, simplified status tracking. Illustrative target for a Site Personnel workspace: a greeting, a count of assigned tasks and pending reports, and four direct actions (clock in/out, submit daily report, upload site photos, view assigned tasks) — no administrative dashboard.
+
+### 16.3 Comparative assessment
+
+Qualitative design assessment, not a measured usability benchmark:
+
+| Evaluation | monday.com | Autodesk | Procore | Fieldwire |
+|---|---|---|---|---|
+| Ease of use | Excellent | Good | Moderate | Excellent |
+| Visual dashboards | Excellent | Excellent | Good | Good |
+| Document management | Good | Excellent | Excellent | Good |
+| Construction workflows | Moderate | Excellent | Excellent | Good |
+| Task-oriented UX | Excellent | Good | Good | Excellent |
+| Project visibility | Excellent | Excellent | Excellent | Good |
+| Non-technical users | Excellent | Good | Moderate | Excellent |
+
+### 16.4 Proposed navigation structure
+
+This is the concrete navigation table for §9.4 above:
+
+| Main navigation | Contents |
+|---|---|
+| My Workspace | Personalized dashboard, My Work |
+| Projects | Registry, ongoing, completed, project history |
+| Documents | Project documents, Mother Library, company files |
+| People | Employees, 201 files, consultants |
+| Operations | RFI/RFA, correspondence, requests |
+| Finance | Payroll, budgets, financial records |
+| Reports | Project and operational reports |
+| Administration | Roles, permissions, configurations, security |
+
+The final navigation must still respect this wiki's role and permission requirements ([[03 Roles and Permissions]]).
+
+### 16.5 Five UI/UX changes to prioritize
+
+1. **Replace module-first interaction with task-first interaction** — users should reach what they need to do without first knowing which module contains the function.
+2. **Create contextual project workspaces** — opening a project should reveal its records, documents, milestones, and activities together, not scattered across separate pages.
+3. **Introduce meaningful visual dashboards** — convert the existing 8 advisory signals ([[14 System Flowchart]] §9) into understandable widgets with severity, project context, and recommended action (same direction as [[16 Platform Benchmarking (Procore, Monday, Payroll)]] §2).
+4. **Simplify forms and interactions** — guided steps, sensible defaults, clear instructions, advanced options only when needed (same as §9.5.3 Progressive disclosure above).
+5. **Redesign document retrieval** — prioritize global search, project-based organization, recognizable document categories, and direct file access.
+
+### 16.6 Current vs. desired experience
+
+| Current experience | Desired experience |
+|---|---|
+| Find the module | Find the task |
+| Read a table | Understand the situation |
+| Open multiple pages | See connected information |
+| Interpret statuses | Understand what needs attention |
+| Complete complicated forms | Follow guided steps |
+| Search through records | Find information directly |
+
+### 16.7 Final recommendation and build order
+
+This is not a cosmetic UI refactor. The current interface already has a consistent visual identity — the problem is that its interaction model still resembles a conventional administrative ERP: navigate to a module, inspect a table, identify a record, figure out what to do. The target experience is a construction operations platform that happens to contain ERP functionality, not an ERP interface users must learn before they can manage construction operations.
+
+**Priority screens for the next design iteration** (in order): Owner/Admin dashboard, Project Manager workspace, Project Details, Document Vault. These establish the design language and interaction patterns the rest of the application reuses.
+
+**Suggested next step before refactoring the repository itself:** build a visual reference and UI/UX prototype specification for these four screens — combining monday.com's accessibility, Autodesk's project organization, and Procore's construction-workflow patterns — and test it with actual ORRA personnel (per §9.7–9.8 above) before committing to implementation.
+
+---
+
 ## How to use this briefing
 
 There are three particularly important things to take away from the consolidated information.
@@ -1894,6 +1995,7 @@ These are the principal sources for the work consolidated above.
 |[Procore](https://www.procore.com/)|Construction operations reference|
 |[Autodesk Construction Cloud](https://construction.autodesk.com/)|Document and project coordination reference|
 |[monday.com](https://monday.com/)|Visual work-management reference|
+|[Fieldwire](https://www.fieldwire.com/)|Site-personnel, task-first interaction reference|
 
 The primary interview source is the 61-page INTERVIEW-TRANSCRIPT-ORRA_11-11.pdf (already analyzed in [[14 Interview Integration Plan (11-11-26)]]).
 
@@ -1909,6 +2011,7 @@ This brief was written as a separate exercise and, in a few places, disagrees wi
 - **PART 1–5** (business understanding, three system areas, detailed processes) is a much more detailed restatement of what [[14 Interview Integration Plan (11-11-26)]] already covers at a summary level — treat this brief as the expanded version, not a competing source.
 - **9.5 Detailed interaction strategies** and the Procore/monday.com split are the concrete, UI-level follow-through on [[16 Platform Benchmarking (Procore, Monday, Payroll)]] — that note did the vendor research and flagged the competency-gap problem; this one turns it into interface principles.
 - **9.9 Implementation caution on advanced configuration** independently reaches the same conclusion [[16 Platform Benchmarking (Procore, Monday, Payroll)]] §2 did: configuration complexity belongs to Admin/IT, not daily-use screens.
+- **PART 16** (added 29 Nov, from a separate design-reference review) is the detailed, concrete version of PART 9.2's two-platform framing — it adds Autodesk Construction Cloud/Forma and Fieldwire as explicit references with rough design-priority weights, and grounds the recommendation in an actual critique of Orra-ERP's current Dashboard/Projects/Documents screens rather than describing the direction in the abstract.
 
 ### Already resolved — this document is stale here
 - **PART 6.2–6.3** (Admin/HR/Finance split "remains to be finalized") — it doesn't. [[06 Client-Driven Changes]] confirms Admin and HR were merged into one role on 11 Nov, with Finance kept separate. Corrected inline in §9.9 above; PART 6 below is left as written (for a record of what was uncertain at the time) but should not be treated as current.
@@ -1917,7 +2020,7 @@ This brief was written as a separate exercise and, in a few places, disagrees wi
 ### Genuinely new — not yet in the wiki, worth adding
 - **PART 7** proposes loosening several of the *mandatory* gates already built into the system (no required consultant, no required site coordinates, no required procurement initiation, payroll independent of closeout, etc. — see [[14 System Flowchart]] gates P1–P5, C1–C6). This is a real, scoped-sized decision: the current flowchart and its gates are *built*, so "make these optional" is a change request, not a clarification. Added as Open Question 26 below.
 - **PART 10** (Submittal Management, Change Event Management, Daily Site Logs, Deficiency/Punch-List, Meeting Records, Project Handover) are **not** in [[04 Flows, Forms and Screens]]'s five flows. The document itself is careful to call these "benchmark-derived opportunities, not confirmed ORRA requirements" — treat them as a backlog to validate with the client, not a build list.
-- **5.7 Mother Library**, **5.3/5.4 Employee 201 Files and Consultant Management**, and **5.10 Owner Dashboard** go into more process detail than [[14 Interview Integration Plan (11-11-26)]] did — worth folding the specifics (document checklists, expiration monitoring, the three-party San Pablo example) back into that note or [[02 Roles and Permissions]] the next time either is revised, rather than leaving them only here.
+- **5.7 Mother Library**, **5.3/5.4 Employee 201 Files and Consultant Management**, and **5.10 Owner Dashboard** go into more process detail than [[14 Interview Integration Plan (11-11-26)]] did — worth folding the specifics (document checklists, expiration monitoring, the three-party San Pablo example) back into that note or [[03 Roles and Permissions]] the next time either is revised, rather than leaving them only here.
 
 ### New open questions (added to [[08 Open Questions]] as Q26–Q27)
 26. Should the currently-built mandatory lifecycle gates (consultant required, site coordinates required, procurement initiated, etc. — [[14 System Flowchart]] §2) be loosened to conditional/optional per PART 7 of this brief, or do they stay as hard gates for the December build?

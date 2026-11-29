@@ -9,6 +9,9 @@ Up: [[00 Start Here]]
 > [!summary]
 > Three outside systems, each checked against what Orra **already has built**, not treated as a blank-slate wishlist: **Procore** validates the gated phase model in [[14 System Flowchart]] against an industry-standard construction lifecycle; **Monday.com** informs how the *existing* per-role dashboards and the 8-signal advisory engine (already in [[14 System Flowchart]] §9) should look and consolidate, not whether to build dashboards; **ADP/Gusto/QuickBooks Payroll** sharpen the *existing* HR→Finance payroll flow (§5) rather than proposing a new approval step it already has. See also [[14 Interview Integration Plan (11-11-26)]] and [[03 Roles and Permissions]].
 
+> [!note] Correlation chain
+> This note is the first of three: its findings feed directly into [[17 UI-UX Design Plan]] PART 9 and PART 16 (the four-platform design scope), which in turn feeds [[19 Design Revision Visual Templates]] (the mockup gallery; renumbered from 18 on 29 Nov to avoid colliding with [[18 UI-UX Sample Images]], a separate note). See that note's "Correlation chain" diagram for the full picture.
+
 ## 1. Procore — construction business-flow alignment
 
 ### Why a vendor model, not just the interview

@@ -7,7 +7,7 @@ aliases: [Home, MOC, Orra-ERP Map]
 > [!summary] What this vault is
 > The working notes for **Orra-ERP**, the client-use version of EasyConstruct for ORRA Construction: a secure, enterprise-ready file and project management system that can hold legal documents and run on the client's own server. Demo to the client in the first week of December 2026 (Fri 4 Dec). Refactored weekly from client interviews.
 > Sibling vault: the thesis version lives in the EasyConstruct wiki ([[02 Thesis vs Client Version]]).
-> Visual version: **[[Orra-ERP Mind Map.canvas]]**
+> Visual version: **[[Orra-ERP Mind Map.canvas]]** (now includes the research-to-design correlation chain: 14 → 14 → 16 → 17 → 18/19, not just flat siblings)
 
 ## Notes
 - [[01 Client and Goals]]
@@ -29,6 +29,8 @@ aliases: [Home, MOC, Orra-ERP Map]
 - [[15 Deploy Wiki to GitHub Pages]]
 - [[16 Platform Benchmarking (Procore, Monday, Payroll)]]
 - [[17 UI-UX Design Plan]]
+- [[18 UI-UX Sample Images]]
+- [[19 Design Revision Visual Templates]]
 
 ## Status at a glance (21 Nov 2026)
 - Flowchart steps: **21** → 14 already built, 3 need a change, 4 new ([[04 Flows, Forms and Screens]])
@@ -36,6 +38,7 @@ aliases: [Home, MOC, Orra-ERP Map]
 - New requirement: Google Drive as the storage repository ([[13 Google Drive Integration]])
 - Open interview questions: **27** (5 added from the Procore/Monday.com/payroll benchmarking pass and the UI-UX design brief), first six block the final flowchart and role matrix ([[08 Open Questions]])
 - Deliverables due **Fri 27 Nov**, review **Sat 28 Nov** ([[09 Plan to December Demo]])
+- Notes 16, 17 and 19 now cross-reference each other explicitly (see each note's "Correlation" section) and the Mind Map canvas draws the chain between them. 18 (your own vendor reference gallery) is still being assembled and sits alongside 19 rather than inside the chain yet.
 
 ## Map
 ```mermaid

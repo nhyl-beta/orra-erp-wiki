@@ -30,6 +30,8 @@ tags: [orra-erp, moc, home]
 - [[15 Deploy Wiki to GitHub Pages]]
 - [[16 Platform Benchmarking (Procore, Monday, Payroll)]]
 - [[17 UI-UX Design Plan]]
+- [[18 UI-UX Sample Images]]
+- [[19 Design Revision Visual Templates]]
 
 ## Status at a glance (21 Nov 2026)
 - Flowchart steps: **21** → 14 already built, 3 need a change, 4 new ([[04 Flows, Forms and Screens]])
@@ -37,6 +39,7 @@ tags: [orra-erp, moc, home]
 - New requirement: Google Drive as the storage repository ([[13 Google Drive Integration]])
 - Open interview questions: **27** (5 added from the Procore/Monday.com/payroll benchmarking pass and the UI-UX design brief), first six block the final flowchart and role matrix ([[08 Open Questions]])
 - Deliverables due **Fri 27 Nov**, review **Sat 28 Nov** ([[09 Plan to December Demo]])
+- Notes 16, 17 and 19 now cross-reference each other explicitly (see each note's "Correlation" section) and the Mind Map canvas draws the chain between them. 18 (your own vendor reference gallery) is still being assembled and sits alongside 19 rather than inside the chain yet.
 
 ## Map
 ```mermaid

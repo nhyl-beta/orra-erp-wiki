@@ -25,8 +25,15 @@ jobs:
         with:
           node-version: 22
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Install dependencies
         run: npm ci
+
+      - name: Generate task board snapshot
+        run: python3 scripts/build_task_board.py .
 
       - name: Build Quartz
         run: npx quartz build

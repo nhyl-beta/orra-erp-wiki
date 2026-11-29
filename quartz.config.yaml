@@ -12,6 +12,10 @@ configuration:
     - private
     - templates
     - .obsidian
+    - "**/*.base"
+    - TaskNotes
+    - TaskNotes 1
+    - .tasknotes
   theme:
     fontOrigin: googleFonts
     cdnCaching: true

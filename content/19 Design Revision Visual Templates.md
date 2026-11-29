@@ -48,9 +48,7 @@ Reading order if you're backtracking a decision: **16 → 17 → 18 and/or 19 �
 
 ## B. The bridging concept
 
-![[Pasted image 20261128215242.png]]
-
-The one-line summary of the whole design direction: Procore's operational depth plus monday.com's interaction simplicity equals a role-centered construction operations platform — complex business processes, simple user interactions. Everything in [[16 Platform Benchmarking (Procore, Monday, Payroll)]] and PART 9 of [[17 UI-UX Design Plan]] is this sentence unpacked in detail.
+![[The one-line summary of the whole design direction: Procore's operational depth plus monday.com's interaction simplicity equals a role-centered construction operations platform — complex business processes, simple user interactions. Everything in [[16 Platform Benchmarking (Procore, Monday, Payroll)]] and PART 9 of [[17 UI-UX Design Plan]] is this sentence unpacked in detail.
 
 ## C. Interaction-principle sketches (already embedded in note 16, §9.5–9.6)
 

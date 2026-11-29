@@ -31,6 +31,7 @@ aliases: [Home, MOC, Orra-ERP Map]
 - [[17 UI-UX Design Plan]]
 - [[18 UI-UX Sample Images]]
 - [[19 Design Revision Visual Templates]]
+- [[20 Live Task Board]]
 
 ## Status at a glance (21 Nov 2026)
 - Flowchart steps: **21** → 14 already built, 3 need a change, 4 new ([[04 Flows, Forms and Screens]])

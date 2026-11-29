@@ -1,5 +1,5 @@
 ---
-tags: [orra-erp, ui-ux, refactoring-brief, procore, monday, autodesk, fieldwire, roles]
+tags: [orra-erp, ui-ux, refactoring-brief, procore, monday, autodesk, fieldwire, roles, wp7]
 aliases: [UI-UX Design Plan, Refactoring Brief, UX Strategy, Complete Project Understanding]
 Up: [[00 Start Here]]
 ---
@@ -1973,6 +1973,74 @@ This is not a cosmetic UI refactor. The current interface already has a consiste
 
 ---
 
+## PART 17 — UI/UX PROTOTYPE PLANNING SPECIFICATION
+
+> [!important] Status: substantially already executed as WP7
+> This specification (drafted externally, in two iterative versions — the second expands the first with mandatory preliminary instructions and an `app.css`-token constraint) asks for exactly what a separate Claude Code session already produced on branch `wp7/ui-redesign`: a full UI/UX audit, an approved design-token system, and high-fidelity mockups for the priority screens, design/prototype only, no source code changed. See §17.8 below before treating any of this as still to-do.
+
+### 17.1 Design objective and scope (as specified)
+
+Transform Orra-ERP from a conventional administrative ERP interface into an accessible, construction-oriented operations platform — improving usability across digital-literacy levels while preserving enterprise functionality, information security, existing business processes, documented role permissions, existing application architecture, and ORRA's established visual identity. A design transformation, not a visual restyling; design and prototyping only, no source code or schema changes.
+
+### 17.2 Mandatory preliminary steps (as specified)
+
+Before any design work: read the project's own instructions (`CLAUDE.md`, `refactor-notes/wp7-progress.md`, `refactor-notes/wp7-design-decisions.md`); inspect the existing application rather than assume its structure — locate and read the actual `app.css`, identify existing CSS variables/design tokens, light/dark theme definitions, typography/spacing/radius/shadow conventions, existing shadcn/ui components and Tailwind config, and the current four priority screens; invoke the installed skills where relevant (`ponytail`, `ponytail-audit`, `ponytail-review`, `shadcn`, `vercel-react-best-practices`, `web-design-guidelines`) rather than assume ones that aren't installed.
+
+### 17.3 Visual direction and existing color palette (as specified)
+
+**`app.css` is the single source of truth for color.** Do not introduce a new palette or replace the existing one with colors inspired by monday.com, Autodesk, or Procore. Before designing: extract the existing color variables (primary, secondary, accent, background, foreground, surface, border, muted, destructive, semantic status colors, light/dark theme tokens), document them as a design-token reference, and use them consistently. Reuse existing CSS custom properties, Tailwind theme mappings, and shadcn/ui semantic variables; never hardcode new hex/RGB values, create competing color definitions, or silently change the existing palette. If a genuinely new token is needed, document the gap and propose the smallest compatible addition rather than changing the theme silently. Preserve both the existing light and dark themes and their switching mechanism; evaluate both before selecting defaults.
+
+Visual characteristics specified: a compact, grouped, role-filtered sidebar; a consistent top bar (global search, notifications, profile, quick actions); spacious content layout; contextual summary cards rather than excessive KPI displays; readable/searchable/sortable tables; clearly labeled buttons and recognizable icons; guided forms with progressive disclosure; consistent typography/spacing/component behavior; desktop-first, mobile-aware responsive layouts. Status colors always paired with text labels, never color alone.
+
+### 17.4 Reference platform responsibilities (as specified)
+
+- **monday.com** — interaction patterns, accessibility, personalized workspaces, task-first interaction, visual status indicators.
+- **Autodesk Construction Cloud** — project-centered information architecture, connected project records, milestones, document organization.
+- **Procore** — construction operations, RFI/RFA tracking, project correspondence, construction lifecycle patterns.
+
+Use as design references only — do not copy their complete interfaces, branding, or color palettes; combine their strongest usability/organizational patterns while retaining ORRA's existing identity.
+
+### 17.5 Priority screens (as specified)
+
+1. **Owner / Admin Dashboard** — organization-wide or administratively relevant overview per the authenticated user's permissions. Owner: company-wide project summaries, completion visualization, schedule overview, authorized budget summaries, management reports, projects needing attention. Admin: company administration, employee records, document administration, authorized operational information. Owner and Admin must not be assumed to have identical visibility; prioritize meaningful information over excessive KPIs.
+2. **Project Manager Workspace** — a task-first operational workspace: My Actions, My Projects, outstanding RFI/RFA, upcoming/overdue activities, project milestones, project shortcuts, activity history; actions linked to their project and contextual records; the conventional RFI/RFA register stays available; no manufactured extra approval stages.
+3. **Project Details** — the project as the central information workspace: ID/name, client/owner, location, PM, contract amount (where authorized), status, dates, progress; organized into Overview, Milestones, Documents, RFI/RFA, Activity, Team and stakeholders; includes the documented lifecycle records (registration, NOA, Contract, NTP, commencement/monitoring, COC, completion/archive); must reflect actual ORRA procedure, not turn every milestone into a mandatory approval gate.
+4. **Document Vault** — a centralized, search-first retrieval interface: Project Documents, Company Records, Employee 201 Files, Mother Library, Recently Accessed, global search, categories, preview, version history, upload/registration, archive access, confidentiality indicators; project-based organization without unnecessary duplicate uploads; must not assume Google Drive/OAuth integration is finalized.
+
+### 17.6 Shared design system, accessibility, security, data integrity (as specified)
+
+Build reusable components before individual screens (sidebar, global search, notification center, breadcrumbs, buttons, status badges, project summary cards, progress indicators, searchable tables, activity timelines, document previews, contextual action menus, guided forms, confirmation dialogs), all drawing on existing `app.css` tokens and consistent across both themes.
+
+Accessibility: clear action labels, readable text, consistent interaction patterns, search-first retrieval, progressive disclosure, guided forms, contextual help, clear confirmation/error messages, empty/loading/permission-denied states, responsive and touch-friendly layouts, contrast, focus indicators, keyboard navigation, form labels, interactive-control states, icon accessibility.
+
+Security: preserve the existing role/permission matrix and the General/Confidential/Restricted classifications; unauthorized records never exposed in search or preview; external participants see only authorized project information; employee records stay restricted; server-side authorization remains authoritative — visual hiding of controls is never a substitute.
+
+Data integrity: all mockup data clearly labeled illustrative; before implementation, verify progress calculations, lifecycle rules, milestone records, budget visibility, document storage/references, existing role permissions, and confidentiality classifications against the real application.
+
+### 17.7 Deliverables, validation, and restrictions (as specified)
+
+Deliverables: four high-fidelity desktop mockups, light/dark theme references using existing tokens, a shared component library, an extracted design-token reference from `app.css`, a navigation/IA diagram, role-specific visibility specs, interaction flows for all four screens, a document-retrieval flow, a project-lifecycle visualization, empty/loading/error/restricted-access states, responsive references, a clickable integrated prototype, and usability-testing scenarios/results.
+
+Validation: test with actual ORRA personnel (Owner, Admin, PM, and less technically experienced employees); measure task completion rate/time, navigation steps, incorrect actions, dependence on administrator assistance, user confidence; test real business scenarios, not just subjective visual feedback; include both-theme usability checks.
+
+Explicit restrictions: design and prototyping only — do not modify source code, change database schemas, introduce new business workflows, invent role permissions, replace existing lifecycle rules, add unconfirmed commercial-platform features, assume Google Drive integration is finalized, treat illustrative data as production data, replace the existing color palette, introduce arbitrary hex colors, redefine existing tokens, or create a competing visual system. Design review and validation required before any implementation.
+
+### 17.8 Already executed as WP7 — what's actually been done
+
+A separate session carried this out for real, on branch `wp7/ui-redesign` (from `main` @ `6536f46`, dated 29 Nov 2026), reading the actual repository rather than designing in the abstract:
+
+- **Audit, not assumption:** read the real `App.css` (417 lines, light + dark, token-driven), confirmed raw Tailwind colors appear in only 3 files, mapped all 61 registered navigation resources and 88 routes across all 10 real roles, and found the PageHeader/DataTable components already used in 69/65 files respectively — the palette swap can ride the existing token layer almost app-wide.
+- **Palette fixed for real contrast problems:** the client-approved navy/blue palette was checked against WCAG contrast and four colors failed as text (Secondary Text 4.16:1 on the workspace background, Success 3.24:1, Warning 2.06:1, Danger 4.15:1) — darker "strong" companion tokens were added for text while keeping the approved colors as fills/borders/bars.
+- **16 real mockups, not 4:** all 10 real role dashboards plus the shell, project registry, project details, document register, my work, and a responsive/phone sheet — published as a private page (https://claude.ai/artifact/VyqKCfnBF7WnRgsZfx7Qgp), using the app's actual role navigation, not invented screens.
+- **What the code doesn't support, named explicitly:** folders, Google Drive links, a Mother Library, a per-project Activity tab for most roles, and issue/approval assignees do not exist in the current data model or API — designed around what exists, flagged as decisions rather than quietly added.
+- **Security flagged, not hidden:** 8 unresolved issues from an earlier WP6 audit are called out by name, including that a "Link Google Drive file" mockup action must not ship before file-ownership validation (issue 2) is fixed.
+- **A realistic schedule, not a flat "done":** full redesign estimated at 44–58 half-day sessions, with a recommended "deadline slice" (token swap + shell + registry/home polish) to hit the first-week-of-December date, the rest after delivery.
+- **Explicit decisions still needed** — 8 technical (font choice, companion-tone approval, dark-mode retention, read-only vs. drag board, dead-resource removal, route-level code splitting, deadline-slice vs. full scope, "EasyConstruct" branding cleanup) and 10 ORRA business decisions (Consultant access to Plans/TOR, Consultant upload rights, Legal-document visibility to Consultants, public share-link policy, who may file documents and where, whether company-wide roles keep read access everywhere, whether Google Drive is really the repository, whether Mother Library is in scope, whether a project Activity tab should reach more roles, and whether issues/approvals get a personal assignee).
+
+This means PART 9, PART 16, and this PART 17 are the *brief*; the WP7 proposal is the *grounded, codebase-verified version* of that brief, with real numbers instead of illustrative ones. Treat the WP7 proposal as authoritative wherever it disagrees with anything above — for example, four priority screens here vs. all 10 role dashboards actually mocked up there.
+
+---
+
 ## How to use this briefing
 
 There are three particularly important things to take away from the consolidated information.
@@ -1996,6 +2064,7 @@ These are the principal sources for the work consolidated above.
 |[Autodesk Construction Cloud](https://construction.autodesk.com/)|Document and project coordination reference|
 |[monday.com](https://monday.com/)|Visual work-management reference|
 |[Fieldwire](https://www.fieldwire.com/)|Site-personnel, task-first interaction reference|
+|WP7 UI/UX Redesign Proposal (Claude Project doc `claude/orra-wp7-design-proposal.md`)|Codebase-grounded audit, approved design tokens, 16 mockups, and the real implementation roadmap — see §17.8|
 
 The primary interview source is the 61-page INTERVIEW-TRANSCRIPT-ORRA_11-11.pdf (already analyzed in [[14 Interview Integration Plan (11-11-26)]]).
 
@@ -2012,6 +2081,7 @@ This brief was written as a separate exercise and, in a few places, disagrees wi
 - **9.5 Detailed interaction strategies** and the Procore/monday.com split are the concrete, UI-level follow-through on [[16 Platform Benchmarking (Procore, Monday, Payroll)]] — that note did the vendor research and flagged the competency-gap problem; this one turns it into interface principles.
 - **9.9 Implementation caution on advanced configuration** independently reaches the same conclusion [[16 Platform Benchmarking (Procore, Monday, Payroll)]] §2 did: configuration complexity belongs to Admin/IT, not daily-use screens.
 - **PART 16** (added 29 Nov, from a separate design-reference review) is the detailed, concrete version of PART 9.2's two-platform framing — it adds Autodesk Construction Cloud/Forma and Fieldwire as explicit references with rough design-priority weights, and grounds the recommendation in an actual critique of Orra-ERP's current Dashboard/Projects/Documents screens rather than describing the direction in the abstract.
+- **PART 17** (added 29 Nov) is a UI/UX prototype planning specification that, per §17.8, has already been substantially executed for real on branch `wp7/ui-redesign` — the WP7 proposal (Claude Project doc) supersedes PART 17's illustrative four-screen scope with a codebase-verified 16-mockup audit and roadmap.
 
 ### Already resolved — this document is stale here
 - **PART 6.2–6.3** (Admin/HR/Finance split "remains to be finalized") — it doesn't. [[06 Client-Driven Changes]] confirms Admin and HR were merged into one role on 11 Nov, with Finance kept separate. Corrected inline in §9.9 above; PART 6 below is left as written (for a record of what was uncertain at the time) but should not be treated as current.

@@ -78,9 +78,6 @@ Autodesk Construction Cloud is the closest reference for Orra's document-and-iss
 
 ![[Pasted image 20261129230952.png]]![[Pasted image 20261129231013.png]]![[Pasted image 20261129231025.png]]
 
-> [!missing] All three Autodesk Construction screenshots above are missing from disk
-> None of `20261129230952.png`, `20261129231013.png`, or `20261129231025.png` have saved yet — this section is currently all broken embeds in Obsidian. Re-paste them to fill this section in.
-
 # User Interface (Procore)
 
 Procore is the primary reference for the Owner/Admin side of the system — portfolio-level visibility across many projects at once, rather than the single-project depth the other three platforms model.

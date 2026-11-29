@@ -68,9 +68,28 @@ def parse_frontmatter(text):
     return data, body.strip()
 
 
+# Used when the Obsidian plugin config is not committed (e.g. in CI).
+DEFAULT_CONFIG = {
+    "customStatuses": [
+        {"value": "none", "label": "None", "color": "#808080", "order": 0},
+        {"value": "open", "label": "Open", "color": "#808080", "order": 1},
+        {"value": "in-progress", "label": "In progress", "color": "#0066cc", "order": 2},
+        {"value": "done", "label": "Done", "color": "#00aa00", "order": 3},
+    ],
+    "customPriorities": [
+        {"value": "normal", "label": "Normal", "color": "#808080"},
+        {"value": "high", "label": "High", "color": "#ff8800"},
+    ],
+}
+
+
 def load_tasknotes_config(path):
-    with open(path) as f:
-        cfg = json.load(f)
+    if os.path.exists(path):
+        with open(path) as f:
+            cfg = json.load(f)
+    else:
+        print(f"warning: {path} not found, using default statuses/priorities", file=sys.stderr)
+        cfg = DEFAULT_CONFIG
     statuses = sorted(cfg.get("customStatuses", []), key=lambda s: s.get("order", 0))
     priorities = {p["value"]: p for p in cfg.get("customPriorities", [])}
     return {

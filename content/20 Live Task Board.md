@@ -7,7 +7,7 @@ Up: [[00 Start Here]]
 # Live Task Board
 
 > [!summary] What this note is
-> A read-only snapshot of the TaskNotes Kanban board kept in Obsidian ([[kanban-default]]), regenerated automatically every time this wiki is pushed to GitHub. It shows where things stood as of the last push — **2026-11-30 00:29** — not live, and visitors can't move cards here; to change the board itself, use Obsidian.
+> A read-only snapshot of the TaskNotes Kanban board kept in Obsidian ([[kanban-default]]), regenerated automatically every time this wiki is pushed to GitHub. It shows where things stood as of the last push — **2026-11-30 00:39** — not live, and visitors can't move cards here; to change the board itself, use Obsidian.
 
 
 <style>

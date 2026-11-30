@@ -75,7 +75,11 @@
 		{"id":"n9_uiux","type":"file","file":"17 UI-UX Design Plan.md","x":1400,"y":-140,"width":340,"height":90,"color":"5"},
 		{"id":"n9_gallery","type":"file","file":"19 Design Revision Visual Templates.md","x":1400,"y":20,"width":340,"height":90,"color":"5"},
 		{"id":"n9_deploy","type":"file","file":"15 Deploy Wiki to GitHub Pages.md","x":1820,"y":-20,"width":340,"height":90,"color":"5"},
-		{"id":"n9_sampleimages","type":"file","file":"18 UI-UX Sample Images.md","x":1820,"y":20,"width":340,"height":90,"color":"5"}
+		{"id":"n9_sampleimages","type":"file","file":"18 UI-UX Sample Images.md","x":1820,"y":20,"width":340,"height":90,"color":"5"},
+		{"id":"n21_report","type":"file","file":"21 Consolidated Business Process and UI-UX Refactoring Report.md","x":1550,"y":220,"width":420,"height":110,"color":"6"},
+		{"id":"n21_finding","type":"text","text":"§19 finding: the 3 benchmark PDFs + WP7's shipped screens all converge on the same dark-sidebar/white-card shell. One PDF (Autodesk) is empty wireframes. This is the root cause of \"it keeps coming out refactored.\"","x":1550,"y":380,"width":420,"height":130,"color":"1"},
+		{"id":"n21_newui","type":"text","text":"Two genuinely new directions proposed (§19.4): (1) board-as-home instead of sidebar-as-home, grouped by lifecycle stage; (2) record-centric — no module sidebar, just My Work + search + one universal detail panel.","x":1550,"y":560,"width":420,"height":130,"color":"4"},
+		{"id":"n21_security","type":"text","text":"Must also close WP7's real findings F1/F2: Engineer + Site Personnel can reach Contract/NOA/NTP/COC via direct URL/API — a server-side gap, not a UI mask.","x":1550,"y":740,"width":420,"height":110,"color":"1"}
 	],
 	"edges":[
 		{"id":"n3","fromNode":"n1","fromSide":"right","toNode":"n2","toSide":"left","color":"6"},
@@ -155,6 +159,14 @@
 		{"id":"n9_e_oq1","fromNode":"n9_benchmarking","fromSide":"right","toNode":"n72","toSide":"left","color":"1"},
 		{"id":"n9_e_oq2","fromNode":"n9_uiux","fromSide":"right","toNode":"n72","toSide":"left","color":"1"},
 		{"id":"n9_e_9","fromNode":"n9_uiux","fromSide":"right","toNode":"n9_sampleimages","toSide":"top","color":"5"},
-		{"id":"n9_e_10","fromNode":"n9_sampleimages","fromSide":"left","toNode":"n9_gallery","toSide":"right","color":"5"}
+		{"id":"n9_e_10","fromNode":"n9_sampleimages","fromSide":"left","toNode":"n9_gallery","toSide":"right","color":"5"},
+		{"id":"n21_e_1","fromNode":"n9_uiux","fromSide":"bottom","toNode":"n21_report","toSide":"left","color":"6"},
+		{"id":"n21_e_2","fromNode":"n9_gallery","fromSide":"bottom","toNode":"n21_report","toSide":"top","color":"6"},
+		{"id":"n21_e_3","fromNode":"n9_sampleimages","fromSide":"bottom","toNode":"n21_report","toSide":"right","color":"6"},
+		{"id":"n21_e_4","fromNode":"n9_benchmarking","fromSide":"right","toNode":"n21_report","toSide":"left","color":"6"},
+		{"id":"n21_e_5","fromNode":"n9_flowchart","fromSide":"right","toNode":"n21_report","toSide":"left","color":"6"},
+		{"id":"n21_e_6","fromNode":"n21_report","fromSide":"bottom","toNode":"n21_finding","toSide":"top","color":"1"},
+		{"id":"n21_e_7","fromNode":"n21_finding","fromSide":"bottom","toNode":"n21_newui","toSide":"top","color":"4"},
+		{"id":"n21_e_8","fromNode":"n21_newui","fromSide":"bottom","toNode":"n21_security","toSide":"top","color":"1"}
 	]
 }

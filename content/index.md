@@ -33,6 +33,7 @@ tags: [orra-erp, moc, home]
 - [[18 UI-UX Sample Images]]
 - [[19 Design Revision Visual Templates]]
 - [[20 Live Task Board]]
+- [[21 Consolidated Business Process and UI-UX Refactoring Report]]
 
 ## Status at a glance (21 Nov 2026)
 - Flowchart steps: **21** → 14 already built, 3 need a change, 4 new ([[04 Flows, Forms and Screens]])

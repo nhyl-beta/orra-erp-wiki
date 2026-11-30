@@ -61,9 +61,6 @@ Focus more on how site personnel functions on site allocation, and more on the U
 
 ![[Pasted image 20261129230630.png]]![[Pasted image 20261129230659.png]]![[Pasted image 20261129231050.png]]![[Pasted image 20261129230708.png]]
 
-> [!missing] Two of the four Fieldwire screenshots above aren't on disk yet
-> `20261129231050.png` and `20261129230708.png` need re-pasting — only the first two (`230630`, `230659`) are actually showing right now.
-
 # User Interface (Autodesk Construction)
 
 Autodesk Construction Cloud is the closest reference for Orra's document-and-issue register specifically — less about task boards, more about how a large volume of formal records (RFIs, submittals, issues) stays navigable without becoming a wall of rows.
@@ -92,8 +89,6 @@ Procore is the primary reference for the Owner/Admin side of the system — port
 
 ![[Pasted image 20261129231323.png]]![[Pasted image 20261129231332.png]]
 
-> [!missing] Both Procore screenshots above are missing from disk
-> `20261129231323.png` and `20261129231332.png` need re-pasting.
 
 ---
 

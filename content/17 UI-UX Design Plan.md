@@ -6,6 +6,8 @@ Up: [[00 Start Here]]
 
 # Orra-ERP — UI/UX Design Plan and Refactoring Brief
 
+> [!danger] Superseded direction. This brief's navy/Inter visual direction was superseded before any of it shipped — the live code uses the Board-as-Home architecture with an operational-green theme and Space Grotesk, per [[21 Consolidated Business Process and UI-UX Refactoring Report]] and the code repo's `App.css`. Kept in full below as a historical record of the earlier strategy and the research behind it (not re-verified line by line this pass) — do not use it as a current spec. See [[23 Code-Reconciliation (2026-12-02)]]#6.
+
 > [!summary]
 > A consolidated working brief (originally drafted externally, cleaned up and cross-linked here) covering the UX problem, a hybrid Procore × monday.com design philosophy, the full business-process understanding from the 11 Nov interview, and a development roadmap. It supersedes an earlier, shorter draft of the same ideas — that draft's unique concrete detail (interaction strategies, phased UX plan, success metrics) has been folded into §9 below rather than kept as a separate section. See [[16 Platform Benchmarking (Procore, Monday, Payroll)]] for the Procore/monday.com/payroll research this draws on, and [[14 Interview Integration Plan (11-11-26)]] for the interview analysis it's built from. **A "Correlation with the existing wiki" section at the end flags where this brief agrees, extends, or conflicts with decisions already recorded elsewhere in the wiki — read that before treating anything here as settled.**
 

@@ -6,6 +6,8 @@ Up: [[00 Start Here]]
 
 # Platform Benchmarking (Procore, Monday.com, Payroll Providers)
 
+> [!caution] Reference/inspiration material, not a build spec. This benchmarking fed into the UI/UX direction but was never itself a source of implemented features — check [[21 Consolidated Business Process and UI-UX Refactoring Report]] for what the shipped UI actually took from these platforms, and [[23 Code-Reconciliation (2026-12-02)]] for the overall reconciliation. Kept in full below as historical research, not re-verified line by line this pass.
+
 > [!summary]
 > Three outside systems, each checked against what Orra **already has built**, not treated as a blank-slate wishlist: **Procore** validates the gated phase model in [[14 System Flowchart]] against an industry-standard construction lifecycle; **Monday.com** informs how the *existing* per-role dashboards and the 8-signal advisory engine (already in [[14 System Flowchart]] §9) should look and consolidate, not whether to build dashboards; **ADP/Gusto/QuickBooks Payroll** sharpen the *existing* HR→Finance payroll flow (§5) rather than proposing a new approval step it already has. See also [[14 Interview Integration Plan (11-11-26)]] and [[03 Roles and Permissions]].
 

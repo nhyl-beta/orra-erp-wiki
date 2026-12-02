@@ -6,6 +6,8 @@ Up: [[00 Start Here]]
 
 # Design Revision Visual Templates
 
+> [!danger] Superseded direction. These mockup templates belong to the earlier navy/Inter design revision ([[17 UI-UX Design Plan]]), superseded before any code shipped. The current direction is Board-as-Home / operational-green — see [[21 Consolidated Business Process and UI-UX Refactoring Report]]. Kept as historical reference, not a current spec.
+
 > [!summary] What this note is
 > A single gallery of every sample image behind the proposed UI/UX redesign, organized so the reasoning can be backtracked end to end: current-state evidence → reference-platform comparison → interaction-principle sketches → the four WP7 priority-screen templates. This note does not stand alone — see **Correlation chain** below for exactly how it connects to [[16 Platform Benchmarking (Procore, Monday, Payroll)]], [[17 UI-UX Design Plan]], and the WP7 proposal.
 >

@@ -6,6 +6,8 @@ Up: [[00 Start Here]]
 
 # UI-UX Sample Images
 
+> [!danger] Superseded direction. These reference screenshots illustrate the earlier navy/Inter design direction ([[17 UI-UX Design Plan]]), which was superseded before any code shipped. The current look is Board-as-Home with an operational-green theme — see [[21 Consolidated Business Process and UI-UX Refactoring Report]]. Kept as historical reference, not a current spec.
+
 > [!summary] What this note is
 > A raw, vendor-by-vendor reference library — real screenshots of monday.com, Fieldwire, Autodesk Construction Cloud, and Procore, each annotated with the specific interaction patterns worth copying into Orra-ERP, plus the typography/color direction for the redesign. It feeds [[17 UI-UX Design Plan]] PART 16 (the four-platform design scope) and [[19 Design Revision Visual Templates]] (the curated gallery built from this research). See [[19 Design Revision Visual Templates]]'s "Correlation chain" diagram for how this note sits in the bigger sequence: [[16 Platform Benchmarking (Procore, Monday, Payroll)]] → [[17 UI-UX Design Plan]] → this note / 19 → the WP7 proposal.
 

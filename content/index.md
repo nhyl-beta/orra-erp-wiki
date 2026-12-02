@@ -34,6 +34,8 @@ tags: [orra-erp, moc, home]
 - [[19 Design Revision Visual Templates]]
 - [[20 Live Task Board]]
 - [[21 Consolidated Business Process and UI-UX Refactoring Report]]
+- [[22 Role Board Plan]]
+- [[23 Code-Reconciliation (2026-12-02)]]
 
 ## Status at a glance (21 Nov 2026)
 - Flowchart steps: **21** → 14 already built, 3 need a change, 4 new ([[04 Flows, Forms and Screens]])
@@ -42,6 +44,7 @@ tags: [orra-erp, moc, home]
 - Open interview questions: **27** (5 added from the Procore/Monday.com/payroll benchmarking pass and the UI-UX design brief), first six block the final flowchart and role matrix ([[08 Open Questions]])
 - Deliverables due **Fri 27 Nov**, review **Sat 28 Nov** ([[09 Plan to December Demo]])
 - Notes 16, 17 and 19 now cross-reference each other explicitly (see each note's "Correlation" section) and the Mind Map canvas draws the chain between them. 18 (your own vendor reference gallery) is still being assembled and sits alongside 19 rather than inside the chain yet.
+- **[[23 Code-Reconciliation (2026-12-02)]] is now the lead reference for what's actually built.** The live `orra-erp` code repo has moved past several of this vault's planning-phase assumptions — 11 roles/DCO (actually 10, no DCO), the 24-type/3-level document register (actually a fixed 4-type deny-list), Google Drive integration (not built, blocked), and the navy/Inter UI direction (superseded by the shipped Board-as-Home/green theme). That note reconciles each item against the real code, and the Mind Map canvas below is colour-coded to match it (🟩 verified · 🟨 open/partial · 🟧 aspirational · 🟥 superseded).
 
 ## Map
 ```mermaid

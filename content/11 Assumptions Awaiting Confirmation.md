@@ -2,7 +2,7 @@
 tags: [orra-erp, assumptions]
 ---
 # Assumptions Awaiting Confirmation
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 > [!warning] Each assumption below is now annotated with its actual status against the shipped code, where known. See [[23 Code-Reconciliation (2026-12-02)]] for the fuller write-up.
 

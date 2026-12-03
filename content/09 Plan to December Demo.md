@@ -2,7 +2,7 @@
 tags: [orra-erp, plan, timeline]
 ---
 # Plan to December Demo
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 > [!warning] Historical plan (drafted 21 Nov 2026), now superseded day-by-day. The code repo's own `refactor-notes/wp7-progress.md` has moved well past this table (through WP7.1–WP7.42 as of 2 Dec 2026) and is the current source for what actually happened on which date. See also [[20 Live Task Board]] and [[23 Code-Reconciliation (2026-12-02)]].
 

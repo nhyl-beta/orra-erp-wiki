@@ -2,7 +2,7 @@
 tags: [orra-erp, interview, open-questions]
 ---
 # Open Questions (next interview)
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 Twenty-seven questions (14 carried over, 3 on Google Drive added 21 Nov, 7 more added 11 Nov–28 Nov), most carried over unanswered from the 20 and 24 October interviews. **Questions 1–6 block the final flowchart and role matrix, so ask those first.** Questions 15–17 are about the Google Drive requirement ([[13 Google Drive Integration]]). Questions 23–25 come from benchmarking Orra against Procore, Monday.com, and payroll providers ([[16 Platform Benchmarking (Procore, Monday, Payroll)]]); questions 26–27 come from the UI-UX design brief ([[17 UI-UX Design Plan]]). Plan: send to the ORRA contacts Tue 24 Nov, interview Wed 25 Nov ([[09 Plan to December Demo]]). Fill the Answer column during the interview.
 

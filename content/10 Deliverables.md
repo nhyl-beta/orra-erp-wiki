@@ -2,7 +2,7 @@
 tags: [orra-erp, deliverables]
 ---
 # Deliverables (drafted 21 Nov 2026)
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 > [!warning] These are the pre-interview planning deliverables (21 Nov 2026) — useful as a historical record of what was proposed, but their content (24-type document register, 11-role matrix, the UI/UX design canvas) does not describe what shipped. See [[23 Code-Reconciliation (2026-12-02)]] for what actually shipped, and [[21 Consolidated Business Process and UI-UX Refactoring Report]] for the current UI/UX direction.
 

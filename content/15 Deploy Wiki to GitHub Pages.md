@@ -4,7 +4,7 @@ aliases: [Deploy Wiki, GitHub Pages]
 ---
 # Deploying This Wiki with GitHub Pages
 
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 > [!summary]
 > Step-by-step guide to deploy this Quartz wiki to GitHub Pages so it is accessible at `https://<username>.github.io/<repo-name>/`.

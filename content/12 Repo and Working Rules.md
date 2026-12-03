@@ -2,7 +2,7 @@
 tags: [orra-erp, repo]
 ---
 # Repo and Working Rules
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 - Client repo: `https://github.com/nhyl-beta/orra-erp.git` (separate from the thesis repo, decided).
 - Local copy: `C:\Users\nhylc\Dev\OrraERP`.

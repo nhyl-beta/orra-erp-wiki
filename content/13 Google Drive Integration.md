@@ -2,7 +2,7 @@
 tags: [orra-erp, google-drive, storage]
 ---
 # Google Drive Integration
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 > [!danger] Not built, and explicitly blocked. No Drive OAuth adapter, no `gdrive:` storage type, no Picker import exists anywhere in the `orra-erp` codebase. Per the repo's own `CLAUDE.md`: **Drive linking stays blocked until the open security issues are resolved and ORRA approves a policy.** Everything below this line is a proposal that was never implemented — kept as historical design material, not as a current feature description. See [[23 Code-Reconciliation (2026-12-02)]]#3.
 

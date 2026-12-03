@@ -2,7 +2,7 @@
 tags: [orra-erp, hosting]
 ---
 # Hosting and Infrastructure
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 - Moving **off Vercel** (pricing limits). Goal: free, card-free setup.
 - **Web client:** Cloudflare Pages. **API:** Render. **Database:** Neon Postgres.

@@ -2,7 +2,7 @@
 tags: [orra-erp, documents, vault]
 ---
 # Documents and Confidentiality
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 > [!danger] Superseded by the shipped code on the confidentiality model. This note's 24-type register and 3-level confidentiality scheme were a pre-interview proposal; the backend shipped something much simpler. See "What actually shipped" below and [[23 Code-Reconciliation (2026-12-02)]]#2.
 

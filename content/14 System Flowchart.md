@@ -4,7 +4,7 @@ aliases: [System Flowchart, Full Flow]
 ---
 # EasyConstruct / Orra-ERP — Complete System Flowchart
 
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 > [!info] What this page covers
 > Every user action across all 10 roles, mapped through the five main flows of the system. Based on the `thesis-final` branch of EasyConstruct. Gate checks (P1–P5, D1–D3, C1–C6, K1–K4, X1–X6, T1–T3) must pass before a project can advance.

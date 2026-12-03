@@ -1,4068 +1,478 @@
 {
- "nodes": [
-  {
-   "id": "n1",
-   "type": "text",
-   "text": "**Legend**\n\n\ud83d\udfe2 Green \u2014 normal action step\n\ud83d\udd35 Blue \u2014 terminal / outcome / report\n\ud83d\udfe3 Purple \u2014 entry / archived / summary\n\ud83d\udfe1 Yellow \u2014 flow start / cross-cutting group\n\ud83d\udfe0 Orange \u2014 decision point / on hold\n\ud83d\udd34 Red \u2014 cancelled / blocking / destructive\n\nFull written step-by-step:\n[[14 System Flowchart]]\n\nv4: same full-coverage audit as v3\n(design-requests & procurement\nmodeled as real state machines;\nno invented \"DCO\" role) \u2014 now\nlaid out as a spaced grid of\nsections instead of one long strip.",
-   "x": 0.0,
-   "y": 0.0,
-   "width": 340,
-   "height": 504,
-   "color": "6"
-  },
-  {
-   "id": "n2",
-   "type": "text",
-   "text": "**Step 1 \u00b7 Login & routing**",
-   "x": 970.0,
-   "y": 0.0,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n3",
-   "type": "text",
-   "text": "**Start**\nUser opens app",
-   "x": 820.0,
-   "y": 255.0,
-   "width": 200,
-   "height": 88,
-   "color": "6"
-  },
-  {
-   "id": "n4",
-   "type": "text",
-   "text": "Login page\n(email + password)",
-   "x": 1210.0,
-   "y": 255.0,
-   "width": 220,
-   "height": 88
-  },
-  {
-   "id": "n5",
-   "type": "text",
-   "text": "**Authenticate**\nRate-limit 40/15min\nIssue JWT + audit entry",
-   "x": 1630.0,
-   "y": 255.0,
-   "width": 240,
-   "height": 114,
-   "color": "3"
-  },
-  {
-   "id": "n6",
-   "type": "text",
-   "text": "**Route by role**\n10 roles: Owner, Admin,\nIT Designer, PM, HR,\nFinance, Architect,\nEngineer, Consultant,\nSite Personnel",
-   "x": 2080.0,
-   "y": 255.0,
-   "width": 260,
-   "height": 192,
-   "color": "5"
-  },
-  {
-   "id": "n7",
-   "type": "text",
-   "text": "Forgot Password \u2192\nreset email via SMTP",
-   "x": 1210.0,
-   "y": 465.0,
-   "width": 220,
-   "height": 88
-  },
-  {
-   "id": "n8",
-   "type": "text",
-   "text": "Reset Password page\n\u2192 back to Login",
-   "x": 1630.0,
-   "y": 465.0,
-   "width": 220,
-   "height": 88
-  },
-  {
-   "id": "n9",
-   "type": "text",
-   "text": "**Owner Recovery**\nOwner recovers IT\nDesigner account",
-   "x": 2545.0,
-   "y": 255.0,
-   "width": 220,
-   "height": 114,
-   "color": "6"
-  },
-  {
-   "id": "n17",
-   "type": "text",
-   "text": "**Step 2 \u00b7 Project lifecycle**",
-   "x": 780.0,
-   "y": 1723.0,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n18",
-   "type": "text",
-   "text": "**PM:** Create new project",
-   "x": 630.0,
-   "y": 1978.0,
-   "width": 260,
-   "height": 70,
-   "color": "4"
-  },
-  {
-   "id": "n19",
-   "type": "text",
-   "text": "Wizard: set name, client,\ntype, delivery type",
-   "x": 630.0,
-   "y": 2173.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n20",
-   "type": "text",
-   "text": "Project created\n(Proposal phase)",
-   "x": 630.0,
-   "y": 2395.0,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n21",
-   "type": "text",
-   "text": "**PM:** Staff Architect\n*(gate P1)*",
-   "x": 630.0,
-   "y": 2617.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n22",
-   "type": "text",
-   "text": "**PM:** Staff Consultant\n*(gate P2)*",
-   "x": 630.0,
-   "y": 2839.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n23",
-   "type": "text",
-   "text": "**Architect:** Create proposal\nwith files",
-   "x": 630.0,
-   "y": 3061.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n24",
-   "type": "text",
-   "text": "**Architect:** Submit via\nworkflow *(gate P3)*",
-   "x": 630.0,
-   "y": 3283.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n31",
-   "type": "text",
-   "text": "****Consultant:** Review\nproposal \u2014 decision?**",
-   "x": 630.0,
-   "y": 3505.0,
-   "width": 240,
-   "height": 88,
-   "color": "2"
-  },
-  {
-   "id": "n33",
-   "type": "text",
-   "text": "**Revision Requested**\n\u2192 Architect revises\nand resubmits",
-   "x": 0.0,
-   "y": 1258.0,
-   "width": 260,
-   "height": 114,
-   "color": "2"
-  },
-  {
-   "id": "n34",
-   "type": "text",
-   "text": "**Rejected**\nProposal stage blocked \u2014\nneeds a new proposal or\nre-staffing",
-   "x": 0.0,
-   "y": 1033.0,
-   "width": 260,
-   "height": 140,
-   "color": "1"
-  },
-  {
-   "id": "n38",
-   "type": "text",
-   "text": "**PM:** Approve proposal\n*(gate P4)*",
-   "x": 630.0,
-   "y": 3700.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n39",
-   "type": "text",
-   "text": "**PM/Admin:** Upload NOA\n+ Contract",
-   "x": 630.0,
-   "y": 3922.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n40",
-   "type": "text",
-   "text": "**PM:** Set contract value\n*(gate P5)*",
-   "x": 630.0,
-   "y": 4144.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n44",
-   "type": "text",
-   "text": "**All gates P1\u2013P5 pass?**",
-   "x": 630.0,
-   "y": 4366.0,
-   "width": 240,
-   "height": 62,
-   "color": "2"
-  },
-  {
-   "id": "n46",
-   "type": "text",
-   "text": "**Advance to Design**",
-   "x": 630.0,
-   "y": 4561.0,
-   "width": 260,
-   "height": 62,
-   "color": "5"
-  },
-  {
-   "id": "n49",
-   "type": "text",
-   "text": "**Architect:** Create design",
-   "x": 1155.0,
-   "y": 1978.0,
-   "width": 260,
-   "height": 70,
-   "color": "4"
-  },
-  {
-   "id": "n50",
-   "type": "text",
-   "text": "Upload files, assign staffed\nengineer *(gate D1)*",
-   "x": 1155.0,
-   "y": 2173.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n51",
-   "type": "text",
-   "text": "**Architect:** Create design\nrevision + attach files",
-   "x": 1155.0,
-   "y": 2395.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n52",
-   "type": "text",
-   "text": "**Consultant:** Create\ndesign review",
-   "x": 1155.0,
-   "y": 2617.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n56",
-   "type": "text",
-   "text": "**Review decision?**",
-   "x": 1155.0,
-   "y": 2839.0,
-   "width": 240,
-   "height": 62,
-   "color": "2"
-  },
-  {
-   "id": "n58",
-   "type": "text",
-   "text": "All designs approved,\nno pending review *(gate D2)*",
-   "x": 1155.0,
-   "y": 3034.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n59",
-   "type": "text",
-   "text": "**Architect:** Upload blueprint,\nset Current+Approved *(gate D3)*",
-   "x": 1155.0,
-   "y": 3256.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n63",
-   "type": "text",
-   "text": "**All gates D1\u2013D3 pass?**",
-   "x": 1155.0,
-   "y": 3478.0,
-   "width": 240,
-   "height": 62,
-   "color": "2"
-  },
-  {
-   "id": "n65",
-   "type": "text",
-   "text": "**Advance to\nPre-Construction**",
-   "x": 1155.0,
-   "y": 3673.0,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n69",
-   "type": "text",
-   "text": "**Engineer:** Create\nrequirements (Materials/Specs)",
-   "x": 1680.0,
-   "y": 1978.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n70",
-   "type": "text",
-   "text": "**PM:** Approve requirements\n*(gate C1)*",
-   "x": 1680.0,
-   "y": 2200.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n71",
-   "type": "text",
-   "text": "**Finance:** Create + approve\nbudget lines *(gate C2)*",
-   "x": 1680.0,
-   "y": 2422.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n72",
-   "type": "text",
-   "text": "**PM:** Create milestones\nw/ dates, set Active *(gate C3)*",
-   "x": 1680.0,
-   "y": 2644.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n73",
-   "type": "text",
-   "text": "**PM:** Staff site personnel",
-   "x": 1680.0,
-   "y": 2866.0,
-   "width": 260,
-   "height": 70,
-   "color": "4"
-  },
-  {
-   "id": "n74",
-   "type": "text",
-   "text": "**HR/IT:** Link to employee\nrecords",
-   "x": 1680.0,
-   "y": 3061.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n75",
-   "type": "text",
-   "text": "**PM/Engineer:** Create tasks,\nassign staffed workers *(gate C4)*",
-   "x": 1680.0,
-   "y": 3283.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n76",
-   "type": "text",
-   "text": "**PM:** Upload NTP, set site\nlat/long *(gate C5)*",
-   "x": 1680.0,
-   "y": 3505.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n77",
-   "type": "text",
-   "text": "**Engineer:** Create purchase\nrequests *(gate C6)*",
-   "x": 1680.0,
-   "y": 3727.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n86",
-   "type": "text",
-   "text": "**All gates C1\u2013C6 pass?**",
-   "x": 1680.0,
-   "y": 3949.0,
-   "width": 240,
-   "height": 62,
-   "color": "2"
-  },
-  {
-   "id": "n88",
-   "type": "text",
-   "text": "**Advance to\nConstruction**",
-   "x": 1680.0,
-   "y": 4144.0,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n92",
-   "type": "text",
-   "text": "**Site Personnel:** Work on\ntasks, update status",
-   "x": 2205.0,
-   "y": 1978.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n93",
-   "type": "text",
-   "text": "Progress = completed/\ntotal tasks",
-   "x": 2205.0,
-   "y": 2200.0,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n94",
-   "type": "text",
-   "text": "**Site Personnel:** Submit\ndaily site report (DSR)",
-   "x": 2205.0,
-   "y": 2422.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n95",
-   "type": "text",
-   "text": "**Engineer:** Submit\nengineering reports",
-   "x": 2205.0,
-   "y": 2644.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n96",
-   "type": "text",
-   "text": "**Site Personnel:** Report\nissues",
-   "x": 2205.0,
-   "y": 2866.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n97",
-   "type": "text",
-   "text": "**Engineer:** Resolve issues\n\u2192 **PM:** Close *(gate K3)*",
-   "x": 2205.0,
-   "y": 3088.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n98",
-   "type": "text",
-   "text": "**PM:** Manage active\nworkflows *(gate K4)*",
-   "x": 2205.0,
-   "y": 3310.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n99",
-   "type": "text",
-   "text": "All tasks completed\n*(gate K1)*",
-   "x": 2205.0,
-   "y": 3532.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n100",
-   "type": "text",
-   "text": "**PM:** Close milestones\n*(gate K2)*",
-   "x": 2205.0,
-   "y": 3754.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n109",
-   "type": "text",
-   "text": "**All gates K1\u2013K4 pass?**",
-   "x": 2205.0,
-   "y": 3976.0,
-   "width": 240,
-   "height": 62,
-   "color": "2"
-  },
-  {
-   "id": "n111",
-   "type": "text",
-   "text": "**Advance to Closeout**",
-   "x": 2205.0,
-   "y": 4171.0,
-   "width": 260,
-   "height": 62,
-   "color": "5"
-  },
-  {
-   "id": "n115",
-   "type": "text",
-   "text": "**Engineer:** Submit Final\nInspection, Approved *(gate X1)*",
-   "x": 2730.0,
-   "y": 1978.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n116",
-   "type": "text",
-   "text": "**PM/Admin:** Upload COC\n*(gate X2)*",
-   "x": 2730.0,
-   "y": 2200.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n117",
-   "type": "text",
-   "text": "**HR:** Generate closeout\npayroll batch",
-   "x": 2730.0,
-   "y": 2422.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n118",
-   "type": "text",
-   "text": "**Finance:** Approve payroll\n*(gate X3)*",
-   "x": 2730.0,
-   "y": 2644.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n119",
-   "type": "text",
-   "text": "**PM:** Start Project Closeout\nworkflow *(gate X4)*",
-   "x": 2730.0,
-   "y": 2866.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n120",
-   "type": "text",
-   "text": "**PM:** Close all open\ndesign requests *(gate X5)*",
-   "x": 2730.0,
-   "y": 3088.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n121",
-   "type": "text",
-   "text": "**Finance/PM:** Settle all\nPR/orders *(gate X6)*",
-   "x": 2730.0,
-   "y": 3310.0,
-   "width": 260,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n128",
-   "type": "text",
-   "text": "**All gates X1\u2013X6 pass?**",
-   "x": 2730.0,
-   "y": 3532.0,
-   "width": 240,
-   "height": 62,
-   "color": "2"
-  },
-  {
-   "id": "n130",
-   "type": "text",
-   "text": "**Advance to Completed**\n(100%)",
-   "x": 2730.0,
-   "y": 3727.0,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n134",
-   "type": "text",
-   "text": "**Completed**\n100%",
-   "x": 3255.0,
-   "y": 3532.0,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n135",
-   "type": "text",
-   "text": "**Archived**\nAdmin-only advance.\nTerminal state.",
-   "x": 3255.0,
-   "y": 3727.0,
-   "width": 260,
-   "height": 114,
-   "color": "6"
-  },
-  {
-   "id": "n138",
-   "type": "text",
-   "text": "**On Hold**\nWrites locked. From\nDesign/Pre-Con/Construction",
-   "x": 1680.0,
-   "y": 1648.0,
-   "width": 240,
-   "height": 114,
-   "color": "2"
-  },
-  {
-   "id": "n139",
-   "type": "text",
-   "text": "**Cancelled**\nWrites locked.\nNeeds written reason",
-   "x": 2130.0,
-   "y": 1648.0,
-   "width": 240,
-   "height": 114,
-   "color": "1"
-  },
-  {
-   "id": "n143",
-   "type": "group",
-   "label": "Design Delivery track (Design-type projects only)",
-   "x": 630.0,
-   "y": 4756.0,
-   "width": 1020,
-   "height": 280,
-   "color": "6"
-  },
-  {
-   "id": "n144",
-   "type": "text",
-   "text": "Proposal phase:\nsame gates P1\u2013P5",
-   "x": 660.0,
-   "y": 4831.0,
-   "width": 240,
-   "height": 88
-  },
-  {
-   "id": "n145",
-   "type": "text",
-   "text": "Design phase gates:\nDP1 lead, DP2 files,\nD2 approved, D3 blueprint,\nD4 no open design requests",
-   "x": 1140.0,
-   "y": 4831.0,
-   "width": 260,
-   "height": 140
-  },
-  {
-   "id": "n146",
-   "type": "text",
-   "text": "Turnover phase gates:\nT1 doc on file, T2 client\naccept, T3 workflow done,\nT4 no open requests, T5 settled",
-   "x": 1680.0,
-   "y": 4831.0,
-   "width": 260,
-   "height": 140
-  },
-  {
-   "id": "n147",
-   "type": "text",
-   "text": "**Completed \u2192 Archived**",
-   "x": 1140.0,
-   "y": 5011.0,
-   "width": 240,
-   "height": 62,
-   "color": "5"
-  },
-  {
-   "id": "n151",
-   "type": "text",
-   "text": "**Step 3 \u00b7 Design requests**",
-   "x": 1050.0,
-   "y": 5553.0,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n152",
-   "type": "text",
-   "text": "**Note:** real module is\n`design/design-requests`.\nNo \"DCO\" role exists in the\nactual 10 ROLE_IDS \u2014 raisers are\nPM / Engineer / Admin, responders\nare Architect / Consultant / Admin.\n(DCO is an Orra-ERP proposal only.)",
-   "x": 0.0,
-   "y": 5808.0,
-   "width": 300,
-   "height": 218,
-   "color": "1"
-  },
-  {
-   "id": "n153",
-   "type": "text",
-   "text": "**Need design info\nor approval**",
-   "x": 900.0,
-   "y": 5808.0,
-   "width": 260,
-   "height": 88,
-   "color": "3"
-  },
-  {
-   "id": "n154",
-   "type": "text",
-   "text": "**Raise as RFI\n(Request for Information)\nor RFA\n(Request for Approval)?**",
-   "x": 900.0,
-   "y": 5925.0,
-   "width": 240,
-   "height": 140,
-   "color": "2"
-  },
-  {
-   "id": "n155",
-   "type": "text",
-   "text": "**PM/Engineer (Admin\nbreak-glass):** Create request\n\u2192 state: draft",
-   "x": 900.0,
-   "y": 6178.5,
-   "width": 260,
-   "height": 114
-  },
-  {
-   "id": "n156",
-   "type": "text",
-   "text": "**Raiser = Engineer?**",
-   "x": 900.0,
-   "y": 6373.5,
-   "width": 240,
-   "height": 62,
-   "color": "2"
-  },
-  {
-   "id": "n157",
-   "type": "text",
-   "text": "**PM/Admin:** Send request\n\u2192 state: open",
-   "x": 420.0,
-   "y": 6568.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n158",
-   "type": "text",
-   "text": "PM/Admin raised it\n\u2192 already open",
-   "x": 1380.0,
-   "y": 6568.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n159",
-   "type": "text",
-   "text": "Request **open**,\nsent to Architect/Consultant",
-   "x": 900.0,
-   "y": 6783.0,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n160",
-   "type": "text",
-   "text": "**Architect/Consultant\n(Admin break-glass):**\nAcknowledge \u2192 in_review",
-   "x": 900.0,
-   "y": 6978.0,
-   "width": 260,
-   "height": 114
-  },
-  {
-   "id": "n161",
-   "type": "text",
-   "text": "**Internal responder,\nor external client\nby email?**",
-   "x": 900.0,
-   "y": 7192.5,
-   "width": 240,
-   "height": 114,
-   "color": "2"
-  },
-  {
-   "id": "n162",
-   "type": "text",
-   "text": "**RFI \u2014 Architect/\nConsultant/Admin:**\nRespond with answer\n\u2192 status: **answered**",
-   "x": 150.0,
-   "y": 7407.0,
-   "width": 260,
-   "height": 140,
-   "color": "5"
-  },
-  {
-   "id": "n163",
-   "type": "text",
-   "text": "****RFA \u2014 Architect/\nConsultant/Admin:**\nRespond \u2014 choose outcome**",
-   "x": 660.0,
-   "y": 7407.0,
-   "width": 260,
-   "height": 114,
-   "color": "2"
-  },
-  {
-   "id": "n164",
-   "type": "text",
-   "text": "Outcome: **approved**",
-   "x": 270.0,
-   "y": 7660.5,
-   "width": 220,
-   "height": 62,
-   "color": "5"
-  },
-  {
-   "id": "n165",
-   "type": "text",
-   "text": "Outcome: **approved\nas noted**",
-   "x": 660.0,
-   "y": 7660.5,
-   "width": 220,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n166",
-   "type": "text",
-   "text": "Outcome: **rejected**",
-   "x": 1050.0,
-   "y": 7660.5,
-   "width": 220,
-   "height": 62,
-   "color": "1"
-  },
-  {
-   "id": "n167",
-   "type": "text",
-   "text": "Client replies by email\n(no login needed)",
-   "x": 1530.0,
-   "y": 7407.0,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n168",
-   "type": "text",
-   "text": "**Raiser (PM/Engineer):**\nRecord via client-replied\n(service refuses raiser\nresponding to internal req.)",
-   "x": 1530.0,
-   "y": 7621.5,
-   "width": 260,
-   "height": 140
-  },
-  {
-   "id": "n169",
-   "type": "text",
-   "text": "**Raiser:** No answer yet\n\u2192 follow-up",
-   "x": 150.0,
-   "y": 7894.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n170",
-   "type": "text",
-   "text": "**Raiser:** Resend\nemail notification",
-   "x": 150.0,
-   "y": 8128.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n171",
-   "type": "text",
-   "text": "RFA **decided**\n(approved / noted / rejected)",
-   "x": 660.0,
-   "y": 7894.5,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n172",
-   "type": "text",
-   "text": "**PM/Engineer:** Record\n**returned document**\n(RFA only, after decision \u2014\nname/position/date the\ncontractor's copy came back)",
-   "x": 660.0,
-   "y": 8128.5,
-   "width": 260,
-   "height": 166
-  },
-  {
-   "id": "n173",
-   "type": "text",
-   "text": "**Raiser:** Close request\n(after answered or decided)",
-   "x": 1140.0,
-   "y": 8401.5,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n200",
-   "type": "text",
-   "text": "**Admin/Owner/IT\nDesigner:** Attention\ndashboard \u2014 overdue,\nnever-sent drafts,\nstalled stages",
-   "x": 2070.0,
-   "y": 6198.0,
-   "width": 280,
-   "height": 166,
-   "color": "6"
-  },
-  {
-   "id": "n201",
-   "type": "text",
-   "text": "**Admin:** Trigger\nautomated sweep job",
-   "x": 2070.0,
-   "y": 6432.0,
-   "width": 280,
-   "height": 88
-  },
-  {
-   "id": "n202",
-   "type": "text",
-   "text": "**Any role:** View\nimpact-forecast\n(read-only cost/schedule\npreview before approving)",
-   "x": 2070.0,
-   "y": 6666.0,
-   "width": 280,
-   "height": 140
-  },
-  {
-   "id": "n206",
-   "type": "text",
-   "text": "**Step 4 \u00b7 Transmittals**",
-   "x": 3040.0,
-   "y": 5553.0,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n207",
-   "type": "group",
-   "label": "Transmittals (design/transmittals)",
-   "x": 2830.0,
-   "y": 5748.0,
-   "width": 1180,
-   "height": 280,
-   "color": "5"
-  },
-  {
-   "id": "n208",
-   "type": "text",
-   "text": "**PM/Engineer/Architect/\nAdmin:** Create transmittal",
-   "x": 2890.0,
-   "y": 5808.0,
-   "width": 280,
-   "height": 88
-  },
-  {
-   "id": "n209",
-   "type": "text",
-   "text": "Update transmittal\n(while draft)",
-   "x": 3400.0,
-   "y": 5808.0,
-   "width": 280,
-   "height": 88
-  },
-  {
-   "id": "n210",
-   "type": "text",
-   "text": "**Issue** \u2192 send to\nrecipients by email",
-   "x": 3910.0,
-   "y": 5808.0,
-   "width": 280,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n211",
-   "type": "text",
-   "text": "Resend email\nnotification",
-   "x": 3400.0,
-   "y": 6003.0,
-   "width": 280,
-   "height": 88
-  },
-  {
-   "id": "n212",
-   "type": "text",
-   "text": "Recipients record\nacknowledgements",
-   "x": 3910.0,
-   "y": 6003.0,
-   "width": 280,
-   "height": 88,
-   "color": "4"
-  },
-  {
-   "id": "n217",
-   "type": "text",
-   "text": "**Step 5 \u00b7 Purchase requests**",
-   "x": 5330.0,
-   "y": 5553.0,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n218",
-   "type": "group",
-   "label": "Purchase Requests (finance/purchase-requests)",
-   "x": 5120.0,
-   "y": 5748.0,
-   "width": 960,
-   "height": 340,
-   "color": "3"
-  },
-  {
-   "id": "n219",
-   "type": "text",
-   "text": "**Material or service\nneeded**",
-   "x": 5180.0,
-   "y": 5808.0,
-   "width": 260,
-   "height": 88,
-   "color": "3"
-  },
-  {
-   "id": "n220",
-   "type": "text",
-   "text": "**Engineer/PM:**\nCreate PR",
-   "x": 5180.0,
-   "y": 6003.0,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n221",
-   "type": "text",
-   "text": "****PM:** Endorse\nor reject PR?**",
-   "x": 5180.0,
-   "y": 6198.0,
-   "width": 240,
-   "height": 88,
-   "color": "2"
-  },
-  {
-   "id": "n222",
-   "type": "text",
-   "text": "**PM:** Reject PR\n(ends here)",
-   "x": 4670.0,
-   "y": 6393.0,
-   "width": 260,
-   "height": 88,
-   "color": "1"
-  },
-  {
-   "id": "n223",
-   "type": "text",
-   "text": "PR **endorsed**",
-   "x": 5180.0,
-   "y": 6393.0,
-   "width": 260,
-   "height": 62,
-   "color": "5"
-  },
-  {
-   "id": "n224",
-   "type": "text",
-   "text": "****Finance:** Approve\nor reject PR?**",
-   "x": 5180.0,
-   "y": 6588.0,
-   "width": 240,
-   "height": 88,
-   "color": "2"
-  },
-  {
-   "id": "n225",
-   "type": "text",
-   "text": "**Finance:** Reject PR\n(ends here)",
-   "x": 4670.0,
-   "y": 6783.0,
-   "width": 260,
-   "height": 88,
-   "color": "1"
-  },
-  {
-   "id": "n226",
-   "type": "text",
-   "text": "PR **approved**\n\u2192 ready for Procurement",
-   "x": 5180.0,
-   "y": 6783.0,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n227",
-   "type": "text",
-   "text": "**Engineer/PM/Finance/\nAdmin:** Cancel PR\n(at any point before order)",
-   "x": 5690.0,
-   "y": 6295.5,
-   "width": 300,
-   "height": 114,
-   "color": "1"
-  },
-  {
-   "id": "n236",
-   "type": "text",
-   "text": "**Step 6 \u00b7 Procurement orders**",
-   "x": 660.0,
-   "y": 8969.5,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n237",
-   "type": "group",
-   "label": "Procurement Orders (finance/procurement)",
-   "x": 450.0,
-   "y": 9164.5,
-   "width": 1220,
-   "height": 340,
-   "color": "3"
-  },
-  {
-   "id": "n238",
-   "type": "text",
-   "text": "**Finance:** Create order\n(after PR approved)",
-   "x": 510.0,
-   "y": 9224.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n239",
-   "type": "text",
-   "text": "**Admin:** Approve order\nabove limit",
-   "x": 0.0,
-   "y": 9224.5,
-   "width": 280,
-   "height": 88
-  },
-  {
-   "id": "n240",
-   "type": "text",
-   "text": "**Finance:** Ship order",
-   "x": 510.0,
-   "y": 9419.5,
-   "width": 260,
-   "height": 62
-  },
-  {
-   "id": "n241",
-   "type": "text",
-   "text": "**Receiver (Engineer/\nSite Personnel/PM/Admin \u2014\nnever the PR creator):**\nDeliver order",
-   "x": 510.0,
-   "y": 9614.5,
-   "width": 260,
-   "height": 140
-  },
-  {
-   "id": "n242",
-   "type": "text",
-   "text": "**Finance:** Pay order",
-   "x": 510.0,
-   "y": 9839.5,
-   "width": 260,
-   "height": 62,
-   "color": "5"
-  },
-  {
-   "id": "n243",
-   "type": "text",
-   "text": "**Finance:** Cancel\norder",
-   "x": 1080.0,
-   "y": 9419.5,
-   "width": 280,
-   "height": 88,
-   "color": "1"
-  },
-  {
-   "id": "n244",
-   "type": "text",
-   "text": "**Finance:** Resume\ncancelled order",
-   "x": 1080.0,
-   "y": 9614.5,
-   "width": 280,
-   "height": 88
-  },
-  {
-   "id": "n245",
-   "type": "text",
-   "text": "**Finance:** Void order\n(terminal)",
-   "x": 1080.0,
-   "y": 9809.5,
-   "width": 280,
-   "height": 88,
-   "color": "1"
-  },
-  {
-   "id": "n246",
-   "type": "text",
-   "text": "**All PRs/orders\nsettled?**",
-   "x": 510.0,
-   "y": 10079.5,
-   "width": 240,
-   "height": 88,
-   "color": "2"
-  },
-  {
-   "id": "n247",
-   "type": "text",
-   "text": "Unsettled blocks\nproject closeout\n*(gate X6)*",
-   "x": 510.0,
-   "y": 10274.5,
-   "width": 260,
-   "height": 114,
-   "color": "1"
-  },
-  {
-   "id": "n258",
-   "type": "text",
-   "text": "**Step 7 \u00b7 Attendance & payroll**",
-   "x": 2810.0,
-   "y": 8969.5,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n259",
-   "type": "text",
-   "text": "**HR:** Manage employee\nrecords (create/update/\ndelete)",
-   "x": 2150.0,
-   "y": 9224.5,
-   "width": 280,
-   "height": 114
-  },
-  {
-   "id": "n260",
-   "type": "text",
-   "text": "**Staff arrives**",
-   "x": 2660.0,
-   "y": 9224.5,
-   "width": 260,
-   "height": 62,
-   "color": "3"
-  },
-  {
-   "id": "n261",
-   "type": "text",
-   "text": "**Location?**",
-   "x": 2660.0,
-   "y": 9419.5,
-   "width": 240,
-   "height": 62,
-   "color": "2"
-  },
-  {
-   "id": "n262",
-   "type": "text",
-   "text": "**Office:** One-button\nclock-in",
-   "x": 2180.0,
-   "y": 9614.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n263",
-   "type": "text",
-   "text": "**Site:** Phone clock-in\nwith geolocation",
-   "x": 3140.0,
-   "y": 9614.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n264",
-   "type": "text",
-   "text": "**Inside geofence?**",
-   "x": 3140.0,
-   "y": 9809.5,
-   "width": 240,
-   "height": 62,
-   "color": "2"
-  },
-  {
-   "id": "n265",
-   "type": "text",
-   "text": "Flagged, not blocked",
-   "x": 3620.0,
-   "y": 9809.5,
-   "width": 240,
-   "height": 62
-  },
-  {
-   "id": "n266",
-   "type": "text",
-   "text": "Attendance record\ncreated",
-   "x": 2660.0,
-   "y": 10004.5,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n267",
-   "type": "text",
-   "text": "**HR:** Verify attendance\n(list + summary)",
-   "x": 2660.0,
-   "y": 10199.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n268",
-   "type": "text",
-   "text": "**HR:** Generate payroll\n(tracksheet)",
-   "x": 2660.0,
-   "y": 10394.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n269",
-   "type": "text",
-   "text": "**HR:** Compute gross\nlabor / gross tracking",
-   "x": 2660.0,
-   "y": 10589.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n270",
-   "type": "text",
-   "text": "**HR:** Submit payroll\nbatch",
-   "x": 2660.0,
-   "y": 10784.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n271",
-   "type": "text",
-   "text": "**Finance:** Review\npayroll batch",
-   "x": 2660.0,
-   "y": 10979.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n272",
-   "type": "text",
-   "text": "**Validation OK?**",
-   "x": 2660.0,
-   "y": 11174.5,
-   "width": 240,
-   "height": 62,
-   "color": "2"
-  },
-  {
-   "id": "n273",
-   "type": "text",
-   "text": "**HR:** Fix payroll\nentries",
-   "x": 2180.0,
-   "y": 10979.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n274",
-   "type": "text",
-   "text": "**Finance:** Approve\npayroll \u2192 Paid",
-   "x": 2660.0,
-   "y": 11369.5,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n275",
-   "type": "text",
-   "text": "Workforce report\n(reports/workforce)",
-   "x": 3170.0,
-   "y": 11174.5,
-   "width": 240,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n276",
-   "type": "text",
-   "text": "**HR/Admin/Owner:**\nFairness report\n(workforce-reports)",
-   "x": 3170.0,
-   "y": 11369.5,
-   "width": 260,
-   "height": 114,
-   "color": "5"
-  },
-  {
-   "id": "n277",
-   "type": "text",
-   "text": "Payroll summary report",
-   "x": 3170.0,
-   "y": 11564.5,
-   "width": 240,
-   "height": 62,
-   "color": "5"
-  },
-  {
-   "id": "n299",
-   "type": "text",
-   "text": "**Step 8 \u00b7 Document vault**",
-   "x": 4970.0,
-   "y": 8969.5,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n300",
-   "type": "group",
-   "label": "Secure Document Vault",
-   "x": 4760.0,
-   "y": 9164.5,
-   "width": 1600,
-   "height": 1160,
-   "color": "3"
-  },
-  {
-   "id": "n301",
-   "type": "text",
-   "text": "**User uploads a file**",
-   "x": 4820.0,
-   "y": 9224.5,
-   "width": 260,
-   "height": 62,
-   "color": "3"
-  },
-  {
-   "id": "n302",
-   "type": "text",
-   "text": "**Confidentiality\nlevel?**",
-   "x": 4820.0,
-   "y": 9419.5,
-   "width": 240,
-   "height": 88,
-   "color": "2"
-  },
-  {
-   "id": "n303",
-   "type": "text",
-   "text": "Internal/Confidential \u2192\nupload to Drive",
-   "x": 4340.0,
-   "y": 9614.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n304",
-   "type": "text",
-   "text": "Restricted \u2192 API\nencrypts (AES-GCM)",
-   "x": 5300.0,
-   "y": 9614.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n305",
-   "type": "text",
-   "text": "Upload ciphertext\nto Drive",
-   "x": 5300.0,
-   "y": 9809.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n306",
-   "type": "text",
-   "text": "SHA-256 hash computed\n+ stored",
-   "x": 4820.0,
-   "y": 10004.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n307",
-   "type": "text",
-   "text": "Record in stored_files\ntable",
-   "x": 4820.0,
-   "y": 10199.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n308",
-   "type": "text",
-   "text": "Log upload in\naudit trail",
-   "x": 4820.0,
-   "y": 10394.5,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n317",
-   "type": "text",
-   "text": "**User requests file**",
-   "x": 5870.0,
-   "y": 9224.5,
-   "width": 260,
-   "height": 62
-  },
-  {
-   "id": "n318",
-   "type": "text",
-   "text": "**Has access\ngrant?**",
-   "x": 5870.0,
-   "y": 9419.5,
-   "width": 240,
-   "height": 88,
-   "color": "2"
-  },
-  {
-   "id": "n319",
-   "type": "text",
-   "text": "Submit document access\nrequest (DAR)",
-   "x": 6380.0,
-   "y": 9614.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n320",
-   "type": "text",
-   "text": "**Admin:** Grant\nor deny access",
-   "x": 6380.0,
-   "y": 9809.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n321",
-   "type": "text",
-   "text": "**Download file**",
-   "x": 5870.0,
-   "y": 9614.5,
-   "width": 260,
-   "height": 62,
-   "color": "5"
-  },
-  {
-   "id": "n322",
-   "type": "text",
-   "text": "Restricted \u2192 API\ndecrypts before serving",
-   "x": 5870.0,
-   "y": 9809.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n323",
-   "type": "text",
-   "text": "Verify SHA-256\non download",
-   "x": 5870.0,
-   "y": 10004.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n324",
-   "type": "text",
-   "text": "Log download in\naudit trail",
-   "x": 5870.0,
-   "y": 10199.5,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n332",
-   "type": "text",
-   "text": "**New version uploaded**",
-   "x": 4820.0,
-   "y": 10514.5,
-   "width": 260,
-   "height": 62
-  },
-  {
-   "id": "n333",
-   "type": "text",
-   "text": "Link to same document,\nincrement version",
-   "x": 4820.0,
-   "y": 10709.5,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n336",
-   "type": "text",
-   "text": "**User requests\ndeletion**",
-   "x": 4820.0,
-   "y": 10964.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n337",
-   "type": "text",
-   "text": "1st approver: Admin",
-   "x": 4820.0,
-   "y": 11159.5,
-   "width": 260,
-   "height": 62
-  },
-  {
-   "id": "n338",
-   "type": "text",
-   "text": "2nd approver: Owner",
-   "x": 4820.0,
-   "y": 11354.5,
-   "width": 260,
-   "height": 62
-  },
-  {
-   "id": "n339",
-   "type": "text",
-   "text": "Permanent delete from\nDrive + database",
-   "x": 4820.0,
-   "y": 11549.5,
-   "width": 260,
-   "height": 88,
-   "color": "1"
-  },
-  {
-   "id": "n340",
-   "type": "text",
-   "text": "**Admin sets\nlegal hold**",
-   "x": 5330.0,
-   "y": 10964.5,
-   "width": 280,
-   "height": 88
-  },
-  {
-   "id": "n341",
-   "type": "text",
-   "text": "All deletion blocked\non this document",
-   "x": 5330.0,
-   "y": 11159.5,
-   "width": 280,
-   "height": 88,
-   "color": "1"
-  },
-  {
-   "id": "n346",
-   "type": "text",
-   "text": "**Staff opens\nGoogle Picker**",
-   "x": 4820.0,
-   "y": 11804.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n347",
-   "type": "text",
-   "text": "Select existing\nDrive files",
-   "x": 4820.0,
-   "y": 11999.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n348",
-   "type": "text",
-   "text": "App indexes:\nfile id + SHA-256",
-   "x": 4820.0,
-   "y": 12194.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n349",
-   "type": "text",
-   "text": "Optionally copy into\nmanaged folder tree",
-   "x": 4820.0,
-   "y": 12389.5,
-   "width": 260,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n353",
-   "type": "text",
-   "text": "**Architect:** CRUD\narchitect-specific documents\n(design/architect-documents)",
-   "x": 4820.0,
-   "y": 12644.5,
-   "width": 340,
-   "height": 114
-  },
-  {
-   "id": "n354",
-   "type": "text",
-   "text": "**Admin:** Manage document\ntype taxonomy\n(via platform/reference)",
-   "x": 5450.0,
-   "y": 12644.5,
-   "width": 340,
-   "height": 114
-  },
-  {
-   "id": "n355",
-   "type": "text",
-   "text": "**Step 9 \u00b7 Workflow engine**",
-   "x": 630.0,
-   "y": 13238.5,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n356",
-   "type": "text",
-   "text": "**Authorized role\nstarts a workflow**",
-   "x": 480.0,
-   "y": 13493.5,
-   "width": 260,
-   "height": 88,
-   "color": "3"
-  },
-  {
-   "id": "n357",
-   "type": "text",
-   "text": "Select from 8\nseeded templates",
-   "x": 480.0,
-   "y": 13688.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n358",
-   "type": "text",
-   "text": "Create workflow instance\nfor the project",
-   "x": 480.0,
-   "y": 13883.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n359",
-   "type": "text",
-   "text": "Stage 1: assigned\nrole acts",
-   "x": 480.0,
-   "y": 14078.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n360",
-   "type": "text",
-   "text": "**Decide?**",
-   "x": 480.0,
-   "y": 14273.5,
-   "width": 240,
-   "height": 62,
-   "color": "2"
-  },
-  {
-   "id": "n361",
-   "type": "text",
-   "text": "Approve \u2192 next stage",
-   "x": 0.0,
-   "y": 14468.5,
-   "width": 260,
-   "height": 62
-  },
-  {
-   "id": "n362",
-   "type": "text",
-   "text": "Reject \u2192 notify\ninitiator",
-   "x": 480.0,
-   "y": 14468.5,
-   "width": 260,
-   "height": 88,
-   "color": "1"
-  },
-  {
-   "id": "n363",
-   "type": "text",
-   "text": "Revise \u2192 initiator\nresubmits",
-   "x": 960.0,
-   "y": 14468.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n364",
-   "type": "text",
-   "text": "**More stages?**",
-   "x": 0.0,
-   "y": 14663.5,
-   "width": 240,
-   "height": 62,
-   "color": "2"
-  },
-  {
-   "id": "n365",
-   "type": "text",
-   "text": "Stage N: next\nrole acts",
-   "x": 0.0,
-   "y": 14858.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n366",
-   "type": "text",
-   "text": "**Workflow completed**",
-   "x": 0.0,
-   "y": 15053.5,
-   "width": 260,
-   "height": 62,
-   "color": "5"
-  },
-  {
-   "id": "n367",
-   "type": "text",
-   "text": "Attach files to\nworkflow",
-   "x": 1440.0,
-   "y": 13883.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n368",
-   "type": "text",
-   "text": "View impact forecast",
-   "x": 1440.0,
-   "y": 14078.5,
-   "width": 260,
-   "height": 62
-  },
-  {
-   "id": "n383",
-   "type": "text",
-   "text": "**Admin:** Create\nworkflow template",
-   "x": 1440.0,
-   "y": 14468.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n384",
-   "type": "text",
-   "text": "Define stages,\nroles, order",
-   "x": 1440.0,
-   "y": 14663.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n385",
-   "type": "text",
-   "text": "**Admin:** Delete\ntemplate",
-   "x": 1440.0,
-   "y": 14858.5,
-   "width": 260,
-   "height": 88
-  },
-  {
-   "id": "n388",
-   "type": "text",
-   "text": "**Engineer:** Starts\nbudget change workflow",
-   "x": 2010.0,
-   "y": 13883.5,
-   "width": 280,
-   "height": 88
-  },
-  {
-   "id": "n389",
-   "type": "text",
-   "text": "**Finance:** Review\nbudget impact",
-   "x": 2010.0,
-   "y": 14078.5,
-   "width": 280,
-   "height": 88
-  },
-  {
-   "id": "n390",
-   "type": "text",
-   "text": "**PM:** Approve\nor reject",
-   "x": 2010.0,
-   "y": 14273.5,
-   "width": 280,
-   "height": 88
-  },
-  {
-   "id": "n393",
-   "type": "text",
-   "text": "**Step 10 \u00b7 Governance & planning**",
-   "x": 3400.0,
-   "y": 13238.5,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n394",
-   "type": "group",
-   "label": "Project Governance & Planning (new)",
-   "x": 3190.0,
-   "y": 13433.5,
-   "width": 1560,
-   "height": 460,
-   "color": "4"
-  },
-  {
-   "id": "n395",
-   "type": "text",
-   "text": "AI generates plan\nsuggestion items\nper project",
-   "x": 3250.0,
-   "y": 13493.5,
-   "width": 280,
-   "height": 114,
-   "color": "3"
-  },
-  {
-   "id": "n396",
-   "type": "text",
-   "text": "**Architect/Consultant/\nOwner:** Read-only view",
-   "x": 3250.0,
-   "y": 13688.5,
-   "width": 280,
-   "height": 88
-  },
-  {
-   "id": "n397",
-   "type": "text",
-   "text": "****PM/Admin:** Accept,\ndiscard, or regenerate?**",
-   "x": 3250.0,
-   "y": 13883.5,
-   "width": 240,
-   "height": 88,
-   "color": "2"
-  },
-  {
-   "id": "n398",
-   "type": "text",
-   "text": "Accept (optionally\nassign to a user)",
-   "x": 2770.0,
-   "y": 14078.5,
-   "width": 280,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n399",
-   "type": "text",
-   "text": "Discard item",
-   "x": 3250.0,
-   "y": 14078.5,
-   "width": 280,
-   "height": 62,
-   "color": "1"
-  },
-  {
-   "id": "n400",
-   "type": "text",
-   "text": "Regenerate whole\nsuggestion set",
-   "x": 3730.0,
-   "y": 14078.5,
-   "width": 280,
-   "height": 88
-  },
-  {
-   "id": "n406",
-   "type": "text",
-   "text": "**PM (own projects)/\nAdmin:** Manage external\nstakeholder registry",
-   "x": 3940.0,
-   "y": 13493.5,
-   "width": 300,
-   "height": 114
-  },
-  {
-   "id": "n407",
-   "type": "text",
-   "text": "Create / update / delete\nstakeholder record",
-   "x": 3940.0,
-   "y": 13688.5,
-   "width": 300,
-   "height": 88
-  },
-  {
-   "id": "n408",
-   "type": "text",
-   "text": "Emails/phones visible\nonly to PM/Admin",
-   "x": 3940.0,
-   "y": 13883.5,
-   "width": 300,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n411",
-   "type": "text",
-   "text": "**Architect:** Submit\ndraft document revision\n+ attach files",
-   "x": 4480.0,
-   "y": 13493.5,
-   "width": 300,
-   "height": 114
-  },
-  {
-   "id": "n412",
-   "type": "text",
-   "text": "**Consultant/PM/Admin:**\nDecide status\n(patch /:id/status)",
-   "x": 4480.0,
-   "y": 13688.5,
-   "width": 300,
-   "height": 114
-  },
-  {
-   "id": "n413",
-   "type": "text",
-   "text": "Summary, compare,\nhistory by item,\ndownload",
-   "x": 4480.0,
-   "y": 13883.5,
-   "width": 300,
-   "height": 114,
-   "color": "5"
-  },
-  {
-   "id": "n416",
-   "type": "text",
-   "text": "**All roles:** Calendar \u2014\nread-only, role-scoped,\n60s cache, aggregates events\nfrom other modules",
-   "x": 3250.0,
-   "y": 14303.5,
-   "width": 320,
-   "height": 140,
-   "color": "5"
-  },
-  {
-   "id": "n417",
-   "type": "text",
-   "text": "**Project dashboard:**\nsummary, cycle-times\n(Owner/Admin/IT Designer),\nworkforce board",
-   "x": 3820.0,
-   "y": 14303.5,
-   "width": 320,
-   "height": 140,
-   "color": "5"
-  },
-  {
-   "id": "n418",
-   "type": "text",
-   "text": "**Owner/Admin/IT\nDesigner:** Company-wide\nworkforce overview",
-   "x": 4390.0,
-   "y": 14303.5,
-   "width": 320,
-   "height": 114,
-   "color": "5"
-  },
-  {
-   "id": "n421",
-   "type": "text",
-   "text": "**Step 11 \u00b7 Account & support**",
-   "x": 5470.0,
-   "y": 13238.5,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n422",
-   "type": "group",
-   "label": "Account, Support & Notifications (new)",
-   "x": 5260.0,
-   "y": 13433.5,
-   "width": 1260,
-   "height": 300,
-   "color": "6"
-  },
-  {
-   "id": "n423",
-   "type": "text",
-   "text": "**Any role except\nIT Designer:** File account\nsupport request\n(password reset, email\nchange, role access,\ncannot sign in, other)",
-   "x": 5320.0,
-   "y": 13493.5,
-   "width": 320,
-   "height": 192
-  },
-  {
-   "id": "n424",
-   "type": "text",
-   "text": "Requester sees\nonly own requests",
-   "x": 5320.0,
-   "y": 13778.5,
-   "width": 320,
-   "height": 88
-  },
-  {
-   "id": "n425",
-   "type": "text",
-   "text": "**IT Designer:** Sees\nfull inbox, resolves\nor declines (resolution\nnote required to close)",
-   "x": 5890.0,
-   "y": 13493.5,
-   "width": 320,
-   "height": 140
-  },
-  {
-   "id": "n428",
-   "type": "text",
-   "text": "**Any user:** Toggle\nemailOverdueReminders\n(user-settings, default on)\n\u2192 feeds daily overdue job",
-   "x": 6460.0,
-   "y": 13493.5,
-   "width": 320,
-   "height": 140
-  },
-  {
-   "id": "n429",
-   "type": "text",
-   "text": "**Any role:** Live\nnotification feed\n(get/stream/live SSE)",
-   "x": 5890.0,
-   "y": 13778.5,
-   "width": 320,
-   "height": 114,
-   "color": "5"
-  },
-  {
-   "id": "n430",
-   "type": "text",
-   "text": "Mark notification read.\nCreated by server events\nonly \u2014 no public POST\n(no cross-role spoofing)",
-   "x": 6460.0,
-   "y": 13778.5,
-   "width": 320,
-   "height": 140
-  },
-  {
-   "id": "n432",
-   "type": "text",
-   "text": "**Step 12 \u00b7 Finance reporting**",
-   "x": 210.0,
-   "y": 15595.5,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n433",
-   "type": "group",
-   "label": "Finance Reporting & Reference Data (new)",
-   "x": 0.0,
-   "y": 15790.5,
-   "width": 1560,
-   "height": 300,
-   "color": "3"
-  },
-  {
-   "id": "n434",
-   "type": "text",
-   "text": "**Finance roles:** Cash-flow\nview (read-only)",
-   "x": 60.0,
-   "y": 15850.5,
-   "width": 280,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n435",
-   "type": "text",
-   "text": "**Finance roles:** Project\nprofitability view",
-   "x": 570.0,
-   "y": 15850.5,
-   "width": 280,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n436",
-   "type": "text",
-   "text": "**Finance roles:** Company\nfinancial summary",
-   "x": 1080.0,
-   "y": 15850.5,
-   "width": 280,
-   "height": 88,
-   "color": "5"
-  },
-  {
-   "id": "n437",
-   "type": "text",
-   "text": "**Admin/IT Designer/\nOwner:** Reconciliation\nview (read-only)",
-   "x": 1590.0,
-   "y": 15850.5,
-   "width": 280,
-   "height": 114,
-   "color": "5"
-  },
-  {
-   "id": "n438",
-   "type": "text",
-   "text": "**Finance Manager:**\nManage expense categories\n(create/update/retire/restore)",
-   "x": 60.0,
-   "y": 16045.5,
-   "width": 320,
-   "height": 114
-  },
-  {
-   "id": "n439",
-   "type": "text",
-   "text": "Most roles: read\ncategory dropdown\n(finance/categories)",
-   "x": 630.0,
-   "y": 16045.5,
-   "width": 300,
-   "height": 114
-  },
-  {
-   "id": "n440",
-   "type": "text",
-   "text": "Material price reference\ndata (backs PR/BCR\npricing)",
-   "x": 1200.0,
-   "y": 16045.5,
-   "width": 300,
-   "height": 114
-  },
-  {
-   "id": "n441",
-   "type": "text",
-   "text": "**IT Designer:** View AI\nvalidation config;\n**Admin:** refresh reference\ncost catalog (manual)",
-   "x": 1770.0,
-   "y": 16045.5,
-   "width": 300,
-   "height": 140,
-   "color": "4"
-  },
-  {
-   "id": "n445",
-   "type": "text",
-   "text": "**Step 13 \u00b7 Admin & platform**",
-   "x": 2700.0,
-   "y": 15595.5,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n446",
-   "type": "group",
-   "label": "IT Designer",
-   "x": 2550.0,
-   "y": 15850.5,
-   "width": 300,
-   "height": 300,
-   "color": "5"
-  },
-  {
-   "id": "n447",
-   "type": "text",
-   "text": "\u2022 Manage user accounts\n(create, update, delete)\n\u2022 Manage roles & permissions\n\u2022 Resolve/decline support\nrequests (own inbox hidden)\n\u2022 View audit logs & security\n\u2022 Manage document types\n\u2022 View reconciliation data\n\u2022 View AI validation config",
-   "x": 2580.0,
-   "y": 15895.5,
-   "width": 260,
-   "height": 270
-  },
-  {
-   "id": "n448",
-   "type": "group",
-   "label": "Admin Manager",
-   "x": 3120.0,
-   "y": 15850.5,
-   "width": 300,
-   "height": 300,
-   "color": "2"
-  },
-  {
-   "id": "n449",
-   "type": "text",
-   "text": "\u2022 All PM overrides\n\u2022 Archive projects (Admin only)\n\u2022 Manage workflow templates\n\u2022 Override PM approvals\n(needs 10+ char reason)\n\u2022 Approve orders above limit\n\u2022 Trigger design-request sweep\n\u2022 Refresh AI reference catalog",
-   "x": 3150.0,
-   "y": 15895.5,
-   "width": 260,
-   "height": 250
-  },
-  {
-   "id": "n450",
-   "type": "group",
-   "label": "Owner",
-   "x": 3690.0,
-   "y": 15850.5,
-   "width": 300,
-   "height": 300,
-   "color": "6"
-  },
-  {
-   "id": "n451",
-   "type": "text",
-   "text": "\u2022 View all dashboards\n(read-only)\n\u2022 Approve purge & legal hold\n\u2022 Owner portfolio view\n\u2022 Owner approval of proposals\n\u2022 Account recovery for\nIT Designer\n\u2022 Design-request attention\ndashboard",
-   "x": 3720.0,
-   "y": 15895.5,
-   "width": 260,
-   "height": 270
-  },
-  {
-   "id": "n452",
-   "type": "group",
-   "label": "Automated Jobs",
-   "x": 4260.0,
-   "y": 15850.5,
-   "width": 300,
-   "height": 300,
-   "color": "3"
-  },
-  {
-   "id": "n453",
-   "type": "text",
-   "text": "\u2022 8 advisory signal rules\n(see next section)\n\u2022 Attendance exception\ndetection\n\u2022 Overdue task notifications\n(email, if user opts in)\n\u2022 Design request sweep\n\u2022 Notification delivery\n(server-only, SSE)",
-   "x": 4290.0,
-   "y": 15895.5,
-   "width": 260,
-   "height": 270
-  },
-  {
-   "id": "n454",
-   "type": "text",
-   "text": "**Step 14 \u00b7 Advisory signals**",
-   "x": 5190.0,
-   "y": 15595.5,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n455",
-   "type": "text",
-   "text": "**8 Advisory Decision-Support Signals**\n\n1. Cost variance \u2014 actual vs planned budget\n2. Cumulative change impact \u2014 total COs as % of contract\n3. Burn vs progress \u2014 money spent vs % complete\n4. Issue recurrence \u2014 same issue category repeating\n5. Stalled stage \u2014 workflow stuck past threshold\n6. Projected finish \u2014 estimate vs deadline\n7. Overdue tasks \u2014 past due date\n8. Milestone slip \u2014 behind estimated date",
-   "x": 5040.0,
-   "y": 15850.5,
-   "width": 640,
-   "height": 296,
-   "color": "3"
-  },
-  {
-   "id": "n456",
-   "type": "text",
-   "text": "**Step 15 \u00b7 Role summary**",
-   "x": 150.0,
-   "y": 16665.5,
-   "width": 240,
-   "height": 62,
-   "color": "6"
-  },
-  {
-   "id": "n457",
-   "type": "group",
-   "label": "Role Action Summary (10 real roles \u2014 no DCO)",
-   "x": 0.0,
-   "y": 16920.5,
-   "width": 660,
-   "height": 500,
-   "color": "5"
-  },
-  {
-   "id": "n458",
-   "type": "text",
-   "text": "**Owner** \u2014 read-only all; approves purge/legal hold; design-\nrequest attention dashboard\n\n**Admin** \u2014 overrides, archive, templates, order limit approval,\nsweep job, support inbox fallback\n\n**IT Designer** \u2014 users, roles, audit logs, support requests,\nAI validation config, document types\n\n**Project Manager** \u2014 projects, milestones, phase advance,\ndesign-request send/raise, stakeholders, transmittals\n\n**HR** \u2014 payroll, employee records, attendance, payroll reports\n\n**Finance Manager** \u2014 budgets, purchase requests, orders,\npayments, payroll approval, categories, cash-flow\n\n**Architect** \u2014 proposals, designs, blueprints, design-request\nacknowledge/respond, revisions, architect documents\n\n**Engineer** \u2014 requirements, purchase requests, tasks, issues,\ninspections, design requests (draft), transmittals\n\n**Consultant** \u2014 design/proposal review, design-request\nacknowledge/respond, revision decisions\n\n**Site Personnel** \u2014 task status, attendance, daily reports,\norder delivery (if not PR creator)",
-   "x": 30.0,
-   "y": 16965.5,
-   "width": 620,
-   "height": 764
-  }
- ],
- "edges": [
-  {
-   "id": "n10",
-   "fromNode": "n3",
-   "fromSide": "right",
-   "toNode": "n4",
-   "toSide": "left"
-  },
-  {
-   "id": "n11",
-   "fromNode": "n4",
-   "fromSide": "right",
-   "toNode": "n5",
-   "toSide": "left"
-  },
-  {
-   "id": "n12",
-   "fromNode": "n5",
-   "fromSide": "right",
-   "toNode": "n6",
-   "toSide": "left",
-   "label": "valid"
-  },
-  {
-   "id": "n13",
-   "fromNode": "n4",
-   "fromSide": "bottom",
-   "toNode": "n7",
-   "toSide": "top"
-  },
-  {
-   "id": "n14",
-   "fromNode": "n7",
-   "fromSide": "right",
-   "toNode": "n8",
-   "toSide": "left"
-  },
-  {
-   "id": "n15",
-   "fromNode": "n8",
-   "fromSide": "top",
-   "toNode": "n4",
-   "toSide": "bottom"
-  },
-  {
-   "id": "n16",
-   "fromNode": "n6",
-   "fromSide": "right",
-   "toNode": "n9",
-   "toSide": "left"
-  },
-  {
-   "id": "n25",
-   "fromNode": "n18",
-   "fromSide": "bottom",
-   "toNode": "n19",
-   "toSide": "top"
-  },
-  {
-   "id": "n26",
-   "fromNode": "n19",
-   "fromSide": "bottom",
-   "toNode": "n20",
-   "toSide": "top"
-  },
-  {
-   "id": "n27",
-   "fromNode": "n20",
-   "fromSide": "bottom",
-   "toNode": "n21",
-   "toSide": "top"
-  },
-  {
-   "id": "n28",
-   "fromNode": "n21",
-   "fromSide": "bottom",
-   "toNode": "n22",
-   "toSide": "top"
-  },
-  {
-   "id": "n29",
-   "fromNode": "n22",
-   "fromSide": "bottom",
-   "toNode": "n23",
-   "toSide": "top"
-  },
-  {
-   "id": "n30",
-   "fromNode": "n23",
-   "fromSide": "bottom",
-   "toNode": "n24",
-   "toSide": "top"
-  },
-  {
-   "id": "n32",
-   "fromNode": "n24",
-   "fromSide": "bottom",
-   "toNode": "n31",
-   "toSide": "top"
-  },
-  {
-   "id": "n35",
-   "fromNode": "n31",
-   "fromSide": "left",
-   "toNode": "n33",
-   "toSide": "left",
-   "label": "Revision\nRequested"
-  },
-  {
-   "id": "n36",
-   "fromNode": "n31",
-   "fromSide": "left",
-   "toNode": "n34",
-   "toSide": "left",
-   "label": "Rejected"
-  },
-  {
-   "id": "n37",
-   "fromNode": "n33",
-   "fromSide": "top",
-   "toNode": "n23",
-   "toSide": "left",
-   "label": "resubmit"
-  },
-  {
-   "id": "n41",
-   "fromNode": "n38",
-   "fromSide": "bottom",
-   "toNode": "n39",
-   "toSide": "top"
-  },
-  {
-   "id": "n42",
-   "fromNode": "n39",
-   "fromSide": "bottom",
-   "toNode": "n40",
-   "toSide": "top"
-  },
-  {
-   "id": "n43",
-   "fromNode": "n31",
-   "fromSide": "bottom",
-   "toNode": "n38",
-   "toSide": "top",
-   "label": "Approved"
-  },
-  {
-   "id": "n45",
-   "fromNode": "n40",
-   "fromSide": "bottom",
-   "toNode": "n44",
-   "toSide": "top"
-  },
-  {
-   "id": "n47",
-   "fromNode": "n44",
-   "fromSide": "bottom",
-   "toNode": "n46",
-   "toSide": "top",
-   "label": "yes"
-  },
-  {
-   "id": "n48",
-   "fromNode": "n44",
-   "fromSide": "left",
-   "toNode": "n38",
-   "toSide": "left",
-   "label": "no \u2014 fix"
-  },
-  {
-   "id": "n53",
-   "fromNode": "n49",
-   "fromSide": "bottom",
-   "toNode": "n50",
-   "toSide": "top"
-  },
-  {
-   "id": "n54",
-   "fromNode": "n50",
-   "fromSide": "bottom",
-   "toNode": "n51",
-   "toSide": "top"
-  },
-  {
-   "id": "n55",
-   "fromNode": "n51",
-   "fromSide": "bottom",
-   "toNode": "n52",
-   "toSide": "top"
-  },
-  {
-   "id": "n57",
-   "fromNode": "n52",
-   "fromSide": "bottom",
-   "toNode": "n56",
-   "toSide": "top"
-  },
-  {
-   "id": "n60",
-   "fromNode": "n58",
-   "fromSide": "bottom",
-   "toNode": "n59",
-   "toSide": "top"
-  },
-  {
-   "id": "n61",
-   "fromNode": "n56",
-   "fromSide": "bottom",
-   "toNode": "n58",
-   "toSide": "top",
-   "label": "approved"
-  },
-  {
-   "id": "n62",
-   "fromNode": "n56",
-   "fromSide": "left",
-   "toNode": "n51",
-   "toSide": "left",
-   "label": "changes needed"
-  },
-  {
-   "id": "n64",
-   "fromNode": "n59",
-   "fromSide": "bottom",
-   "toNode": "n63",
-   "toSide": "top"
-  },
-  {
-   "id": "n66",
-   "fromNode": "n63",
-   "fromSide": "bottom",
-   "toNode": "n65",
-   "toSide": "top",
-   "label": "yes"
-  },
-  {
-   "id": "n67",
-   "fromNode": "n63",
-   "fromSide": "left",
-   "toNode": "n49",
-   "toSide": "left",
-   "label": "no \u2014 fix"
-  },
-  {
-   "id": "n68",
-   "fromNode": "n46",
-   "fromSide": "right",
-   "toNode": "n49",
-   "toSide": "top"
-  },
-  {
-   "id": "n78",
-   "fromNode": "n69",
-   "fromSide": "bottom",
-   "toNode": "n70",
-   "toSide": "top"
-  },
-  {
-   "id": "n79",
-   "fromNode": "n70",
-   "fromSide": "bottom",
-   "toNode": "n71",
-   "toSide": "top"
-  },
-  {
-   "id": "n80",
-   "fromNode": "n71",
-   "fromSide": "bottom",
-   "toNode": "n72",
-   "toSide": "top"
-  },
-  {
-   "id": "n81",
-   "fromNode": "n72",
-   "fromSide": "bottom",
-   "toNode": "n73",
-   "toSide": "top"
-  },
-  {
-   "id": "n82",
-   "fromNode": "n73",
-   "fromSide": "bottom",
-   "toNode": "n74",
-   "toSide": "top"
-  },
-  {
-   "id": "n83",
-   "fromNode": "n74",
-   "fromSide": "bottom",
-   "toNode": "n75",
-   "toSide": "top"
-  },
-  {
-   "id": "n84",
-   "fromNode": "n75",
-   "fromSide": "bottom",
-   "toNode": "n76",
-   "toSide": "top"
-  },
-  {
-   "id": "n85",
-   "fromNode": "n76",
-   "fromSide": "bottom",
-   "toNode": "n77",
-   "toSide": "top"
-  },
-  {
-   "id": "n87",
-   "fromNode": "n77",
-   "fromSide": "bottom",
-   "toNode": "n86",
-   "toSide": "top"
-  },
-  {
-   "id": "n89",
-   "fromNode": "n86",
-   "fromSide": "bottom",
-   "toNode": "n88",
-   "toSide": "top",
-   "label": "yes"
-  },
-  {
-   "id": "n90",
-   "fromNode": "n86",
-   "fromSide": "left",
-   "toNode": "n69",
-   "toSide": "left",
-   "label": "no \u2014 fix"
-  },
-  {
-   "id": "n91",
-   "fromNode": "n65",
-   "fromSide": "right",
-   "toNode": "n69",
-   "toSide": "top"
-  },
-  {
-   "id": "n101",
-   "fromNode": "n92",
-   "fromSide": "bottom",
-   "toNode": "n93",
-   "toSide": "top"
-  },
-  {
-   "id": "n102",
-   "fromNode": "n93",
-   "fromSide": "bottom",
-   "toNode": "n94",
-   "toSide": "top"
-  },
-  {
-   "id": "n103",
-   "fromNode": "n94",
-   "fromSide": "bottom",
-   "toNode": "n95",
-   "toSide": "top"
-  },
-  {
-   "id": "n104",
-   "fromNode": "n95",
-   "fromSide": "bottom",
-   "toNode": "n96",
-   "toSide": "top"
-  },
-  {
-   "id": "n105",
-   "fromNode": "n96",
-   "fromSide": "bottom",
-   "toNode": "n97",
-   "toSide": "top"
-  },
-  {
-   "id": "n106",
-   "fromNode": "n97",
-   "fromSide": "bottom",
-   "toNode": "n98",
-   "toSide": "top"
-  },
-  {
-   "id": "n107",
-   "fromNode": "n98",
-   "fromSide": "bottom",
-   "toNode": "n99",
-   "toSide": "top"
-  },
-  {
-   "id": "n108",
-   "fromNode": "n99",
-   "fromSide": "bottom",
-   "toNode": "n100",
-   "toSide": "top"
-  },
-  {
-   "id": "n110",
-   "fromNode": "n100",
-   "fromSide": "bottom",
-   "toNode": "n109",
-   "toSide": "top"
-  },
-  {
-   "id": "n112",
-   "fromNode": "n109",
-   "fromSide": "bottom",
-   "toNode": "n111",
-   "toSide": "top",
-   "label": "yes"
-  },
-  {
-   "id": "n113",
-   "fromNode": "n109",
-   "fromSide": "left",
-   "toNode": "n92",
-   "toSide": "left",
-   "label": "no \u2014 continue work"
-  },
-  {
-   "id": "n114",
-   "fromNode": "n88",
-   "fromSide": "right",
-   "toNode": "n92",
-   "toSide": "top"
-  },
-  {
-   "id": "n122",
-   "fromNode": "n115",
-   "fromSide": "bottom",
-   "toNode": "n116",
-   "toSide": "top"
-  },
-  {
-   "id": "n123",
-   "fromNode": "n116",
-   "fromSide": "bottom",
-   "toNode": "n117",
-   "toSide": "top"
-  },
-  {
-   "id": "n124",
-   "fromNode": "n117",
-   "fromSide": "bottom",
-   "toNode": "n118",
-   "toSide": "top"
-  },
-  {
-   "id": "n125",
-   "fromNode": "n118",
-   "fromSide": "bottom",
-   "toNode": "n119",
-   "toSide": "top"
-  },
-  {
-   "id": "n126",
-   "fromNode": "n119",
-   "fromSide": "bottom",
-   "toNode": "n120",
-   "toSide": "top"
-  },
-  {
-   "id": "n127",
-   "fromNode": "n120",
-   "fromSide": "bottom",
-   "toNode": "n121",
-   "toSide": "top"
-  },
-  {
-   "id": "n129",
-   "fromNode": "n121",
-   "fromSide": "bottom",
-   "toNode": "n128",
-   "toSide": "top"
-  },
-  {
-   "id": "n131",
-   "fromNode": "n128",
-   "fromSide": "bottom",
-   "toNode": "n130",
-   "toSide": "top",
-   "label": "yes"
-  },
-  {
-   "id": "n132",
-   "fromNode": "n128",
-   "fromSide": "left",
-   "toNode": "n115",
-   "toSide": "left",
-   "label": "no \u2014 fix"
-  },
-  {
-   "id": "n133",
-   "fromNode": "n111",
-   "fromSide": "right",
-   "toNode": "n115",
-   "toSide": "top"
-  },
-  {
-   "id": "n136",
-   "fromNode": "n134",
-   "fromSide": "bottom",
-   "toNode": "n135",
-   "toSide": "top"
-  },
-  {
-   "id": "n137",
-   "fromNode": "n130",
-   "fromSide": "right",
-   "toNode": "n134",
-   "toSide": "left"
-  },
-  {
-   "id": "n140",
-   "fromNode": "n49",
-   "fromSide": "top",
-   "toNode": "n138",
-   "toSide": "bottom",
-   "label": "hold"
-  },
-  {
-   "id": "n141",
-   "fromNode": "n138",
-   "fromSide": "bottom",
-   "toNode": "n49",
-   "toSide": "top",
-   "label": "resume"
-  },
-  {
-   "id": "n142",
-   "fromNode": "n69",
-   "fromSide": "top",
-   "toNode": "n139",
-   "toSide": "bottom",
-   "label": "cancel"
-  },
-  {
-   "id": "n148",
-   "fromNode": "n144",
-   "fromSide": "right",
-   "toNode": "n145",
-   "toSide": "left"
-  },
-  {
-   "id": "n149",
-   "fromNode": "n145",
-   "fromSide": "right",
-   "toNode": "n146",
-   "toSide": "left"
-  },
-  {
-   "id": "n150",
-   "fromNode": "n145",
-   "fromSide": "bottom",
-   "toNode": "n147",
-   "toSide": "top"
-  },
-  {
-   "id": "n174",
-   "fromNode": "n153",
-   "fromSide": "bottom",
-   "toNode": "n154",
-   "toSide": "top"
-  },
-  {
-   "id": "n175",
-   "fromNode": "n154",
-   "fromSide": "bottom",
-   "toNode": "n155",
-   "toSide": "top",
-   "label": "either kind"
-  },
-  {
-   "id": "n176",
-   "fromNode": "n155",
-   "fromSide": "bottom",
-   "toNode": "n156",
-   "toSide": "top"
-  },
-  {
-   "id": "n177",
-   "fromNode": "n156",
-   "fromSide": "left",
-   "toNode": "n157",
-   "toSide": "top",
-   "label": "yes \u2014 stays\ndraft until sent"
-  },
-  {
-   "id": "n178",
-   "fromNode": "n156",
-   "fromSide": "right",
-   "toNode": "n158",
-   "toSide": "top",
-   "label": "no (PM/Admin)"
-  },
-  {
-   "id": "n179",
-   "fromNode": "n157",
-   "fromSide": "bottom",
-   "toNode": "n159",
-   "toSide": "left"
-  },
-  {
-   "id": "n180",
-   "fromNode": "n158",
-   "fromSide": "bottom",
-   "toNode": "n159",
-   "toSide": "right"
-  },
-  {
-   "id": "n181",
-   "fromNode": "n159",
-   "fromSide": "bottom",
-   "toNode": "n160",
-   "toSide": "top"
-  },
-  {
-   "id": "n182",
-   "fromNode": "n160",
-   "fromSide": "bottom",
-   "toNode": "n161",
-   "toSide": "top"
-  },
-  {
-   "id": "n183",
-   "fromNode": "n161",
-   "fromSide": "left",
-   "toNode": "n162",
-   "toSide": "top",
-   "label": "internal, RFI"
-  },
-  {
-   "id": "n184",
-   "fromNode": "n161",
-   "fromSide": "left",
-   "toNode": "n163",
-   "toSide": "top",
-   "label": "internal, RFA"
-  },
-  {
-   "id": "n185",
-   "fromNode": "n161",
-   "fromSide": "right",
-   "toNode": "n167",
-   "toSide": "top",
-   "label": "external/\nclient"
-  },
-  {
-   "id": "n186",
-   "fromNode": "n167",
-   "fromSide": "bottom",
-   "toNode": "n168",
-   "toSide": "top"
-  },
-  {
-   "id": "n187",
-   "fromNode": "n163",
-   "fromSide": "left",
-   "toNode": "n164",
-   "toSide": "top",
-   "label": "approved"
-  },
-  {
-   "id": "n188",
-   "fromNode": "n163",
-   "fromSide": "bottom",
-   "toNode": "n165",
-   "toSide": "top",
-   "label": "approved\nas noted"
-  },
-  {
-   "id": "n189",
-   "fromNode": "n163",
-   "fromSide": "right",
-   "toNode": "n166",
-   "toSide": "top",
-   "label": "rejected"
-  },
-  {
-   "id": "n190",
-   "fromNode": "n164",
-   "fromSide": "bottom",
-   "toNode": "n171",
-   "toSide": "left"
-  },
-  {
-   "id": "n191",
-   "fromNode": "n165",
-   "fromSide": "bottom",
-   "toNode": "n171",
-   "toSide": "top"
-  },
-  {
-   "id": "n192",
-   "fromNode": "n166",
-   "fromSide": "bottom",
-   "toNode": "n171",
-   "toSide": "right"
-  },
-  {
-   "id": "n193",
-   "fromNode": "n171",
-   "fromSide": "bottom",
-   "toNode": "n172",
-   "toSide": "top"
-  },
-  {
-   "id": "n194",
-   "fromNode": "n172",
-   "fromSide": "right",
-   "toNode": "n173",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "n195",
-   "fromNode": "n162",
-   "fromSide": "right",
-   "toNode": "n173",
-   "toSide": "top",
-   "label": "answered",
-   "color": "4"
-  },
-  {
-   "id": "n196",
-   "fromNode": "n162",
-   "fromSide": "bottom",
-   "toNode": "n169",
-   "toSide": "top",
-   "label": "no answer"
-  },
-  {
-   "id": "n197",
-   "fromNode": "n168",
-   "fromSide": "left",
-   "toNode": "n169",
-   "toSide": "right",
-   "label": "no answer"
-  },
-  {
-   "id": "n198",
-   "fromNode": "n169",
-   "fromSide": "bottom",
-   "toNode": "n170",
-   "toSide": "top"
-  },
-  {
-   "id": "n199",
-   "fromNode": "n169",
-   "fromSide": "right",
-   "toNode": "n173",
-   "toSide": "left",
-   "label": "later answered"
-  },
-  {
-   "id": "n203",
-   "fromNode": "n159",
-   "fromSide": "right",
-   "toNode": "n200",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "n204",
-   "fromNode": "n200",
-   "fromSide": "bottom",
-   "toNode": "n201",
-   "toSide": "top"
-  },
-  {
-   "id": "n205",
-   "fromNode": "n159",
-   "fromSide": "right",
-   "toNode": "n202",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "n213",
-   "fromNode": "n208",
-   "fromSide": "right",
-   "toNode": "n209",
-   "toSide": "left"
-  },
-  {
-   "id": "n214",
-   "fromNode": "n209",
-   "fromSide": "right",
-   "toNode": "n210",
-   "toSide": "left"
-  },
-  {
-   "id": "n215",
-   "fromNode": "n210",
-   "fromSide": "bottom",
-   "toNode": "n212",
-   "toSide": "top"
-  },
-  {
-   "id": "n216",
-   "fromNode": "n210",
-   "fromSide": "left",
-   "toNode": "n211",
-   "toSide": "top"
-  },
-  {
-   "id": "n228",
-   "fromNode": "n219",
-   "fromSide": "bottom",
-   "toNode": "n220",
-   "toSide": "top"
-  },
-  {
-   "id": "n229",
-   "fromNode": "n220",
-   "fromSide": "bottom",
-   "toNode": "n221",
-   "toSide": "top"
-  },
-  {
-   "id": "n230",
-   "fromNode": "n221",
-   "fromSide": "left",
-   "toNode": "n222",
-   "toSide": "top",
-   "label": "reject"
-  },
-  {
-   "id": "n231",
-   "fromNode": "n221",
-   "fromSide": "bottom",
-   "toNode": "n223",
-   "toSide": "top",
-   "label": "endorse"
-  },
-  {
-   "id": "n232",
-   "fromNode": "n223",
-   "fromSide": "bottom",
-   "toNode": "n224",
-   "toSide": "top"
-  },
-  {
-   "id": "n233",
-   "fromNode": "n224",
-   "fromSide": "left",
-   "toNode": "n225",
-   "toSide": "top",
-   "label": "reject"
-  },
-  {
-   "id": "n234",
-   "fromNode": "n224",
-   "fromSide": "bottom",
-   "toNode": "n226",
-   "toSide": "top",
-   "label": "approve"
-  },
-  {
-   "id": "n235",
-   "fromNode": "n220",
-   "fromSide": "right",
-   "toNode": "n227",
-   "toSide": "left",
-   "color": "1"
-  },
-  {
-   "id": "n248",
-   "fromNode": "n226",
-   "fromSide": "bottom",
-   "toNode": "n238",
-   "toSide": "top",
-   "color": "4"
-  },
-  {
-   "id": "n249",
-   "fromNode": "n239",
-   "fromSide": "right",
-   "toNode": "n238",
-   "toSide": "left"
-  },
-  {
-   "id": "n250",
-   "fromNode": "n238",
-   "fromSide": "bottom",
-   "toNode": "n240",
-   "toSide": "top"
-  },
-  {
-   "id": "n251",
-   "fromNode": "n240",
-   "fromSide": "bottom",
-   "toNode": "n241",
-   "toSide": "top"
-  },
-  {
-   "id": "n252",
-   "fromNode": "n241",
-   "fromSide": "bottom",
-   "toNode": "n242",
-   "toSide": "top"
-  },
-  {
-   "id": "n253",
-   "fromNode": "n242",
-   "fromSide": "bottom",
-   "toNode": "n246",
-   "toSide": "top"
-  },
-  {
-   "id": "n254",
-   "fromNode": "n240",
-   "fromSide": "right",
-   "toNode": "n243",
-   "toSide": "left"
-  },
-  {
-   "id": "n255",
-   "fromNode": "n243",
-   "fromSide": "bottom",
-   "toNode": "n244",
-   "toSide": "top"
-  },
-  {
-   "id": "n256",
-   "fromNode": "n243",
-   "fromSide": "bottom",
-   "toNode": "n245",
-   "toSide": "top"
-  },
-  {
-   "id": "n257",
-   "fromNode": "n246",
-   "fromSide": "bottom",
-   "toNode": "n247",
-   "toSide": "top",
-   "label": "unsettled"
-  },
-  {
-   "id": "n278",
-   "fromNode": "n260",
-   "fromSide": "bottom",
-   "toNode": "n261",
-   "toSide": "top"
-  },
-  {
-   "id": "n279",
-   "fromNode": "n261",
-   "fromSide": "left",
-   "toNode": "n262",
-   "toSide": "top",
-   "label": "office"
-  },
-  {
-   "id": "n280",
-   "fromNode": "n261",
-   "fromSide": "right",
-   "toNode": "n263",
-   "toSide": "top",
-   "label": "site"
-  },
-  {
-   "id": "n281",
-   "fromNode": "n262",
-   "fromSide": "bottom",
-   "toNode": "n266",
-   "toSide": "left"
-  },
-  {
-   "id": "n282",
-   "fromNode": "n263",
-   "fromSide": "bottom",
-   "toNode": "n264",
-   "toSide": "top"
-  },
-  {
-   "id": "n283",
-   "fromNode": "n264",
-   "fromSide": "left",
-   "toNode": "n266",
-   "toSide": "right",
-   "label": "yes"
-  },
-  {
-   "id": "n284",
-   "fromNode": "n264",
-   "fromSide": "right",
-   "toNode": "n265",
-   "toSide": "left",
-   "label": "no"
-  },
-  {
-   "id": "n285",
-   "fromNode": "n265",
-   "fromSide": "bottom",
-   "toNode": "n266",
-   "toSide": "right"
-  },
-  {
-   "id": "n286",
-   "fromNode": "n259",
-   "fromSide": "right",
-   "toNode": "n266",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "n287",
-   "fromNode": "n266",
-   "fromSide": "bottom",
-   "toNode": "n267",
-   "toSide": "top"
-  },
-  {
-   "id": "n288",
-   "fromNode": "n267",
-   "fromSide": "bottom",
-   "toNode": "n268",
-   "toSide": "top"
-  },
-  {
-   "id": "n289",
-   "fromNode": "n268",
-   "fromSide": "bottom",
-   "toNode": "n269",
-   "toSide": "top"
-  },
-  {
-   "id": "n290",
-   "fromNode": "n269",
-   "fromSide": "bottom",
-   "toNode": "n270",
-   "toSide": "top"
-  },
-  {
-   "id": "n291",
-   "fromNode": "n270",
-   "fromSide": "bottom",
-   "toNode": "n271",
-   "toSide": "top"
-  },
-  {
-   "id": "n292",
-   "fromNode": "n271",
-   "fromSide": "bottom",
-   "toNode": "n272",
-   "toSide": "top"
-  },
-  {
-   "id": "n293",
-   "fromNode": "n272",
-   "fromSide": "bottom",
-   "toNode": "n274",
-   "toSide": "top",
-   "label": "yes"
-  },
-  {
-   "id": "n294",
-   "fromNode": "n272",
-   "fromSide": "left",
-   "toNode": "n273",
-   "toSide": "right",
-   "label": "issues"
-  },
-  {
-   "id": "n295",
-   "fromNode": "n273",
-   "fromSide": "top",
-   "toNode": "n270",
-   "toSide": "left"
-  },
-  {
-   "id": "n296",
-   "fromNode": "n267",
-   "fromSide": "right",
-   "toNode": "n275",
-   "toSide": "left"
-  },
-  {
-   "id": "n297",
-   "fromNode": "n274",
-   "fromSide": "right",
-   "toNode": "n276",
-   "toSide": "left"
-  },
-  {
-   "id": "n298",
-   "fromNode": "n274",
-   "fromSide": "right",
-   "toNode": "n277",
-   "toSide": "bottom"
-  },
-  {
-   "id": "n309",
-   "fromNode": "n301",
-   "fromSide": "bottom",
-   "toNode": "n302",
-   "toSide": "top"
-  },
-  {
-   "id": "n310",
-   "fromNode": "n302",
-   "fromSide": "left",
-   "toNode": "n303",
-   "toSide": "top",
-   "label": "Internal/\nConfidential"
-  },
-  {
-   "id": "n311",
-   "fromNode": "n302",
-   "fromSide": "right",
-   "toNode": "n304",
-   "toSide": "top",
-   "label": "Restricted"
-  },
-  {
-   "id": "n312",
-   "fromNode": "n304",
-   "fromSide": "bottom",
-   "toNode": "n305",
-   "toSide": "top"
-  },
-  {
-   "id": "n313",
-   "fromNode": "n303",
-   "fromSide": "bottom",
-   "toNode": "n306",
-   "toSide": "left"
-  },
-  {
-   "id": "n314",
-   "fromNode": "n305",
-   "fromSide": "bottom",
-   "toNode": "n306",
-   "toSide": "right"
-  },
-  {
-   "id": "n315",
-   "fromNode": "n306",
-   "fromSide": "bottom",
-   "toNode": "n307",
-   "toSide": "top"
-  },
-  {
-   "id": "n316",
-   "fromNode": "n307",
-   "fromSide": "bottom",
-   "toNode": "n308",
-   "toSide": "top"
-  },
-  {
-   "id": "n325",
-   "fromNode": "n317",
-   "fromSide": "bottom",
-   "toNode": "n318",
-   "toSide": "top"
-  },
-  {
-   "id": "n326",
-   "fromNode": "n318",
-   "fromSide": "right",
-   "toNode": "n319",
-   "toSide": "left",
-   "label": "no (Confidential/\nRestricted)"
-  },
-  {
-   "id": "n327",
-   "fromNode": "n319",
-   "fromSide": "bottom",
-   "toNode": "n320",
-   "toSide": "top"
-  },
-  {
-   "id": "n328",
-   "fromNode": "n318",
-   "fromSide": "bottom",
-   "toNode": "n321",
-   "toSide": "top",
-   "label": "yes / Internal"
-  },
-  {
-   "id": "n329",
-   "fromNode": "n321",
-   "fromSide": "bottom",
-   "toNode": "n322",
-   "toSide": "top"
-  },
-  {
-   "id": "n330",
-   "fromNode": "n322",
-   "fromSide": "bottom",
-   "toNode": "n323",
-   "toSide": "top"
-  },
-  {
-   "id": "n331",
-   "fromNode": "n323",
-   "fromSide": "bottom",
-   "toNode": "n324",
-   "toSide": "top"
-  },
-  {
-   "id": "n334",
-   "fromNode": "n332",
-   "fromSide": "bottom",
-   "toNode": "n333",
-   "toSide": "top"
-  },
-  {
-   "id": "n335",
-   "fromNode": "n306",
-   "fromSide": "left",
-   "toNode": "n332",
-   "toSide": "top",
-   "color": "4"
-  },
-  {
-   "id": "n342",
-   "fromNode": "n336",
-   "fromSide": "bottom",
-   "toNode": "n337",
-   "toSide": "top"
-  },
-  {
-   "id": "n343",
-   "fromNode": "n337",
-   "fromSide": "bottom",
-   "toNode": "n338",
-   "toSide": "top"
-  },
-  {
-   "id": "n344",
-   "fromNode": "n338",
-   "fromSide": "bottom",
-   "toNode": "n339",
-   "toSide": "top"
-  },
-  {
-   "id": "n345",
-   "fromNode": "n340",
-   "fromSide": "bottom",
-   "toNode": "n341",
-   "toSide": "top"
-  },
-  {
-   "id": "n350",
-   "fromNode": "n346",
-   "fromSide": "bottom",
-   "toNode": "n347",
-   "toSide": "top"
-  },
-  {
-   "id": "n351",
-   "fromNode": "n347",
-   "fromSide": "bottom",
-   "toNode": "n348",
-   "toSide": "top"
-  },
-  {
-   "id": "n352",
-   "fromNode": "n348",
-   "fromSide": "bottom",
-   "toNode": "n349",
-   "toSide": "top"
-  },
-  {
-   "id": "n369",
-   "fromNode": "n356",
-   "fromSide": "bottom",
-   "toNode": "n357",
-   "toSide": "top"
-  },
-  {
-   "id": "n370",
-   "fromNode": "n357",
-   "fromSide": "bottom",
-   "toNode": "n358",
-   "toSide": "top"
-  },
-  {
-   "id": "n371",
-   "fromNode": "n358",
-   "fromSide": "bottom",
-   "toNode": "n359",
-   "toSide": "top"
-  },
-  {
-   "id": "n372",
-   "fromNode": "n359",
-   "fromSide": "bottom",
-   "toNode": "n360",
-   "toSide": "top"
-  },
-  {
-   "id": "n373",
-   "fromNode": "n360",
-   "fromSide": "left",
-   "toNode": "n361",
-   "toSide": "top",
-   "label": "approve"
-  },
-  {
-   "id": "n374",
-   "fromNode": "n360",
-   "fromSide": "bottom",
-   "toNode": "n362",
-   "toSide": "top",
-   "label": "reject"
-  },
-  {
-   "id": "n375",
-   "fromNode": "n360",
-   "fromSide": "right",
-   "toNode": "n363",
-   "toSide": "top",
-   "label": "revise"
-  },
-  {
-   "id": "n376",
-   "fromNode": "n363",
-   "fromSide": "top",
-   "toNode": "n359",
-   "toSide": "right"
-  },
-  {
-   "id": "n377",
-   "fromNode": "n361",
-   "fromSide": "bottom",
-   "toNode": "n364",
-   "toSide": "top"
-  },
-  {
-   "id": "n378",
-   "fromNode": "n364",
-   "fromSide": "bottom",
-   "toNode": "n365",
-   "toSide": "top",
-   "label": "yes"
-  },
-  {
-   "id": "n379",
-   "fromNode": "n365",
-   "fromSide": "right",
-   "toNode": "n364",
-   "toSide": "right"
-  },
-  {
-   "id": "n380",
-   "fromNode": "n364",
-   "fromSide": "bottom",
-   "toNode": "n366",
-   "toSide": "top",
-   "label": "no"
-  },
-  {
-   "id": "n381",
-   "fromNode": "n358",
-   "fromSide": "right",
-   "toNode": "n367",
-   "toSide": "left"
-  },
-  {
-   "id": "n382",
-   "fromNode": "n358",
-   "fromSide": "right",
-   "toNode": "n368",
-   "toSide": "left"
-  },
-  {
-   "id": "n386",
-   "fromNode": "n383",
-   "fromSide": "bottom",
-   "toNode": "n384",
-   "toSide": "top"
-  },
-  {
-   "id": "n387",
-   "fromNode": "n384",
-   "fromSide": "bottom",
-   "toNode": "n385",
-   "toSide": "top"
-  },
-  {
-   "id": "n391",
-   "fromNode": "n388",
-   "fromSide": "bottom",
-   "toNode": "n389",
-   "toSide": "top"
-  },
-  {
-   "id": "n392",
-   "fromNode": "n389",
-   "fromSide": "bottom",
-   "toNode": "n390",
-   "toSide": "top"
-  },
-  {
-   "id": "n401",
-   "fromNode": "n395",
-   "fromSide": "bottom",
-   "toNode": "n396",
-   "toSide": "top"
-  },
-  {
-   "id": "n402",
-   "fromNode": "n396",
-   "fromSide": "bottom",
-   "toNode": "n397",
-   "toSide": "top"
-  },
-  {
-   "id": "n403",
-   "fromNode": "n397",
-   "fromSide": "left",
-   "toNode": "n398",
-   "toSide": "top",
-   "label": "accept"
-  },
-  {
-   "id": "n404",
-   "fromNode": "n397",
-   "fromSide": "bottom",
-   "toNode": "n399",
-   "toSide": "top",
-   "label": "discard"
-  },
-  {
-   "id": "n405",
-   "fromNode": "n397",
-   "fromSide": "right",
-   "toNode": "n400",
-   "toSide": "top",
-   "label": "regenerate"
-  },
-  {
-   "id": "n409",
-   "fromNode": "n406",
-   "fromSide": "bottom",
-   "toNode": "n407",
-   "toSide": "top"
-  },
-  {
-   "id": "n410",
-   "fromNode": "n407",
-   "fromSide": "bottom",
-   "toNode": "n408",
-   "toSide": "top"
-  },
-  {
-   "id": "n414",
-   "fromNode": "n411",
-   "fromSide": "bottom",
-   "toNode": "n412",
-   "toSide": "top"
-  },
-  {
-   "id": "n415",
-   "fromNode": "n412",
-   "fromSide": "bottom",
-   "toNode": "n413",
-   "toSide": "top"
-  },
-  {
-   "id": "n419",
-   "fromNode": "n416",
-   "fromSide": "right",
-   "toNode": "n417",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "n420",
-   "fromNode": "n417",
-   "fromSide": "right",
-   "toNode": "n418",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "n426",
-   "fromNode": "n423",
-   "fromSide": "bottom",
-   "toNode": "n424",
-   "toSide": "top"
-  },
-  {
-   "id": "n427",
-   "fromNode": "n423",
-   "fromSide": "right",
-   "toNode": "n425",
-   "toSide": "left"
-  },
-  {
-   "id": "n431",
-   "fromNode": "n429",
-   "fromSide": "right",
-   "toNode": "n430",
-   "toSide": "left"
-  },
-  {
-   "id": "n442",
-   "fromNode": "n438",
-   "fromSide": "right",
-   "toNode": "n439",
-   "toSide": "left"
-  },
-  {
-   "id": "n443",
-   "fromNode": "n439",
-   "fromSide": "right",
-   "toNode": "n440",
-   "toSide": "left"
-  },
-  {
-   "id": "n444",
-   "fromNode": "n440",
-   "fromSide": "right",
-   "toNode": "n441",
-   "toSide": "left"
-  },
-  {
-   "id": "n459",
-   "fromNode": "n2",
-   "fromSide": "right",
-   "toNode": "n17",
-   "toSide": "left",
-   "label": "next",
-   "color": "6"
-  },
-  {
-   "id": "n460",
-   "fromNode": "n17",
-   "fromSide": "right",
-   "toNode": "n151",
-   "toSide": "left",
-   "label": "next",
-   "color": "6"
-  },
-  {
-   "id": "n461",
-   "fromNode": "n151",
-   "fromSide": "right",
-   "toNode": "n206",
-   "toSide": "left",
-   "label": "next",
-   "color": "6"
-  },
-  {
-   "id": "n462",
-   "fromNode": "n206",
-   "fromSide": "right",
-   "toNode": "n217",
-   "toSide": "left",
-   "label": "next",
-   "color": "6"
-  },
-  {
-   "id": "n463",
-   "fromNode": "n217",
-   "fromSide": "right",
-   "toNode": "n236",
-   "toSide": "left",
-   "label": "next",
-   "color": "6"
-  },
-  {
-   "id": "n464",
-   "fromNode": "n236",
-   "fromSide": "right",
-   "toNode": "n258",
-   "toSide": "left",
-   "label": "next",
-   "color": "6"
-  },
-  {
-   "id": "n465",
-   "fromNode": "n258",
-   "fromSide": "right",
-   "toNode": "n299",
-   "toSide": "left",
-   "label": "next",
-   "color": "6"
-  },
-  {
-   "id": "n466",
-   "fromNode": "n299",
-   "fromSide": "right",
-   "toNode": "n355",
-   "toSide": "left",
-   "label": "next",
-   "color": "6"
-  },
-  {
-   "id": "n467",
-   "fromNode": "n355",
-   "fromSide": "right",
-   "toNode": "n393",
-   "toSide": "left",
-   "label": "next",
-   "color": "6"
-  },
-  {
-   "id": "n468",
-   "fromNode": "n393",
-   "fromSide": "right",
-   "toNode": "n421",
-   "toSide": "left",
-   "label": "next",
-   "color": "6"
-  },
-  {
-   "id": "n469",
-   "fromNode": "n421",
-   "fromSide": "right",
-   "toNode": "n432",
-   "toSide": "left",
-   "label": "next",
-   "color": "6"
-  },
-  {
-   "id": "n470",
-   "fromNode": "n432",
-   "fromSide": "right",
-   "toNode": "n445",
-   "toSide": "left",
-   "label": "next",
-   "color": "6"
-  },
-  {
-   "id": "n471",
-   "fromNode": "n445",
-   "fromSide": "right",
-   "toNode": "n454",
-   "toSide": "left",
-   "label": "next",
-   "color": "6"
-  },
-  {
-   "id": "n472",
-   "fromNode": "n454",
-   "fromSide": "right",
-   "toNode": "n456",
-   "toSide": "left",
-   "label": "next",
-   "color": "6"
-  }
- ]
+	"nodes":[
+		{"id":"n1","type":"text","text":"**Legend**\n\n🟢 Green — normal action step\n🔵 Blue — terminal / outcome / report\n🟣 Purple — entry / archived / summary\n🟡 Yellow — flow start / cross-cutting group\n🟠 Orange — decision point / on hold\n🔴 Red — cancelled / blocking / destructive\n\nFull written step-by-step:\n[[14 System Flowchart]]\n\nv4: same full-coverage audit as v3\n(design-requests & procurement\nmodeled as real state machines;\nno invented \"DCO\" role) — now\nlaid out as a spaced grid of\nsections instead of one long strip.","x":0,"y":0,"width":340,"height":504,"color":"6"},
+		{"id":"n2","type":"text","text":"**Step 1 · Login & routing**","x":970,"y":0,"width":240,"height":62,"color":"6"},
+		{"id":"n3","type":"text","text":"**Start**\nUser opens app","x":820,"y":255,"width":200,"height":88,"color":"6"},
+		{"id":"n4","type":"text","text":"Login page\n(email + password)","x":1210,"y":255,"width":220,"height":88},
+		{"id":"n5","type":"text","text":"**Authenticate**\nRate-limit 40/15min\nIssue JWT + audit entry","x":1630,"y":255,"width":240,"height":114,"color":"3"},
+		{"id":"n6","type":"text","text":"**Route by role**\n10 roles: Owner, Admin,\nIT Designer, PM, HR,\nFinance, Architect,\nEngineer, Consultant,\nSite Personnel","x":2080,"y":255,"width":260,"height":192,"color":"5"},
+		{"id":"n7","type":"text","text":"Forgot Password →\nreset email via SMTP","x":1210,"y":465,"width":220,"height":88},
+		{"id":"n8","type":"text","text":"Reset Password page\n→ back to Login","x":1630,"y":465,"width":220,"height":88},
+		{"id":"n9","type":"text","text":"**Owner Recovery**\nOwner recovers IT\nDesigner account","x":2545,"y":255,"width":220,"height":114,"color":"6"},
+		{"id":"n17","type":"text","text":"**Step 2 · Project lifecycle**","x":780,"y":1723,"width":240,"height":62,"color":"6"},
+		{"id":"n18","type":"text","text":"**PM:** Create new project","x":630,"y":1978,"width":260,"height":70,"color":"4"},
+		{"id":"n19","type":"text","text":"Wizard: set name, client,\ntype, delivery type","x":630,"y":2173,"width":260,"height":88,"color":"4"},
+		{"id":"n20","type":"text","text":"Project created\n(Proposal phase)","x":630,"y":2395,"width":260,"height":88,"color":"5"},
+		{"id":"n21","type":"text","text":"**PM:** Staff Architect\n*(gate P1)*","x":630,"y":2617,"width":260,"height":88,"color":"4"},
+		{"id":"n22","type":"text","text":"**PM:** Staff Consultant\n*(gate P2)*","x":630,"y":2839,"width":260,"height":88,"color":"4"},
+		{"id":"n23","type":"text","text":"**Architect:** Create proposal\nwith files","x":630,"y":3061,"width":260,"height":88,"color":"4"},
+		{"id":"n24","type":"text","text":"**Architect:** Submit via\nworkflow *(gate P3)*","x":630,"y":3283,"width":260,"height":88,"color":"4"},
+		{"id":"n31","type":"text","text":"****Consultant:** Review\nproposal — decision?**","x":630,"y":3505,"width":240,"height":88,"color":"2"},
+		{"id":"n33","type":"text","text":"**Revision Requested**\n→ Architect revises\nand resubmits","x":0,"y":1258,"width":260,"height":114,"color":"2"},
+		{"id":"n34","type":"text","text":"**Rejected**\nProposal stage blocked —\nneeds a new proposal or\nre-staffing","x":0,"y":1033,"width":260,"height":140,"color":"1"},
+		{"id":"n38","type":"text","text":"**PM:** Approve proposal\n*(gate P4)*","x":630,"y":3700,"width":260,"height":88,"color":"4"},
+		{"id":"n39","type":"text","text":"**PM/Admin:** Upload NOA\n+ Contract","x":630,"y":3922,"width":260,"height":88,"color":"4"},
+		{"id":"n40","type":"text","text":"**PM:** Set contract value\n*(gate P5)*","x":630,"y":4144,"width":260,"height":88,"color":"4"},
+		{"id":"n44","type":"text","text":"**All gates P1–P5 pass?**","x":630,"y":4366,"width":240,"height":62,"color":"2"},
+		{"id":"n46","type":"text","text":"**Advance to Design**","x":630,"y":4561,"width":260,"height":62,"color":"5"},
+		{"id":"n49","type":"text","text":"**Architect:** Create design","x":1155,"y":1978,"width":260,"height":70,"color":"4"},
+		{"id":"n50","type":"text","text":"Upload files, assign staffed\nengineer *(gate D1)*","x":1155,"y":2173,"width":260,"height":88,"color":"4"},
+		{"id":"n51","type":"text","text":"**Architect:** Create design\nrevision + attach files","x":1155,"y":2395,"width":260,"height":88,"color":"4"},
+		{"id":"n52","type":"text","text":"**Consultant:** Create\ndesign review","x":1155,"y":2617,"width":260,"height":88,"color":"4"},
+		{"id":"n56","type":"text","text":"**Review decision?**","x":1155,"y":2839,"width":240,"height":62,"color":"2"},
+		{"id":"n58","type":"text","text":"All designs approved,\nno pending review *(gate D2)*","x":1155,"y":3034,"width":260,"height":88,"color":"4"},
+		{"id":"n59","type":"text","text":"**Architect:** Upload blueprint,\nset Current+Approved *(gate D3)*","x":1155,"y":3256,"width":260,"height":88,"color":"4"},
+		{"id":"n63","type":"text","text":"**All gates D1–D3 pass?**","x":1155,"y":3478,"width":240,"height":62,"color":"2"},
+		{"id":"n65","type":"text","text":"**Advance to\nPre-Construction**","x":1155,"y":3673,"width":260,"height":88,"color":"5"},
+		{"id":"n69","type":"text","text":"**Engineer:** Create\nrequirements (Materials/Specs)","x":1680,"y":1978,"width":260,"height":88,"color":"4"},
+		{"id":"n70","type":"text","text":"**PM:** Approve requirements\n*(gate C1)*","x":1680,"y":2200,"width":260,"height":88,"color":"4"},
+		{"id":"n71","type":"text","text":"**Finance:** Create + approve\nbudget lines *(gate C2)*","x":1680,"y":2422,"width":260,"height":88,"color":"4"},
+		{"id":"n72","type":"text","text":"**PM:** Create milestones\nw/ dates, set Active *(gate C3)*","x":1680,"y":2644,"width":260,"height":88,"color":"4"},
+		{"id":"n73","type":"text","text":"**PM:** Staff site personnel","x":1680,"y":2866,"width":260,"height":70,"color":"4"},
+		{"id":"n74","type":"text","text":"**HR/IT:** Link to employee\nrecords","x":1680,"y":3061,"width":260,"height":88,"color":"4"},
+		{"id":"n75","type":"text","text":"**PM/Engineer:** Create tasks,\nassign staffed workers *(gate C4)*","x":1680,"y":3283,"width":260,"height":88,"color":"4"},
+		{"id":"n76","type":"text","text":"**PM:** Upload NTP, set site\nlat/long *(gate C5)*","x":1680,"y":3505,"width":260,"height":88,"color":"4"},
+		{"id":"n77","type":"text","text":"**Engineer:** Create purchase\nrequests *(gate C6)*","x":1680,"y":3727,"width":260,"height":88,"color":"4"},
+		{"id":"n86","type":"text","text":"**All gates C1–C6 pass?**","x":1680,"y":3949,"width":240,"height":62,"color":"2"},
+		{"id":"n88","type":"text","text":"**Advance to\nConstruction**","x":1680,"y":4144,"width":260,"height":88,"color":"5"},
+		{"id":"n92","type":"text","text":"**Site Personnel:** Work on\ntasks, update status","x":2205,"y":1978,"width":260,"height":88,"color":"4"},
+		{"id":"n93","type":"text","text":"Progress = completed/\ntotal tasks","x":2205,"y":2200,"width":260,"height":88,"color":"5"},
+		{"id":"n94","type":"text","text":"**Site Personnel:** Submit\ndaily site report (DSR)","x":2205,"y":2422,"width":260,"height":88,"color":"4"},
+		{"id":"n95","type":"text","text":"**Engineer:** Submit\nengineering reports","x":2205,"y":2644,"width":260,"height":88,"color":"4"},
+		{"id":"n96","type":"text","text":"**Site Personnel:** Report\nissues","x":2205,"y":2866,"width":260,"height":88,"color":"4"},
+		{"id":"n97","type":"text","text":"**Engineer:** Resolve issues\n→ **PM:** Close *(gate K3)*","x":2205,"y":3088,"width":260,"height":88,"color":"4"},
+		{"id":"n98","type":"text","text":"**PM:** Manage active\nworkflows *(gate K4)*","x":2205,"y":3310,"width":260,"height":88,"color":"4"},
+		{"id":"n99","type":"text","text":"All tasks completed\n*(gate K1)*","x":2205,"y":3532,"width":260,"height":88,"color":"4"},
+		{"id":"n100","type":"text","text":"**PM:** Close milestones\n*(gate K2)*","x":2205,"y":3754,"width":260,"height":88,"color":"4"},
+		{"id":"n109","type":"text","text":"**All gates K1–K4 pass?**","x":2205,"y":3976,"width":240,"height":62,"color":"2"},
+		{"id":"n111","type":"text","text":"**Advance to Closeout**","x":2205,"y":4171,"width":260,"height":62,"color":"5"},
+		{"id":"n115","type":"text","text":"**Engineer:** Submit Final\nInspection, Approved *(gate X1)*","x":2730,"y":1978,"width":260,"height":88,"color":"4"},
+		{"id":"n116","type":"text","text":"**PM/Admin:** Upload COC\n*(gate X2)*","x":2730,"y":2200,"width":260,"height":88,"color":"4"},
+		{"id":"n117","type":"text","text":"**HR:** Generate closeout\npayroll batch","x":2730,"y":2422,"width":260,"height":88,"color":"4"},
+		{"id":"n118","type":"text","text":"**Finance:** Approve payroll\n*(gate X3)*","x":2730,"y":2644,"width":260,"height":88,"color":"4"},
+		{"id":"n119","type":"text","text":"**PM:** Start Project Closeout\nworkflow *(gate X4)*","x":2730,"y":2866,"width":260,"height":88,"color":"4"},
+		{"id":"n120","type":"text","text":"**PM:** Close all open\ndesign requests *(gate X5)*","x":2730,"y":3088,"width":260,"height":88,"color":"4"},
+		{"id":"n121","type":"text","text":"**Finance/PM:** Settle all\nPR/orders *(gate X6)*","x":2730,"y":3310,"width":260,"height":88,"color":"4"},
+		{"id":"n128","type":"text","text":"**All gates X1–X6 pass?**","x":2730,"y":3532,"width":240,"height":62,"color":"2"},
+		{"id":"n130","type":"text","text":"**Advance to Completed**\n(100%)","x":2730,"y":3727,"width":260,"height":88,"color":"5"},
+		{"id":"n134","type":"text","text":"**Completed**\n100%","x":3255,"y":3532,"width":260,"height":88,"color":"5"},
+		{"id":"n135","type":"text","text":"**Archived**\nAdmin-only advance.\nTerminal state.","x":3255,"y":3727,"width":260,"height":114,"color":"6"},
+		{"id":"n138","type":"text","text":"**On Hold**\nWrites locked. From\nDesign/Pre-Con/Construction","x":1680,"y":1648,"width":240,"height":114,"color":"2"},
+		{"id":"n139","type":"text","text":"**Cancelled**\nWrites locked.\nNeeds written reason","x":2130,"y":1648,"width":240,"height":114,"color":"1"},
+		{"id":"n143","type":"group","label":"Design Delivery track (Design-type projects only)","x":630,"y":4756,"width":1020,"height":280,"color":"6"},
+		{"id":"n144","type":"text","text":"Proposal phase:\nsame gates P1–P5","x":660,"y":4831,"width":240,"height":88},
+		{"id":"n145","type":"text","text":"Design phase gates:\nDP1 lead, DP2 files,\nD2 approved, D3 blueprint,\nD4 no open design requests","x":1140,"y":4831,"width":260,"height":140},
+		{"id":"n146","type":"text","text":"Turnover phase gates:\nT1 doc on file, T2 client\naccept, T3 workflow done,\nT4 no open requests, T5 settled","x":1680,"y":4831,"width":260,"height":140},
+		{"id":"n147","type":"text","text":"**Completed → Archived**","x":1140,"y":5011,"width":240,"height":62,"color":"5"},
+		{"id":"n151","type":"text","text":"**Step 3 · Design requests**","x":1050,"y":5553,"width":240,"height":62,"color":"6"},
+		{"id":"n152","type":"text","text":"**Note:** real module is\n`design/design-requests`.\nNo \"DCO\" role exists in the\nactual 10 ROLE_IDS — raisers are\nPM / Engineer / Admin, responders\nare Architect / Consultant / Admin.\n(DCO is an Orra-ERP proposal only.)","x":0,"y":5808,"width":300,"height":218,"color":"1"},
+		{"id":"n153","type":"text","text":"**Need design info\nor approval**","x":900,"y":5808,"width":260,"height":88,"color":"3"},
+		{"id":"n154","type":"text","text":"**Raise as RFI\n(Request for Information)\nor RFA\n(Request for Approval)?**","x":900,"y":5925,"width":240,"height":140,"color":"2"},
+		{"id":"n155","type":"text","text":"**PM/Engineer (Admin\nbreak-glass):** Create request\n→ state: draft","x":900,"y":6178.5,"width":260,"height":114},
+		{"id":"n156","type":"text","text":"**Raiser = Engineer?**","x":900,"y":6373.5,"width":240,"height":62,"color":"2"},
+		{"id":"n157","type":"text","text":"**PM/Admin:** Send request\n→ state: open","x":420,"y":6568.5,"width":260,"height":88},
+		{"id":"n158","type":"text","text":"PM/Admin raised it\n→ already open","x":1380,"y":6568.5,"width":260,"height":88},
+		{"id":"n159","type":"text","text":"Request **open**,\nsent to Architect/Consultant","x":900,"y":6783,"width":260,"height":88,"color":"5"},
+		{"id":"n160","type":"text","text":"**Architect/Consultant\n(Admin break-glass):**\nAcknowledge → in_review","x":900,"y":6978,"width":260,"height":114},
+		{"id":"n161","type":"text","text":"**Internal responder,\nor external client\nby email?**","x":900,"y":7192.5,"width":240,"height":114,"color":"2"},
+		{"id":"n162","type":"text","text":"**RFI — Architect/\nConsultant/Admin:**\nRespond with answer\n→ status: **answered**","x":150,"y":7407,"width":260,"height":140,"color":"5"},
+		{"id":"n163","type":"text","text":"****RFA — Architect/\nConsultant/Admin:**\nRespond — choose outcome**","x":660,"y":7407,"width":260,"height":114,"color":"2"},
+		{"id":"n164","type":"text","text":"Outcome: **approved**","x":270,"y":7660.5,"width":220,"height":62,"color":"5"},
+		{"id":"n165","type":"text","text":"Outcome: **approved\nas noted**","x":660,"y":7660.5,"width":220,"height":88,"color":"5"},
+		{"id":"n166","type":"text","text":"Outcome: **rejected**","x":1050,"y":7660.5,"width":220,"height":62,"color":"1"},
+		{"id":"n167","type":"text","text":"Client replies by email\n(no login needed)","x":1530,"y":7407,"width":260,"height":88},
+		{"id":"n168","type":"text","text":"**Raiser (PM/Engineer):**\nRecord via client-replied\n(service refuses raiser\nresponding to internal req.)","x":1530,"y":7621.5,"width":260,"height":140},
+		{"id":"n169","type":"text","text":"**Raiser:** No answer yet\n→ follow-up","x":150,"y":7894.5,"width":260,"height":88},
+		{"id":"n170","type":"text","text":"**Raiser:** Resend\nemail notification","x":150,"y":8128.5,"width":260,"height":88},
+		{"id":"n171","type":"text","text":"RFA **decided**\n(approved / noted / rejected)","x":660,"y":7894.5,"width":260,"height":88,"color":"5"},
+		{"id":"n172","type":"text","text":"**PM/Engineer:** Record\n**returned document**\n(RFA only, after decision —\nname/position/date the\ncontractor's copy came back)","x":660,"y":8128.5,"width":260,"height":166},
+		{"id":"n173","type":"text","text":"**Raiser:** Close request\n(after answered or decided)","x":1140,"y":8401.5,"width":260,"height":88,"color":"5"},
+		{"id":"n200","type":"text","text":"**Admin/Owner/IT\nDesigner:** Attention\ndashboard — overdue,\nnever-sent drafts,\nstalled stages","x":2070,"y":6198,"width":280,"height":166,"color":"6"},
+		{"id":"n201","type":"text","text":"**Admin:** Trigger\nautomated sweep job","x":2070,"y":6432,"width":280,"height":88},
+		{"id":"n202","type":"text","text":"**Any role:** View\nimpact-forecast\n(read-only cost/schedule\npreview before approving)","x":2070,"y":6666,"width":280,"height":140},
+		{"id":"n206","type":"text","text":"**Step 4 · Transmittals**","x":3040,"y":5553,"width":240,"height":62,"color":"6"},
+		{"id":"n207","type":"group","label":"Transmittals (design/transmittals)","x":2830,"y":5748,"width":1180,"height":280,"color":"5"},
+		{"id":"n208","type":"text","text":"**PM/Engineer/Architect/\nAdmin:** Create transmittal","x":2890,"y":5808,"width":280,"height":88},
+		{"id":"n209","type":"text","text":"Update transmittal\n(while draft)","x":3400,"y":5808,"width":280,"height":88},
+		{"id":"n210","type":"text","text":"**Issue** → send to\nrecipients by email","x":3910,"y":5808,"width":280,"height":88,"color":"5"},
+		{"id":"n211","type":"text","text":"Resend email\nnotification","x":3400,"y":6003,"width":280,"height":88},
+		{"id":"n212","type":"text","text":"Recipients record\nacknowledgements","x":3910,"y":6003,"width":280,"height":88,"color":"4"},
+		{"id":"n217","type":"text","text":"**Step 5 · Purchase requests**","x":5330,"y":5553,"width":240,"height":62,"color":"6"},
+		{"id":"n218","type":"group","label":"Purchase Requests (finance/purchase-requests)","x":5120,"y":5748,"width":960,"height":340,"color":"3"},
+		{"id":"n219","type":"text","text":"**Material or service\nneeded**","x":5180,"y":5808,"width":260,"height":88,"color":"3"},
+		{"id":"n220","type":"text","text":"**Engineer/PM:**\nCreate PR","x":5180,"y":6003,"width":260,"height":88},
+		{"id":"n221","type":"text","text":"****PM:** Endorse\nor reject PR?**","x":5180,"y":6198,"width":240,"height":88,"color":"2"},
+		{"id":"n222","type":"text","text":"**PM:** Reject PR\n(ends here)","x":4670,"y":6393,"width":260,"height":88,"color":"1"},
+		{"id":"n223","type":"text","text":"PR **endorsed**","x":5180,"y":6393,"width":260,"height":62,"color":"5"},
+		{"id":"n224","type":"text","text":"****Finance:** Approve\nor reject PR?**","x":5180,"y":6588,"width":240,"height":88,"color":"2"},
+		{"id":"n225","type":"text","text":"**Finance:** Reject PR\n(ends here)","x":4670,"y":6783,"width":260,"height":88,"color":"1"},
+		{"id":"n226","type":"text","text":"PR **approved**\n→ ready for Procurement","x":5180,"y":6783,"width":260,"height":88,"color":"5"},
+		{"id":"n227","type":"text","text":"**Engineer/PM/Finance/\nAdmin:** Cancel PR\n(at any point before order)","x":5690,"y":6295.5,"width":300,"height":114,"color":"1"},
+		{"id":"n236","type":"text","text":"**Step 6 · Procurement orders**","x":660,"y":8969.5,"width":240,"height":62,"color":"6"},
+		{"id":"n237","type":"group","label":"Procurement Orders (finance/procurement)","x":450,"y":9164.5,"width":1220,"height":340,"color":"3"},
+		{"id":"n238","type":"text","text":"**Finance:** Create order\n(after PR approved)","x":510,"y":9224.5,"width":260,"height":88},
+		{"id":"n239","type":"text","text":"**Admin:** Approve order\nabove limit","x":0,"y":9224.5,"width":280,"height":88},
+		{"id":"n240","type":"text","text":"**Finance:** Ship order","x":510,"y":9419.5,"width":260,"height":62},
+		{"id":"n241","type":"text","text":"**Receiver (Engineer/\nSite Personnel/PM/Admin —\nnever the PR creator):**\nDeliver order","x":510,"y":9614.5,"width":260,"height":140},
+		{"id":"n242","type":"text","text":"**Finance:** Pay order","x":510,"y":9839.5,"width":260,"height":62,"color":"5"},
+		{"id":"n243","type":"text","text":"**Finance:** Cancel\norder","x":1080,"y":9419.5,"width":280,"height":88,"color":"1"},
+		{"id":"n244","type":"text","text":"**Finance:** Resume\ncancelled order","x":1080,"y":9614.5,"width":280,"height":88},
+		{"id":"n245","type":"text","text":"**Finance:** Void order\n(terminal)","x":1080,"y":9809.5,"width":280,"height":88,"color":"1"},
+		{"id":"n246","type":"text","text":"**All PRs/orders\nsettled?**","x":510,"y":10079.5,"width":240,"height":88,"color":"2"},
+		{"id":"n247","type":"text","text":"Unsettled blocks\nproject closeout\n*(gate X6)*","x":510,"y":10274.5,"width":260,"height":114,"color":"1"},
+		{"id":"n258","type":"text","text":"**Step 7 · Attendance & payroll**","x":2810,"y":8969.5,"width":240,"height":62,"color":"6"},
+		{"id":"n259","type":"text","text":"**HR:** Manage employee\nrecords (create/update/\ndelete)","x":2150,"y":9224.5,"width":280,"height":114},
+		{"id":"n260","type":"text","text":"**Staff arrives**","x":2660,"y":9224.5,"width":260,"height":62,"color":"3"},
+		{"id":"n261","type":"text","text":"**Location?**","x":2660,"y":9419.5,"width":240,"height":62,"color":"2"},
+		{"id":"n262","type":"text","text":"**Office:** One-button\nclock-in","x":2180,"y":9614.5,"width":260,"height":88},
+		{"id":"n263","type":"text","text":"**Site:** Phone clock-in\nwith geolocation","x":3140,"y":9614.5,"width":260,"height":88},
+		{"id":"n264","type":"text","text":"**Inside geofence?**","x":3140,"y":9809.5,"width":240,"height":62,"color":"2"},
+		{"id":"n265","type":"text","text":"Flagged, not blocked","x":3620,"y":9809.5,"width":240,"height":62},
+		{"id":"n266","type":"text","text":"Attendance record\ncreated","x":2660,"y":10004.5,"width":260,"height":88,"color":"5"},
+		{"id":"n267","type":"text","text":"**HR:** Verify attendance\n(list + summary)","x":2660,"y":10199.5,"width":260,"height":88},
+		{"id":"n268","type":"text","text":"**HR:** Generate payroll\n(tracksheet)","x":2660,"y":10394.5,"width":260,"height":88},
+		{"id":"n269","type":"text","text":"**HR:** Compute gross\nlabor / gross tracking","x":2660,"y":10589.5,"width":260,"height":88},
+		{"id":"n270","type":"text","text":"**HR:** Submit payroll\nbatch","x":2660,"y":10784.5,"width":260,"height":88},
+		{"id":"n271","type":"text","text":"**Finance:** Review\npayroll batch","x":2660,"y":10979.5,"width":260,"height":88},
+		{"id":"n272","type":"text","text":"**Validation OK?**","x":2660,"y":11174.5,"width":240,"height":62,"color":"2"},
+		{"id":"n273","type":"text","text":"**HR:** Fix payroll\nentries","x":2180,"y":10979.5,"width":260,"height":88},
+		{"id":"n274","type":"text","text":"**Finance:** Approve\npayroll → Paid","x":2660,"y":11369.5,"width":260,"height":88,"color":"5"},
+		{"id":"n275","type":"text","text":"Workforce report\n(reports/workforce)","x":3170,"y":11174.5,"width":240,"height":88,"color":"5"},
+		{"id":"n276","type":"text","text":"**HR/Admin/Owner:**\nFairness report\n(workforce-reports)","x":3170,"y":11369.5,"width":260,"height":114,"color":"5"},
+		{"id":"n277","type":"text","text":"Payroll summary report","x":3170,"y":11564.5,"width":240,"height":62,"color":"5"},
+		{"id":"n299","type":"text","text":"**Step 8 · Document vault**","x":4970,"y":8969.5,"width":240,"height":62,"color":"6"},
+		{"id":"n300","type":"group","label":"Secure Document Vault","x":4760,"y":9164.5,"width":1600,"height":1160,"color":"3"},
+		{"id":"n301","type":"text","text":"**User uploads a file**","x":4820,"y":9224.5,"width":260,"height":62,"color":"3"},
+		{"id":"n302","type":"text","text":"**Confidentiality\nlevel?**","x":4820,"y":9419.5,"width":240,"height":88,"color":"2"},
+		{"id":"n303","type":"text","text":"Internal/Confidential →\nupload to Drive","x":4340,"y":9614.5,"width":260,"height":88},
+		{"id":"n304","type":"text","text":"Restricted → API\nencrypts (AES-GCM)","x":5300,"y":9614.5,"width":260,"height":88},
+		{"id":"n305","type":"text","text":"Upload ciphertext\nto Drive","x":5300,"y":9809.5,"width":260,"height":88},
+		{"id":"n306","type":"text","text":"SHA-256 hash computed\n+ stored","x":4820,"y":10004.5,"width":260,"height":88},
+		{"id":"n307","type":"text","text":"Record in stored_files\ntable","x":4820,"y":10199.5,"width":260,"height":88},
+		{"id":"n308","type":"text","text":"Log upload in\naudit trail","x":4820,"y":10394.5,"width":260,"height":88,"color":"5"},
+		{"id":"n317","type":"text","text":"**User requests file**","x":5870,"y":9224.5,"width":260,"height":62},
+		{"id":"n318","type":"text","text":"**Has access\ngrant?**","x":5870,"y":9419.5,"width":240,"height":88,"color":"2"},
+		{"id":"n319","type":"text","text":"Submit document access\nrequest (DAR)","x":6380,"y":9614.5,"width":260,"height":88},
+		{"id":"n320","type":"text","text":"**Admin:** Grant\nor deny access","x":6380,"y":9809.5,"width":260,"height":88},
+		{"id":"n321","type":"text","text":"**Download file**","x":5870,"y":9614.5,"width":260,"height":62,"color":"5"},
+		{"id":"n322","type":"text","text":"Restricted → API\ndecrypts before serving","x":5870,"y":9809.5,"width":260,"height":88},
+		{"id":"n323","type":"text","text":"Verify SHA-256\non download","x":5870,"y":10004.5,"width":260,"height":88},
+		{"id":"n324","type":"text","text":"Log download in\naudit trail","x":5870,"y":10199.5,"width":260,"height":88,"color":"5"},
+		{"id":"n332","type":"text","text":"**New version uploaded**","x":4820,"y":10514.5,"width":260,"height":62},
+		{"id":"n333","type":"text","text":"Link to same document,\nincrement version","x":4820,"y":10709.5,"width":260,"height":88,"color":"5"},
+		{"id":"n336","type":"text","text":"**User requests\ndeletion**","x":4820,"y":10964.5,"width":260,"height":88},
+		{"id":"n337","type":"text","text":"1st approver: Admin","x":4820,"y":11159.5,"width":260,"height":62},
+		{"id":"n338","type":"text","text":"2nd approver: Owner","x":4820,"y":11354.5,"width":260,"height":62},
+		{"id":"n339","type":"text","text":"Permanent delete from\nDrive + database","x":4820,"y":11549.5,"width":260,"height":88,"color":"1"},
+		{"id":"n340","type":"text","text":"**Admin sets\nlegal hold**","x":5330,"y":10964.5,"width":280,"height":88},
+		{"id":"n341","type":"text","text":"All deletion blocked\non this document","x":5330,"y":11159.5,"width":280,"height":88,"color":"1"},
+		{"id":"n346","type":"text","text":"**Staff opens\nGoogle Picker**","x":4820,"y":11804.5,"width":260,"height":88},
+		{"id":"n347","type":"text","text":"Select existing\nDrive files","x":4820,"y":11999.5,"width":260,"height":88},
+		{"id":"n348","type":"text","text":"App indexes:\nfile id + SHA-256","x":4820,"y":12194.5,"width":260,"height":88},
+		{"id":"n349","type":"text","text":"Optionally copy into\nmanaged folder tree","x":4820,"y":12389.5,"width":260,"height":88,"color":"5"},
+		{"id":"n353","type":"text","text":"**Architect:** CRUD\narchitect-specific documents\n(design/architect-documents)","x":4820,"y":12644.5,"width":340,"height":114},
+		{"id":"n354","type":"text","text":"**Admin:** Manage document\ntype taxonomy\n(via platform/reference)","x":5450,"y":12644.5,"width":340,"height":114},
+		{"id":"n355","type":"text","text":"**Step 9 · Workflow engine**","x":630,"y":13238.5,"width":240,"height":62,"color":"6"},
+		{"id":"n356","type":"text","text":"**Authorized role\nstarts a workflow**","x":480,"y":13493.5,"width":260,"height":88,"color":"3"},
+		{"id":"n357","type":"text","text":"Select from 8\nseeded templates","x":480,"y":13688.5,"width":260,"height":88},
+		{"id":"n358","type":"text","text":"Create workflow instance\nfor the project","x":480,"y":13883.5,"width":260,"height":88},
+		{"id":"n359","type":"text","text":"Stage 1: assigned\nrole acts","x":480,"y":14078.5,"width":260,"height":88},
+		{"id":"n360","type":"text","text":"**Decide?**","x":480,"y":14273.5,"width":240,"height":62,"color":"2"},
+		{"id":"n361","type":"text","text":"Approve → next stage","x":0,"y":14468.5,"width":260,"height":62},
+		{"id":"n362","type":"text","text":"Reject → notify\ninitiator","x":480,"y":14468.5,"width":260,"height":88,"color":"1"},
+		{"id":"n363","type":"text","text":"Revise → initiator\nresubmits","x":960,"y":14468.5,"width":260,"height":88},
+		{"id":"n364","type":"text","text":"**More stages?**","x":0,"y":14663.5,"width":240,"height":62,"color":"2"},
+		{"id":"n365","type":"text","text":"Stage N: next\nrole acts","x":0,"y":14858.5,"width":260,"height":88},
+		{"id":"n366","type":"text","text":"**Workflow completed**","x":0,"y":15053.5,"width":260,"height":62,"color":"5"},
+		{"id":"n367","type":"text","text":"Attach files to\nworkflow","x":1440,"y":13883.5,"width":260,"height":88},
+		{"id":"n368","type":"text","text":"View impact forecast","x":1440,"y":14078.5,"width":260,"height":62},
+		{"id":"n383","type":"text","text":"**Admin:** Create\nworkflow template","x":1440,"y":14468.5,"width":260,"height":88},
+		{"id":"n384","type":"text","text":"Define stages,\nroles, order","x":1440,"y":14663.5,"width":260,"height":88},
+		{"id":"n385","type":"text","text":"**Admin:** Delete\ntemplate","x":1440,"y":14858.5,"width":260,"height":88},
+		{"id":"n388","type":"text","text":"**Engineer:** Starts\nbudget change workflow","x":2010,"y":13883.5,"width":280,"height":88},
+		{"id":"n389","type":"text","text":"**Finance:** Review\nbudget impact","x":2010,"y":14078.5,"width":280,"height":88},
+		{"id":"n390","type":"text","text":"**PM:** Approve\nor reject","x":2010,"y":14273.5,"width":280,"height":88},
+		{"id":"n393","type":"text","text":"**Step 10 · Governance & planning**","x":3400,"y":13238.5,"width":240,"height":62,"color":"6"},
+		{"id":"n394","type":"group","label":"Project Governance & Planning (new)","x":3190,"y":13433.5,"width":1560,"height":460,"color":"4"},
+		{"id":"n395","type":"text","text":"AI generates plan\nsuggestion items\nper project","x":3250,"y":13493.5,"width":280,"height":114,"color":"3"},
+		{"id":"n396","type":"text","text":"**Architect/Consultant/\nOwner:** Read-only view","x":3250,"y":13688.5,"width":280,"height":88},
+		{"id":"n397","type":"text","text":"****PM/Admin:** Accept,\ndiscard, or regenerate?**","x":3250,"y":13883.5,"width":240,"height":88,"color":"2"},
+		{"id":"n398","type":"text","text":"Accept (optionally\nassign to a user)","x":2770,"y":14078.5,"width":280,"height":88,"color":"5"},
+		{"id":"n399","type":"text","text":"Discard item","x":3250,"y":14078.5,"width":280,"height":62,"color":"1"},
+		{"id":"n400","type":"text","text":"Regenerate whole\nsuggestion set","x":3730,"y":14078.5,"width":280,"height":88},
+		{"id":"n406","type":"text","text":"**PM (own projects)/\nAdmin:** Manage external\nstakeholder registry","x":3940,"y":13493.5,"width":300,"height":114},
+		{"id":"n407","type":"text","text":"Create / update / delete\nstakeholder record","x":3940,"y":13688.5,"width":300,"height":88},
+		{"id":"n408","type":"text","text":"Emails/phones visible\nonly to PM/Admin","x":3940,"y":13883.5,"width":300,"height":88,"color":"5"},
+		{"id":"n411","type":"text","text":"**Architect:** Submit\ndraft document revision\n+ attach files","x":4480,"y":13493.5,"width":300,"height":114},
+		{"id":"n412","type":"text","text":"**Consultant/PM/Admin:**\nDecide status\n(patch /:id/status)","x":4480,"y":13688.5,"width":300,"height":114},
+		{"id":"n413","type":"text","text":"Summary, compare,\nhistory by item,\ndownload","x":4480,"y":13883.5,"width":300,"height":114,"color":"5"},
+		{"id":"n416","type":"text","text":"**All roles:** Calendar —\nread-only, role-scoped,\n60s cache, aggregates events\nfrom other modules","x":3250,"y":14303.5,"width":320,"height":140,"color":"5"},
+		{"id":"n417","type":"text","text":"**Project dashboard:**\nsummary, cycle-times\n(Owner/Admin/IT Designer),\nworkforce board","x":3820,"y":14303.5,"width":320,"height":140,"color":"5"},
+		{"id":"n418","type":"text","text":"**Owner/Admin/IT\nDesigner:** Company-wide\nworkforce overview","x":4390,"y":14303.5,"width":320,"height":114,"color":"5"},
+		{"id":"n421","type":"text","text":"**Step 11 · Account & support**","x":5470,"y":13238.5,"width":240,"height":62,"color":"6"},
+		{"id":"n422","type":"group","label":"Account, Support & Notifications (new)","x":5260,"y":13433.5,"width":1260,"height":300,"color":"6"},
+		{"id":"n423","type":"text","text":"**Any role except\nIT Designer:** File account\nsupport request\n(password reset, email\nchange, role access,\ncannot sign in, other)","x":5320,"y":13493.5,"width":320,"height":192},
+		{"id":"n424","type":"text","text":"Requester sees\nonly own requests","x":5320,"y":13778.5,"width":320,"height":88},
+		{"id":"n425","type":"text","text":"**IT Designer:** Sees\nfull inbox, resolves\nor declines (resolution\nnote required to close)","x":5890,"y":13493.5,"width":320,"height":140},
+		{"id":"n428","type":"text","text":"**Any user:** Toggle\nemailOverdueReminders\n(user-settings, default on)\n→ feeds daily overdue job","x":6460,"y":13493.5,"width":320,"height":140},
+		{"id":"n429","type":"text","text":"**Any role:** Live\nnotification feed\n(get/stream/live SSE)","x":5890,"y":13778.5,"width":320,"height":114,"color":"5"},
+		{"id":"n430","type":"text","text":"Mark notification read.\nCreated by server events\nonly — no public POST\n(no cross-role spoofing)","x":6460,"y":13778.5,"width":320,"height":140},
+		{"id":"n432","type":"text","text":"**Step 12 · Finance reporting**","x":210,"y":15595.5,"width":240,"height":62,"color":"6"},
+		{"id":"n433","type":"group","label":"Finance Reporting & Reference Data (new)","x":0,"y":15790.5,"width":1560,"height":300,"color":"3"},
+		{"id":"n434","type":"text","text":"**Finance roles:** Cash-flow\nview (read-only)","x":60,"y":15850.5,"width":280,"height":88,"color":"5"},
+		{"id":"n435","type":"text","text":"**Finance roles:** Project\nprofitability view","x":570,"y":15850.5,"width":280,"height":88,"color":"5"},
+		{"id":"n436","type":"text","text":"**Finance roles:** Company\nfinancial summary","x":1080,"y":15850.5,"width":280,"height":88,"color":"5"},
+		{"id":"n437","type":"text","text":"**Admin/IT Designer/\nOwner:** Reconciliation\nview (read-only)","x":1590,"y":15850.5,"width":280,"height":114,"color":"5"},
+		{"id":"n438","type":"text","text":"**Finance Manager:**\nManage expense categories\n(create/update/retire/restore)","x":60,"y":16045.5,"width":320,"height":114},
+		{"id":"n439","type":"text","text":"Most roles: read\ncategory dropdown\n(finance/categories)","x":630,"y":16045.5,"width":300,"height":114},
+		{"id":"n440","type":"text","text":"Material price reference\ndata (backs PR/BCR\npricing)","x":1200,"y":16045.5,"width":300,"height":114},
+		{"id":"n441","type":"text","text":"**IT Designer:** View AI\nvalidation config;\n**Admin:** refresh reference\ncost catalog (manual)","x":1770,"y":16045.5,"width":300,"height":140,"color":"4"},
+		{"id":"n445","type":"text","text":"**Step 13 · Admin & platform**","x":2700,"y":15595.5,"width":240,"height":62,"color":"6"},
+		{"id":"n446","type":"group","label":"IT Designer","x":2550,"y":15850.5,"width":300,"height":300,"color":"5"},
+		{"id":"n447","type":"text","text":"• Manage user accounts\n(create, update, delete)\n• Manage roles & permissions\n• Resolve/decline support\nrequests (own inbox hidden)\n• View audit logs & security\n• Manage document types\n• View reconciliation data\n• View AI validation config","x":2580,"y":15895.5,"width":260,"height":270},
+		{"id":"n448","type":"group","label":"Admin Manager","x":3120,"y":15850.5,"width":300,"height":300,"color":"2"},
+		{"id":"n449","type":"text","text":"• All PM overrides\n• Archive projects (Admin only)\n• Manage workflow templates\n• Override PM approvals\n(needs 10+ char reason)\n• Approve orders above limit\n• Trigger design-request sweep\n• Refresh AI reference catalog","x":3150,"y":15895.5,"width":260,"height":250},
+		{"id":"n450","type":"group","label":"Owner","x":3690,"y":15850.5,"width":300,"height":300,"color":"6"},
+		{"id":"n451","type":"text","text":"• View all dashboards\n(read-only)\n• Approve purge & legal hold\n• Owner portfolio view\n• Owner approval of proposals\n• Account recovery for\nIT Designer\n• Design-request attention\ndashboard","x":3720,"y":15895.5,"width":260,"height":270},
+		{"id":"n452","type":"group","label":"Automated Jobs","x":4260,"y":15850.5,"width":300,"height":300,"color":"3"},
+		{"id":"n453","type":"text","text":"• 8 advisory signal rules\n(see next section)\n• Attendance exception\ndetection\n• Overdue task notifications\n(email, if user opts in)\n• Design request sweep\n• Notification delivery\n(server-only, SSE)","x":4290,"y":15895.5,"width":260,"height":270},
+		{"id":"n454","type":"text","text":"**Step 14 · Advisory signals**","x":5190,"y":15595.5,"width":240,"height":62,"color":"6"},
+		{"id":"n455","type":"text","text":"**8 Advisory Decision-Support Signals**\n\n1. Cost variance — actual vs planned budget\n2. Cumulative change impact — total COs as % of contract\n3. Burn vs progress — money spent vs % complete\n4. Issue recurrence — same issue category repeating\n5. Stalled stage — workflow stuck past threshold\n6. Projected finish — estimate vs deadline\n7. Overdue tasks — past due date\n8. Milestone slip — behind estimated date","x":5040,"y":15850.5,"width":640,"height":296,"color":"3"},
+		{"id":"n456","type":"text","text":"**Step 15 · Role summary**","x":150,"y":16665.5,"width":240,"height":62,"color":"6"},
+		{"id":"n457","type":"group","label":"Role Action Summary (10 real roles — no DCO)","x":0,"y":16920.5,"width":660,"height":500,"color":"5"},
+		{"id":"n458","type":"text","text":"**Owner** — read-only all; approves purge/legal hold; design-\nrequest attention dashboard\n\n**Admin** — overrides, archive, templates, order limit approval,\nsweep job, support inbox fallback\n\n**IT Designer** — users, roles, audit logs, support requests,\nAI validation config, document types\n\n**Project Manager** — projects, milestones, phase advance,\ndesign-request send/raise, stakeholders, transmittals\n\n**HR** — payroll, employee records, attendance, payroll reports\n\n**Finance Manager** — budgets, purchase requests, orders,\npayments, payroll approval, categories, cash-flow\n\n**Architect** — proposals, designs, blueprints, design-request\nacknowledge/respond, revisions, architect documents\n\n**Engineer** — requirements, purchase requests, tasks, issues,\ninspections, design requests (draft), transmittals\n\n**Consultant** — design/proposal review, design-request\nacknowledge/respond, revision decisions\n\n**Site Personnel** — task status, attendance, daily reports,\norder delivery (if not PR creator)","x":30,"y":16965.5,"width":620,"height":764}
+	],
+	"edges":[
+		{"id":"n10","fromNode":"n3","fromSide":"right","toNode":"n4","toSide":"left"},
+		{"id":"n11","fromNode":"n4","fromSide":"right","toNode":"n5","toSide":"left"},
+		{"id":"n12","fromNode":"n5","fromSide":"right","toNode":"n6","toSide":"left","label":"valid"},
+		{"id":"n13","fromNode":"n4","fromSide":"bottom","toNode":"n7","toSide":"top"},
+		{"id":"n14","fromNode":"n7","fromSide":"right","toNode":"n8","toSide":"left"},
+		{"id":"n15","fromNode":"n8","fromSide":"top","toNode":"n4","toSide":"bottom"},
+		{"id":"n16","fromNode":"n6","fromSide":"right","toNode":"n9","toSide":"left"},
+		{"id":"n25","fromNode":"n18","fromSide":"bottom","toNode":"n19","toSide":"top"},
+		{"id":"n26","fromNode":"n19","fromSide":"bottom","toNode":"n20","toSide":"top"},
+		{"id":"n27","fromNode":"n20","fromSide":"bottom","toNode":"n21","toSide":"top"},
+		{"id":"n28","fromNode":"n21","fromSide":"bottom","toNode":"n22","toSide":"top"},
+		{"id":"n29","fromNode":"n22","fromSide":"bottom","toNode":"n23","toSide":"top"},
+		{"id":"n30","fromNode":"n23","fromSide":"bottom","toNode":"n24","toSide":"top"},
+		{"id":"n32","fromNode":"n24","fromSide":"bottom","toNode":"n31","toSide":"top"},
+		{"id":"n35","fromNode":"n31","fromSide":"left","toNode":"n33","toSide":"left","label":"Revision\nRequested"},
+		{"id":"n36","fromNode":"n31","fromSide":"left","toNode":"n34","toSide":"left","label":"Rejected"},
+		{"id":"n37","fromNode":"n33","fromSide":"top","toNode":"n23","toSide":"left","label":"resubmit"},
+		{"id":"n41","fromNode":"n38","fromSide":"bottom","toNode":"n39","toSide":"top"},
+		{"id":"n42","fromNode":"n39","fromSide":"bottom","toNode":"n40","toSide":"top"},
+		{"id":"n43","fromNode":"n31","fromSide":"bottom","toNode":"n38","toSide":"top","label":"Approved"},
+		{"id":"n45","fromNode":"n40","fromSide":"bottom","toNode":"n44","toSide":"top"},
+		{"id":"n47","fromNode":"n44","fromSide":"bottom","toNode":"n46","toSide":"top","label":"yes"},
+		{"id":"n48","fromNode":"n44","fromSide":"left","toNode":"n38","toSide":"left","label":"no — fix"},
+		{"id":"n53","fromNode":"n49","fromSide":"bottom","toNode":"n50","toSide":"top"},
+		{"id":"n54","fromNode":"n50","fromSide":"bottom","toNode":"n51","toSide":"top"},
+		{"id":"n55","fromNode":"n51","fromSide":"bottom","toNode":"n52","toSide":"top"},
+		{"id":"n57","fromNode":"n52","fromSide":"bottom","toNode":"n56","toSide":"top"},
+		{"id":"n60","fromNode":"n58","fromSide":"bottom","toNode":"n59","toSide":"top"},
+		{"id":"n61","fromNode":"n56","fromSide":"bottom","toNode":"n58","toSide":"top","label":"approved"},
+		{"id":"n62","fromNode":"n56","fromSide":"left","toNode":"n51","toSide":"left","label":"changes needed"},
+		{"id":"n64","fromNode":"n59","fromSide":"bottom","toNode":"n63","toSide":"top"},
+		{"id":"n66","fromNode":"n63","fromSide":"bottom","toNode":"n65","toSide":"top","label":"yes"},
+		{"id":"n67","fromNode":"n63","fromSide":"left","toNode":"n49","toSide":"left","label":"no — fix"},
+		{"id":"n68","fromNode":"n46","fromSide":"right","toNode":"n49","toSide":"top"},
+		{"id":"n78","fromNode":"n69","fromSide":"bottom","toNode":"n70","toSide":"top"},
+		{"id":"n79","fromNode":"n70","fromSide":"bottom","toNode":"n71","toSide":"top"},
+		{"id":"n80","fromNode":"n71","fromSide":"bottom","toNode":"n72","toSide":"top"},
+		{"id":"n81","fromNode":"n72","fromSide":"bottom","toNode":"n73","toSide":"top"},
+		{"id":"n82","fromNode":"n73","fromSide":"bottom","toNode":"n74","toSide":"top"},
+		{"id":"n83","fromNode":"n74","fromSide":"bottom","toNode":"n75","toSide":"top"},
+		{"id":"n84","fromNode":"n75","fromSide":"bottom","toNode":"n76","toSide":"top"},
+		{"id":"n85","fromNode":"n76","fromSide":"bottom","toNode":"n77","toSide":"top"},
+		{"id":"n87","fromNode":"n77","fromSide":"bottom","toNode":"n86","toSide":"top"},
+		{"id":"n89","fromNode":"n86","fromSide":"bottom","toNode":"n88","toSide":"top","label":"yes"},
+		{"id":"n90","fromNode":"n86","fromSide":"left","toNode":"n69","toSide":"left","label":"no — fix"},
+		{"id":"n91","fromNode":"n65","fromSide":"right","toNode":"n69","toSide":"top"},
+		{"id":"n101","fromNode":"n92","fromSide":"bottom","toNode":"n93","toSide":"top"},
+		{"id":"n102","fromNode":"n93","fromSide":"bottom","toNode":"n94","toSide":"top"},
+		{"id":"n103","fromNode":"n94","fromSide":"bottom","toNode":"n95","toSide":"top"},
+		{"id":"n104","fromNode":"n95","fromSide":"bottom","toNode":"n96","toSide":"top"},
+		{"id":"n105","fromNode":"n96","fromSide":"bottom","toNode":"n97","toSide":"top"},
+		{"id":"n106","fromNode":"n97","fromSide":"bottom","toNode":"n98","toSide":"top"},
+		{"id":"n107","fromNode":"n98","fromSide":"bottom","toNode":"n99","toSide":"top"},
+		{"id":"n108","fromNode":"n99","fromSide":"bottom","toNode":"n100","toSide":"top"},
+		{"id":"n110","fromNode":"n100","fromSide":"bottom","toNode":"n109","toSide":"top"},
+		{"id":"n112","fromNode":"n109","fromSide":"bottom","toNode":"n111","toSide":"top","label":"yes"},
+		{"id":"n113","fromNode":"n109","fromSide":"left","toNode":"n92","toSide":"left","label":"no — continue work"},
+		{"id":"n114","fromNode":"n88","fromSide":"right","toNode":"n92","toSide":"top"},
+		{"id":"n122","fromNode":"n115","fromSide":"bottom","toNode":"n116","toSide":"top"},
+		{"id":"n123","fromNode":"n116","fromSide":"bottom","toNode":"n117","toSide":"top"},
+		{"id":"n124","fromNode":"n117","fromSide":"bottom","toNode":"n118","toSide":"top"},
+		{"id":"n125","fromNode":"n118","fromSide":"bottom","toNode":"n119","toSide":"top"},
+		{"id":"n126","fromNode":"n119","fromSide":"bottom","toNode":"n120","toSide":"top"},
+		{"id":"n127","fromNode":"n120","fromSide":"bottom","toNode":"n121","toSide":"top"},
+		{"id":"n129","fromNode":"n121","fromSide":"bottom","toNode":"n128","toSide":"top"},
+		{"id":"n131","fromNode":"n128","fromSide":"bottom","toNode":"n130","toSide":"top","label":"yes"},
+		{"id":"n132","fromNode":"n128","fromSide":"left","toNode":"n115","toSide":"left","label":"no — fix"},
+		{"id":"n133","fromNode":"n111","fromSide":"right","toNode":"n115","toSide":"top"},
+		{"id":"n136","fromNode":"n134","fromSide":"bottom","toNode":"n135","toSide":"top"},
+		{"id":"n137","fromNode":"n130","fromSide":"right","toNode":"n134","toSide":"left"},
+		{"id":"n140","fromNode":"n49","fromSide":"top","toNode":"n138","toSide":"bottom","label":"hold"},
+		{"id":"n141","fromNode":"n138","fromSide":"bottom","toNode":"n49","toSide":"top","label":"resume"},
+		{"id":"n142","fromNode":"n69","fromSide":"top","toNode":"n139","toSide":"bottom","label":"cancel"},
+		{"id":"n148","fromNode":"n144","fromSide":"right","toNode":"n145","toSide":"left"},
+		{"id":"n149","fromNode":"n145","fromSide":"right","toNode":"n146","toSide":"left"},
+		{"id":"n150","fromNode":"n145","fromSide":"bottom","toNode":"n147","toSide":"top"},
+		{"id":"n174","fromNode":"n153","fromSide":"bottom","toNode":"n154","toSide":"top"},
+		{"id":"n175","fromNode":"n154","fromSide":"bottom","toNode":"n155","toSide":"top","label":"either kind"},
+		{"id":"n176","fromNode":"n155","fromSide":"bottom","toNode":"n156","toSide":"top"},
+		{"id":"n177","fromNode":"n156","fromSide":"left","toNode":"n157","toSide":"top","label":"yes — stays\ndraft until sent"},
+		{"id":"n178","fromNode":"n156","fromSide":"right","toNode":"n158","toSide":"top","label":"no (PM/Admin)"},
+		{"id":"n179","fromNode":"n157","fromSide":"bottom","toNode":"n159","toSide":"left"},
+		{"id":"n180","fromNode":"n158","fromSide":"bottom","toNode":"n159","toSide":"right"},
+		{"id":"n181","fromNode":"n159","fromSide":"bottom","toNode":"n160","toSide":"top"},
+		{"id":"n182","fromNode":"n160","fromSide":"bottom","toNode":"n161","toSide":"top"},
+		{"id":"n183","fromNode":"n161","fromSide":"left","toNode":"n162","toSide":"top","label":"internal, RFI"},
+		{"id":"n184","fromNode":"n161","fromSide":"left","toNode":"n163","toSide":"top","label":"internal, RFA"},
+		{"id":"n185","fromNode":"n161","fromSide":"right","toNode":"n167","toSide":"top","label":"external/\nclient"},
+		{"id":"n186","fromNode":"n167","fromSide":"bottom","toNode":"n168","toSide":"top"},
+		{"id":"n187","fromNode":"n163","fromSide":"left","toNode":"n164","toSide":"top","label":"approved"},
+		{"id":"n188","fromNode":"n163","fromSide":"bottom","toNode":"n165","toSide":"top","label":"approved\nas noted"},
+		{"id":"n189","fromNode":"n163","fromSide":"right","toNode":"n166","toSide":"top","label":"rejected"},
+		{"id":"n190","fromNode":"n164","fromSide":"bottom","toNode":"n171","toSide":"left"},
+		{"id":"n191","fromNode":"n165","fromSide":"bottom","toNode":"n171","toSide":"top"},
+		{"id":"n192","fromNode":"n166","fromSide":"bottom","toNode":"n171","toSide":"right"},
+		{"id":"n193","fromNode":"n171","fromSide":"bottom","toNode":"n172","toSide":"top"},
+		{"id":"n194","fromNode":"n172","fromSide":"right","toNode":"n173","toSide":"left","color":"4"},
+		{"id":"n195","fromNode":"n162","fromSide":"right","toNode":"n173","toSide":"top","label":"answered","color":"4"},
+		{"id":"n196","fromNode":"n162","fromSide":"bottom","toNode":"n169","toSide":"top","label":"no answer"},
+		{"id":"n197","fromNode":"n168","fromSide":"left","toNode":"n169","toSide":"right","label":"no answer"},
+		{"id":"n198","fromNode":"n169","fromSide":"bottom","toNode":"n170","toSide":"top"},
+		{"id":"n199","fromNode":"n169","fromSide":"right","toNode":"n173","toSide":"left","label":"later answered"},
+		{"id":"n203","fromNode":"n159","fromSide":"right","toNode":"n200","toSide":"left","color":"4"},
+		{"id":"n204","fromNode":"n200","fromSide":"bottom","toNode":"n201","toSide":"top"},
+		{"id":"n205","fromNode":"n159","fromSide":"right","toNode":"n202","toSide":"left","color":"4"},
+		{"id":"n213","fromNode":"n208","fromSide":"right","toNode":"n209","toSide":"left"},
+		{"id":"n214","fromNode":"n209","fromSide":"right","toNode":"n210","toSide":"left"},
+		{"id":"n215","fromNode":"n210","fromSide":"bottom","toNode":"n212","toSide":"top"},
+		{"id":"n216","fromNode":"n210","fromSide":"left","toNode":"n211","toSide":"top"},
+		{"id":"n228","fromNode":"n219","fromSide":"bottom","toNode":"n220","toSide":"top"},
+		{"id":"n229","fromNode":"n220","fromSide":"bottom","toNode":"n221","toSide":"top"},
+		{"id":"n230","fromNode":"n221","fromSide":"left","toNode":"n222","toSide":"top","label":"reject"},
+		{"id":"n231","fromNode":"n221","fromSide":"bottom","toNode":"n223","toSide":"top","label":"endorse"},
+		{"id":"n232","fromNode":"n223","fromSide":"bottom","toNode":"n224","toSide":"top"},
+		{"id":"n233","fromNode":"n224","fromSide":"left","toNode":"n225","toSide":"top","label":"reject"},
+		{"id":"n234","fromNode":"n224","fromSide":"bottom","toNode":"n226","toSide":"top","label":"approve"},
+		{"id":"n235","fromNode":"n220","fromSide":"right","toNode":"n227","toSide":"left","color":"1"},
+		{"id":"n248","fromNode":"n226","fromSide":"bottom","toNode":"n238","toSide":"top","color":"4"},
+		{"id":"n249","fromNode":"n239","fromSide":"right","toNode":"n238","toSide":"left"},
+		{"id":"n250","fromNode":"n238","fromSide":"bottom","toNode":"n240","toSide":"top"},
+		{"id":"n251","fromNode":"n240","fromSide":"bottom","toNode":"n241","toSide":"top"},
+		{"id":"n252","fromNode":"n241","fromSide":"bottom","toNode":"n242","toSide":"top"},
+		{"id":"n253","fromNode":"n242","fromSide":"bottom","toNode":"n246","toSide":"top"},
+		{"id":"n254","fromNode":"n240","fromSide":"right","toNode":"n243","toSide":"left"},
+		{"id":"n255","fromNode":"n243","fromSide":"bottom","toNode":"n244","toSide":"top"},
+		{"id":"n256","fromNode":"n243","fromSide":"bottom","toNode":"n245","toSide":"top"},
+		{"id":"n257","fromNode":"n246","fromSide":"bottom","toNode":"n247","toSide":"top","label":"unsettled"},
+		{"id":"n278","fromNode":"n260","fromSide":"bottom","toNode":"n261","toSide":"top"},
+		{"id":"n279","fromNode":"n261","fromSide":"left","toNode":"n262","toSide":"top","label":"office"},
+		{"id":"n280","fromNode":"n261","fromSide":"right","toNode":"n263","toSide":"top","label":"site"},
+		{"id":"n281","fromNode":"n262","fromSide":"bottom","toNode":"n266","toSide":"left"},
+		{"id":"n282","fromNode":"n263","fromSide":"bottom","toNode":"n264","toSide":"top"},
+		{"id":"n283","fromNode":"n264","fromSide":"left","toNode":"n266","toSide":"right","label":"yes"},
+		{"id":"n284","fromNode":"n264","fromSide":"right","toNode":"n265","toSide":"left","label":"no"},
+		{"id":"n285","fromNode":"n265","fromSide":"bottom","toNode":"n266","toSide":"right"},
+		{"id":"n286","fromNode":"n259","fromSide":"right","toNode":"n266","toSide":"left","color":"4"},
+		{"id":"n287","fromNode":"n266","fromSide":"bottom","toNode":"n267","toSide":"top"},
+		{"id":"n288","fromNode":"n267","fromSide":"bottom","toNode":"n268","toSide":"top"},
+		{"id":"n289","fromNode":"n268","fromSide":"bottom","toNode":"n269","toSide":"top"},
+		{"id":"n290","fromNode":"n269","fromSide":"bottom","toNode":"n270","toSide":"top"},
+		{"id":"n291","fromNode":"n270","fromSide":"bottom","toNode":"n271","toSide":"top"},
+		{"id":"n292","fromNode":"n271","fromSide":"bottom","toNode":"n272","toSide":"top"},
+		{"id":"n293","fromNode":"n272","fromSide":"bottom","toNode":"n274","toSide":"top","label":"yes"},
+		{"id":"n294","fromNode":"n272","fromSide":"left","toNode":"n273","toSide":"right","label":"issues"},
+		{"id":"n295","fromNode":"n273","fromSide":"top","toNode":"n270","toSide":"left"},
+		{"id":"n296","fromNode":"n267","fromSide":"right","toNode":"n275","toSide":"left"},
+		{"id":"n297","fromNode":"n274","fromSide":"right","toNode":"n276","toSide":"left"},
+		{"id":"n298","fromNode":"n274","fromSide":"right","toNode":"n277","toSide":"bottom"},
+		{"id":"n309","fromNode":"n301","fromSide":"bottom","toNode":"n302","toSide":"top"},
+		{"id":"n310","fromNode":"n302","fromSide":"left","toNode":"n303","toSide":"top","label":"Internal/\nConfidential"},
+		{"id":"n311","fromNode":"n302","fromSide":"right","toNode":"n304","toSide":"top","label":"Restricted"},
+		{"id":"n312","fromNode":"n304","fromSide":"bottom","toNode":"n305","toSide":"top"},
+		{"id":"n313","fromNode":"n303","fromSide":"bottom","toNode":"n306","toSide":"left"},
+		{"id":"n314","fromNode":"n305","fromSide":"bottom","toNode":"n306","toSide":"right"},
+		{"id":"n315","fromNode":"n306","fromSide":"bottom","toNode":"n307","toSide":"top"},
+		{"id":"n316","fromNode":"n307","fromSide":"bottom","toNode":"n308","toSide":"top"},
+		{"id":"n325","fromNode":"n317","fromSide":"bottom","toNode":"n318","toSide":"top"},
+		{"id":"n326","fromNode":"n318","fromSide":"right","toNode":"n319","toSide":"left","label":"no (Confidential/\nRestricted)"},
+		{"id":"n327","fromNode":"n319","fromSide":"bottom","toNode":"n320","toSide":"top"},
+		{"id":"n328","fromNode":"n318","fromSide":"bottom","toNode":"n321","toSide":"top","label":"yes / Internal"},
+		{"id":"n329","fromNode":"n321","fromSide":"bottom","toNode":"n322","toSide":"top"},
+		{"id":"n330","fromNode":"n322","fromSide":"bottom","toNode":"n323","toSide":"top"},
+		{"id":"n331","fromNode":"n323","fromSide":"bottom","toNode":"n324","toSide":"top"},
+		{"id":"n334","fromNode":"n332","fromSide":"bottom","toNode":"n333","toSide":"top"},
+		{"id":"n335","fromNode":"n306","fromSide":"left","toNode":"n332","toSide":"top","color":"4"},
+		{"id":"n342","fromNode":"n336","fromSide":"bottom","toNode":"n337","toSide":"top"},
+		{"id":"n343","fromNode":"n337","fromSide":"bottom","toNode":"n338","toSide":"top"},
+		{"id":"n344","fromNode":"n338","fromSide":"bottom","toNode":"n339","toSide":"top"},
+		{"id":"n345","fromNode":"n340","fromSide":"bottom","toNode":"n341","toSide":"top"},
+		{"id":"n350","fromNode":"n346","fromSide":"bottom","toNode":"n347","toSide":"top"},
+		{"id":"n351","fromNode":"n347","fromSide":"bottom","toNode":"n348","toSide":"top"},
+		{"id":"n352","fromNode":"n348","fromSide":"bottom","toNode":"n349","toSide":"top"},
+		{"id":"n369","fromNode":"n356","fromSide":"bottom","toNode":"n357","toSide":"top"},
+		{"id":"n370","fromNode":"n357","fromSide":"bottom","toNode":"n358","toSide":"top"},
+		{"id":"n371","fromNode":"n358","fromSide":"bottom","toNode":"n359","toSide":"top"},
+		{"id":"n372","fromNode":"n359","fromSide":"bottom","toNode":"n360","toSide":"top"},
+		{"id":"n373","fromNode":"n360","fromSide":"left","toNode":"n361","toSide":"top","label":"approve"},
+		{"id":"n374","fromNode":"n360","fromSide":"bottom","toNode":"n362","toSide":"top","label":"reject"},
+		{"id":"n375","fromNode":"n360","fromSide":"right","toNode":"n363","toSide":"top","label":"revise"},
+		{"id":"n376","fromNode":"n363","fromSide":"top","toNode":"n359","toSide":"right"},
+		{"id":"n377","fromNode":"n361","fromSide":"bottom","toNode":"n364","toSide":"top"},
+		{"id":"n378","fromNode":"n364","fromSide":"bottom","toNode":"n365","toSide":"top","label":"yes"},
+		{"id":"n379","fromNode":"n365","fromSide":"right","toNode":"n364","toSide":"right"},
+		{"id":"n380","fromNode":"n364","fromSide":"bottom","toNode":"n366","toSide":"top","label":"no"},
+		{"id":"n381","fromNode":"n358","fromSide":"right","toNode":"n367","toSide":"left"},
+		{"id":"n382","fromNode":"n358","fromSide":"right","toNode":"n368","toSide":"left"},
+		{"id":"n386","fromNode":"n383","fromSide":"bottom","toNode":"n384","toSide":"top"},
+		{"id":"n387","fromNode":"n384","fromSide":"bottom","toNode":"n385","toSide":"top"},
+		{"id":"n391","fromNode":"n388","fromSide":"bottom","toNode":"n389","toSide":"top"},
+		{"id":"n392","fromNode":"n389","fromSide":"bottom","toNode":"n390","toSide":"top"},
+		{"id":"n401","fromNode":"n395","fromSide":"bottom","toNode":"n396","toSide":"top"},
+		{"id":"n402","fromNode":"n396","fromSide":"bottom","toNode":"n397","toSide":"top"},
+		{"id":"n403","fromNode":"n397","fromSide":"left","toNode":"n398","toSide":"top","label":"accept"},
+		{"id":"n404","fromNode":"n397","fromSide":"bottom","toNode":"n399","toSide":"top","label":"discard"},
+		{"id":"n405","fromNode":"n397","fromSide":"right","toNode":"n400","toSide":"top","label":"regenerate"},
+		{"id":"n409","fromNode":"n406","fromSide":"bottom","toNode":"n407","toSide":"top"},
+		{"id":"n410","fromNode":"n407","fromSide":"bottom","toNode":"n408","toSide":"top"},
+		{"id":"n414","fromNode":"n411","fromSide":"bottom","toNode":"n412","toSide":"top"},
+		{"id":"n415","fromNode":"n412","fromSide":"bottom","toNode":"n413","toSide":"top"},
+		{"id":"n419","fromNode":"n416","fromSide":"right","toNode":"n417","toSide":"left","color":"4"},
+		{"id":"n420","fromNode":"n417","fromSide":"right","toNode":"n418","toSide":"left","color":"4"},
+		{"id":"n426","fromNode":"n423","fromSide":"bottom","toNode":"n424","toSide":"top"},
+		{"id":"n427","fromNode":"n423","fromSide":"right","toNode":"n425","toSide":"left"},
+		{"id":"n431","fromNode":"n429","fromSide":"right","toNode":"n430","toSide":"left"},
+		{"id":"n442","fromNode":"n438","fromSide":"right","toNode":"n439","toSide":"left"},
+		{"id":"n443","fromNode":"n439","fromSide":"right","toNode":"n440","toSide":"left"},
+		{"id":"n444","fromNode":"n440","fromSide":"right","toNode":"n441","toSide":"left"},
+		{"id":"n459","fromNode":"n2","fromSide":"right","toNode":"n17","toSide":"left","label":"next","color":"6"},
+		{"id":"n460","fromNode":"n17","fromSide":"right","toNode":"n151","toSide":"left","label":"next","color":"6"},
+		{"id":"n461","fromNode":"n151","fromSide":"right","toNode":"n206","toSide":"left","label":"next","color":"6"},
+		{"id":"n462","fromNode":"n206","fromSide":"right","toNode":"n217","toSide":"left","label":"next","color":"6"},
+		{"id":"n463","fromNode":"n217","fromSide":"right","toNode":"n236","toSide":"left","label":"next","color":"6"},
+		{"id":"n464","fromNode":"n236","fromSide":"right","toNode":"n258","toSide":"left","label":"next","color":"6"},
+		{"id":"n465","fromNode":"n258","fromSide":"right","toNode":"n299","toSide":"left","label":"next","color":"6"},
+		{"id":"n466","fromNode":"n299","fromSide":"right","toNode":"n355","toSide":"left","label":"next","color":"6"},
+		{"id":"n467","fromNode":"n355","fromSide":"right","toNode":"n393","toSide":"left","label":"next","color":"6"},
+		{"id":"n468","fromNode":"n393","fromSide":"right","toNode":"n421","toSide":"left","label":"next","color":"6"},
+		{"id":"n469","fromNode":"n421","fromSide":"right","toNode":"n432","toSide":"left","label":"next","color":"6"},
+		{"id":"n470","fromNode":"n432","fromSide":"right","toNode":"n445","toSide":"left","label":"next","color":"6"},
+		{"id":"n471","fromNode":"n445","fromSide":"right","toNode":"n454","toSide":"left","label":"next","color":"6"},
+		{"id":"n472","fromNode":"n454","fromSide":"right","toNode":"n456","toSide":"left","label":"next","color":"6"}
+	]
 }

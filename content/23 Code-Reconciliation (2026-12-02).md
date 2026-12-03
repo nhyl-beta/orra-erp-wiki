@@ -5,7 +5,7 @@ aliases: [Reconciliation, Code Reconciliation, Source of Truth]
 ---
 # Code Reconciliation — what the wiki said vs. what actually shipped
 
-Up: [[00 Start Here]] · Visual version: **[[Orra-ERP Mind Map.canvas]]**
+Up: [[00 Overview]] · Visual version: **[[Orra-ERP Mind Map.canvas]]**
 
 This note exists because most of this vault (notes 01–19) was written during the **client-interview / planning phase** (21 Nov – 30 Nov 2026), before the `orra-erp` code repository had resolved several open questions by actually shipping something. By 2026-12-02 the repo (branch `wp7/ui-redesign`) has gone through WP1–WP7.42, with real roles, real permission checks, real security fixes, and a real (and already client-accepted) UI direction — none of which this vault's earlier notes could have reflected. This note reconciles the two, item by item, citing the repo's own evidence files so nobody has to take my word for it. **Where this note and an earlier wiki note disagree, this note and the repo win** — update the older note's own text if you want it to stop looking wrong, rather than deleting it (it's still a useful record of what was asked/proposed at the time).
 

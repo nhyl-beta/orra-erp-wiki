@@ -2,7 +2,7 @@
 tags: [orra-erp, thesis]
 ---
 # Thesis vs Client Version
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 Two versions of one product. The **thesis version** (EasyConstruct) stays as-is for academic submission; **Orra-ERP** is the separate client version so thesis and client work never mix.
 

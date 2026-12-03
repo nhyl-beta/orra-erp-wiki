@@ -5,46 +5,32 @@
 		{"id":"hub","type":"text","x":1110,"y":0,"width":260,"height":100,"color":"6","text":"**ORRA-ERP**\nEasyConstruct, client build\nDue first week of Dec 2026"},
 		{"id":"reconlink","type":"file","file":"23 Code-Reconciliation (2026-12-02).md","x":1420,"y":-90,"width":300,"height":80,"color":"6"},
 		{"id":"legend","type":"text","x":0,"y":920,"width":2480,"height":110,"color":"6","text":"**Colour key** — 🟩 green: verified, matches the live code · 🟨 yellow: partial / open, not yet resolved · 🟧 orange: aspirational, no decision yet · 🟥 red: superseded / contradicted by the code, do not trust as current · 🟪 purple: historical log or current-direction reference. Each column reads top → bottom as one thread."},
-
 		{"id":"h1","type":"file","file":"01 Client and Goals.md","x":0,"y":220,"width":320,"height":90,"color":"4"},
 		{"id":"s1","type":"text","x":0,"y":340,"width":320,"height":170,"color":"4","text":"**Verified**: secure file/project management for ORRA Construction. **Check before trusting**: the Fri 4 Dec 2026 demo date in this note — the engagement has since run through WP7.1–WP7.42 in the code repo; see [[09 Plan to December Demo]] / [[20 Live Task Board]] for anything more current. 'Own-server option' matches the real deployment design ([[07 Hosting and Infrastructure]])."},
-
 		{"id":"h2","type":"file","file":"09 Plan to December Demo.md","x":0,"y":560,"width":320,"height":90,"color":"3"},
 		{"id":"s2","type":"text","x":0,"y":680,"width":320,"height":180,"color":"3","text":"This Fri 27 Nov / Sat 28 Nov / Thu 3 Dec plan is **historical** — the code repo's own day-by-day log has moved well past it. **See `refactor-notes/wp7-progress.md` in the orra-erp repo for the real, current status**; this vault does not mirror it day-to-day. [[10 Deliverables]] and [[20 Live Task Board]] may be more current than this note."},
-
 		{"id":"h3","type":"file","file":"02 Thesis vs Client Version.md","x":360,"y":220,"width":320,"height":90,"color":"4"},
 		{"id":"s3","type":"text","x":360,"y":340,"width":320,"height":170,"color":"4","text":"**Verified**, re-confirmed 2026-12-02: a separate thesis version of EasyConstruct exists; Orra-ERP is the client build in its own repo (`orra-erp`), per the code's own `CLAUDE.md`. The two are never mixed."},
-
 		{"id":"h4","type":"file","file":"12 Repo and Working Rules.md","x":360,"y":560,"width":320,"height":90,"color":"2"},
 		{"id":"s4","type":"text","x":360,"y":680,"width":320,"height":180,"color":"2","text":"**Stale repo pointer**: names `nhyl-beta/orra-erp` — confirm against the actual current remote before trusting it. The real repo's working rules now live in `CLAUDE.md` at its root (no new deps/DB changes without approval, never invent backend capabilities, preserve API contracts, never commit/push without explicit permission) — treat that file as authoritative, not this note."},
-
 		{"id":"h5","type":"file","file":"03 Roles and Permissions.md","x":720,"y":220,"width":320,"height":90,"color":"1"},
 		{"id":"s5","type":"text","x":720,"y":340,"width":320,"height":170,"color":"1","text":"**❌ Superseded**: proposes 11 roles (10 reshaped + a new DCO). The shipped backend has **10 fixed roles, no DCO, no Super Admin**. Admin and HR are explicitly **not merged** in the backend (confirmed via every Workforce route gate). Roles are read-only over HTTP, never 'stored as data' for redeploy-free changes. See [[23 Code-Reconciliation (2026-12-02)]]#1."},
-
 		{"id":"h6","type":"file","file":"08 Open Questions.md","x":720,"y":560,"width":320,"height":90,"color":"3"},
 		{"id":"s6","type":"text","x":720,"y":680,"width":320,"height":180,"color":"3","text":"Several of these 27 questions are **already answered by what shipped**, even though the Answer column is blank: Q4/Q5 (roles/DCO) → 10 roles, no DCO. Q15–17/20–21 (Drive) → not built, blocked. Still genuinely open: retention periods, payroll deduction specifics, and whether `POST /documents`' missing role gate should be locked down (maps to DEC-13 in the repo's decision register). [[11 Assumptions Awaiting Confirmation]]'s 'DCO exists' line is specifically contradicted, not just unconfirmed."},
-
 		{"id":"h7","type":"file","file":"04 Flows, Forms and Screens.md","x":1080,"y":220,"width":320,"height":90,"color":"3"},
 		{"id":"s7","type":"text","x":1080,"y":340,"width":320,"height":170,"color":"3","text":"**Partial match, different granularity**: this note's 5 flows vs. the repo's own evidence-traced **P1–P10** (lifecycle, admin checkpoint, confidentiality deny-list, public token flows, purchasing, RFI/RFA, design review, task close-out, attendance, negative-auth tests). Purchasing ≈ P5, RFI/RFA ≈ P6 and do match. 'Document vault' (flow 5) has **no backend counterpart** at all — see the Documents and Google Drive branches."},
-
 		{"id":"h8","type":"file","file":"13 Security Testing (ARTEX Pentesting).md","x":1080,"y":560,"width":320,"height":90,"color":"3"},
 		{"id":"s8","type":"text","x":1080,"y":680,"width":320,"height":180,"color":"3","text":"Reconcile ARTEX's findings against the repo's own, separately-tracked ones: login rate limiting & secure headers fixed; JWT revoke-on-deactivation fixed; Neon backup window **not verified** (owner-only check). Three distinct document-security findings — A (deny-list, fixed, unit-tested only), B (file-open bypass, fixed), C (`POST /documents` no role gate — **still open**, DEC-13). Don't treat either list alone as complete."},
-
 		{"id":"h9","type":"file","file":"05 Documents and Confidentiality.md","x":1440,"y":220,"width":320,"height":90,"color":"1"},
 		{"id":"s9","type":"text","x":1440,"y":340,"width":320,"height":170,"color":"1","text":"**❌ Superseded**: proposes a 24-type register, 3 confidentiality levels, 2-step sign-in for Restricted. The shipped backend has **no labelled confidentiality field at all** — only a fixed **4-type deny-list** (NOA, Contract, NTP, restricted-legal) blocked for Consultant/Engineer/Site Personnel. Adding real labels is an open decision (DEC-02) needing a migration — not yet approved."},
-
 		{"id":"h10","type":"file","file":"13 Google Drive Integration.md","x":1440,"y":560,"width":320,"height":90,"color":"1"},
 		{"id":"s10","type":"text","x":1440,"y":680,"width":320,"height":180,"color":"1","text":"**❌ Not built, and explicitly blocked.** No Drive OAuth, no `gdrive:` adapter, no Picker import exists anywhere in the codebase (full source search found nothing). Rule straight from `CLAUDE.md`: Drive linking stays blocked until the open security issues are resolved *and* ORRA approves a policy. Every line in this note is a proposal, not a built feature."},
-
 		{"id":"h11","type":"file","file":"07 Hosting and Infrastructure.md","x":1800,"y":220,"width":320,"height":90,"color":"4"},
 		{"id":"s11","type":"text","x":1800,"y":340,"width":320,"height":170,"color":"4","text":"**✅ Verified, close match**: Cloudflare Pages (web) + Render Docker (API) + Neon (Postgres) is correct. One refinement: object/file storage is specifically **Filebase** (S3-compatible) — files and DB backups share one Filebase bucket. Own-server/MinIO substitute is real and documented. The one branch of this vault that needed almost no correction."},
-
 		{"id":"h12","type":"file","file":"12 Glossary.md","x":1800,"y":560,"width":320,"height":90,"color":"2"},
 		{"id":"s12","type":"text","x":1800,"y":680,"width":320,"height":180,"color":"2","text":"Not independently re-verified term-by-term this pass. Cross-check any role name, document-type name, or status name here against the live code before relying on it — role count and document-type count are **known** to have drifted (see the Roles and Documents branches)."},
-
 		{"id":"h13","type":"file","file":"06 Client-Driven Changes.md","x":2160,"y":220,"width":320,"height":90,"color":"6"},
 		{"id":"s13","type":"text","x":2160,"y":340,"width":320,"height":170,"color":"6","text":"Historical log of what was built/removed/declined per client feedback as of its last update — likely still accurate **as a log**. Check it hasn't been superseded by a later interview round not yet reflected here."},
-
 		{"id":"h14","type":"file","file":"21 Consolidated Business Process and UI-UX Refactoring Report.md","x":2160,"y":560,"width":320,"height":90,"color":"4"},
 		{"id":"s14","type":"text","x":2160,"y":680,"width":320,"height":180,"color":"4","text":"**✅ Current direction** — Board-as-Home: 3 info levels (Portfolio/Operations/My Work boards), green theme, Space Grotesk. Notes [[16 Platform Benchmarking (Procore, Monday, Payroll)]]/[[17 UI-UX Design Plan]]/[[18 UI-UX Sample Images]]/[[19 Design Revision Visual Templates]] describe an earlier navy/Inter direction that was **superseded before any code shipped**. [[22 Role Board Plan]] extends this to all roles. PM slice + WP7.40 role-workspace pass are **user-accepted** in the real repo (2026-12-01); HR/Admin+HR merged view is paused."}
 	],
@@ -56,7 +42,6 @@
 		{"id":"a5","fromNode":"hub","fromSide":"bottom","toNode":"h9","toSide":"top","color":"1"},
 		{"id":"a6","fromNode":"hub","fromSide":"bottom","toNode":"h11","toSide":"top","color":"4"},
 		{"id":"a7","fromNode":"hub","fromSide":"bottom","toNode":"h13","toSide":"top","color":"6"},
-
 		{"id":"c1","fromNode":"h1","fromSide":"bottom","toNode":"s1","toSide":"top","color":"4"},
 		{"id":"c2","fromNode":"h2","fromSide":"bottom","toNode":"s2","toSide":"top","color":"3"},
 		{"id":"c3","fromNode":"h3","fromSide":"bottom","toNode":"s3","toSide":"top","color":"4"},
@@ -71,7 +56,6 @@
 		{"id":"c12","fromNode":"h12","fromSide":"bottom","toNode":"s12","toSide":"top","color":"2"},
 		{"id":"c13","fromNode":"h13","fromSide":"bottom","toNode":"s13","toSide":"top","color":"6"},
 		{"id":"c14","fromNode":"h14","fromSide":"bottom","toNode":"s14","toSide":"top","color":"4"},
-
 		{"id":"b1","fromNode":"s1","fromSide":"bottom","toNode":"h2","toSide":"top","color":"3"},
 		{"id":"b2","fromNode":"s3","fromSide":"bottom","toNode":"h4","toSide":"top","color":"2"},
 		{"id":"b3","fromNode":"s5","fromSide":"bottom","toNode":"h6","toSide":"top","color":"3"},

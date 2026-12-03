@@ -4,7 +4,7 @@ aliases: [Glossary, Terms, Acronyms, Technical Words]
 ---
 # Glossary — Technical Words and Acronyms
 
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 > [!info] What this page covers
 > Every acronym, status code and technical term used across this vault and the [[11 System Flowchart]] / `System Flowchart.canvas`, explained in plain language. Organized by category — use Ctrl/Cmd+F to jump to a term.
@@ -81,4 +81,4 @@ The project lifecycle moves through six phases: **Proposal → Design → Pre-Co
 | **Advisory signal** | One of 8 automated background checks (cost variance, burn vs progress, overdue tasks, etc.) that flag risk without blocking anything — purely informational. |
 
 ---
-Back to: [[00 Start Here]] · Full flow: [[11 System Flowchart]]
+Back to: [[00 Overview]] · Full flow: [[11 System Flowchart]]

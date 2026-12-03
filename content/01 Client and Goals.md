@@ -2,7 +2,7 @@
 tags: [orra-erp, goals]
 ---
 # Client and Goals
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 > [!warning] Dates below are from the pre-interview plan (21 Nov 2026). The engagement has since run through WP7.1–WP7.42 in the `orra-erp` code repo. For the real, current timeline see `refactor-notes/wp7-progress.md` in that repo, or the summary in [[23 Code-Reconciliation (2026-12-02)]].
 

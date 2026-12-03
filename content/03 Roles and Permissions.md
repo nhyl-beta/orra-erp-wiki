@@ -2,7 +2,7 @@
 tags: [orra-erp, roles, permissions]
 ---
 # Roles and Permissions
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 > [!danger] Superseded by the shipped code. This note records the **pre-interview proposal** (11 roles, a new DCO role, permissions as database rows). None of that is how the system shipped. See "What actually shipped" below, [[23 Code-Reconciliation (2026-12-02)]]#1, and the code repo's own `refactor-notes/wp7-14-permission-matrix.md` for the authoritative, current matrix.
 

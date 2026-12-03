@@ -3,7 +3,7 @@ tags: [orra-erp, interview, integration-plan, roles, hr, google-drive]
 aliases: [Integration Plan, 11-11 Interview, Solidified Requirements]
 ---
 # Integration Plan — from the 11 Nov 2026 Interview
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 
 > [!summary]
 > Source: INTERVIEW TRANSCRIPT ORRA (11/11/26), 61 pages, Admin + HR + IT Designer (Mark) + dev team (nhyl, grace, zheki, mj). This is the solidified build list extracted from that transcript, plus open questions and a suggested build order. Supersedes/corrects a few items in [[05 Client-Driven Changes]] and [[06 Hosting and Infrastructure]] — see callouts there.

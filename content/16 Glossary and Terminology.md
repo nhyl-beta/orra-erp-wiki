@@ -1,5 +1,5 @@
 ---
-title: Glossary and Terminology
+title: 16 Glossary and Terminology
 tags:
   - orra-erp
   - glossary

@@ -1,5 +1,5 @@
 ---
-title: Technical Architecture, Hosting and Integrations
+title: 13 Technical Architecture, Hosting and Integrations
 tags:
   - orra-erp
   - architecture

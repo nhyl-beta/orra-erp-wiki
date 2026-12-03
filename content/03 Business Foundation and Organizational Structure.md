@@ -1,5 +1,5 @@
 ---
-title: Business Foundation and Organizational Structure
+title: 03 Business Foundation and Organizational Structure
 tags:
   - orra-erp
   - business-foundation

@@ -1,5 +1,5 @@
 ---
-title: Technical and Document Workflows
+title: 05 Technical and Document Workflows
 tags:
   - orra-erp
   - documents

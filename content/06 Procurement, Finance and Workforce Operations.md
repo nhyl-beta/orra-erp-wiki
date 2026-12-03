@@ -1,5 +1,5 @@
 ---
-title: Procurement, Finance and Workforce Operations
+title: 06 Procurement, Finance and Workforce Operations
 tags:
   - orra-erp
   - procurement

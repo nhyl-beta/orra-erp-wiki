@@ -1,5 +1,5 @@
 ---
-title: Open Decisions and Confirmation Register
+title: 15 Open Decisions and Confirmation Register
 tags:
   - orra-erp
   - open-decisions

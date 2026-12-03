@@ -12,7 +12,7 @@ Up: [[00 Overview]]
 - **Two-step sign-in for Restricted files was never built** — there is no "Restricted" concept to attach it to.
 - Encryption-before-upload (described in the original Google Drive proposal) was never built; there is no Google Drive integration at all — see [[13 Google Drive Integration]].
 - Adding real confidentiality labels, a document-type register, or per-document access grants is an **open decision (DEC-02** in the repo's decision register**)** — it would need a data-model proposal and migration, which has not been approved.
-- One confirmed gap: `POST /documents` currently has **no role gate** in the API at all (DEC-13, still open) — unlike the deny-list check, which does apply to the other document routes.
+- One confirmed gap, tracked as **DEC-13**, remains open — detail intentionally not published here; see [[15 Open Decisions and Confirmation Register]] and the code repository's own restricted security documentation.
 - Consultants, specifically, see only their assigned projects and whatever document categories they're approved for, and never confidential contracts, NOA, NTP, or restricted-legal documents — this is a fixed rule (see the repo's `CLAUDE.md`), not something configurable through a confidentiality level.
 
 ## Original proposal (pre-interview — historical, not built as described)

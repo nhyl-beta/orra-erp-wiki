@@ -24,7 +24,7 @@ Each entry: **ID · Subject · Current position · Evidence/source · Status · 
 | ID | Subject | Current position | Evidence | Status | Next action |
 |---|---|---|---|---|---|
 | DEC-01 | Google Drive as file store | Proposed (single-account OAuth, 1–2 TB plan) in interviews; **never built**. Storage shipped as Filebase instead. | [[13 Technical Architecture, Hosting and Integrations]] | **Blocked** | ORRA to confirm whether Drive is still wanted at all, given Filebase already ships; if yes, needs a security-issue resolution + ORRA policy approval first (`CLAUDE.md` rule) |
-| — | Old Q15–17, 20–21 | 2TB single account vs. Workspace; import scope; post-go-live direct Drive access; upload model (OAuth vs. manual paste); legacy-server migration cutoff | [[08 Open Questions]] (archived) | **Pending Confirmation** | Re-ask only if DEC-01 is revived |
+| — | Old Q15–17, 20–21 | 2TB single account vs. Workspace; import scope; post-go-live direct Drive access; upload model (OAuth vs. manual paste); legacy-server migration cutoff | old "08 Open Questions" page (retired; original preserved in `archive/legacy-wiki-content/content/`) | **Pending Confirmation** | Re-ask only if DEC-01 is revived |
 
 ## 12.2 Payroll rules
 | ID | Subject | Current position | Evidence | Status | Next action |

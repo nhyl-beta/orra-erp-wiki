@@ -1,20 +1,29 @@
 #!/usr/bin/env python3
 """
 Generates a static, read-only snapshot of the TaskNotes Kanban board
-(content/kanban-default.base) as a Quartz wiki note.
+(content/kanban-default.base) and splices it into content/01 Task View.md,
+between two marker comments, leaving the rest of that file untouched.
 
 Run from the repo root:  python3 scripts/build_task_board.py
 
 Reads:
   - TaskNotes/Tasks/*.md            (one note per task, TaskNotes plugin format)
   - .obsidian/plugins/tasknotes/data.json   (status/priority colors & order)
+  - content/01 Task View.md         (must already contain both markers below)
 
 Writes:
-  - content/20 Live Task Board.md   (static HTML snapshot, safe for Quartz to render)
+  - content/01 Task View.md         (only the text between the markers is replaced;
+                                     everything else in the file is preserved byte-for-byte)
 
 This does not make the board editable on the website — it's a point-in-time
 picture that regenerates every time this script runs (wired into the GitHub
-Actions deploy workflow, so it refreshes on every push).
+Actions deploy workflow, so it refreshes on every push). It is NOT a separate
+page: the old standalone "20 Live Task Board.md" page has been retired — see
+archive/legacy-wiki-content/content/ for its last snapshot.
+
+Safety: this script refuses to run (exits non-zero, no file written) if the
+begin/end markers are missing, duplicated, or out of order in the target
+file. It never falls back to overwriting the whole document.
 """
 import json
 import os
@@ -25,7 +34,9 @@ from datetime import datetime, date, timedelta
 REPO_ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 TASKS_DIR = os.path.join(REPO_ROOT, "TaskNotes", "Tasks")
 TASKNOTES_CONFIG = os.path.join(REPO_ROOT, ".obsidian", "plugins", "tasknotes", "data.json")
-OUTPUT_PATH = os.path.join(REPO_ROOT, "content", "20 Live Task Board.md")
+TARGET_PATH = os.path.join(REPO_ROOT, "content", "01 Task View.md")
+BEGIN_MARKER = "<!-- BEGIN GENERATED DEVELOPMENT TASK BOARD -->"
+END_MARKER = "<!-- END GENERATED DEVELOPMENT TASK BOARD -->"
 
 
 def parse_frontmatter(text):
@@ -229,34 +240,76 @@ def render_board(tasks, config, today):
     return style + '<div class="ltb-board">' + "".join(cols_html) + "</div>"
 
 
+def splice_generated_section(original_text, generated_block):
+    """Replace only the text between BEGIN_MARKER and END_MARKER in
+    original_text with generated_block. Raises ValueError (never writes
+    anything) if the markers are missing, duplicated, or out of order."""
+    begin_count = original_text.count(BEGIN_MARKER)
+    end_count = original_text.count(END_MARKER)
+
+    if begin_count == 0 or end_count == 0:
+        raise ValueError(
+            f"{TARGET_PATH}: missing generated-section marker(s). "
+            f"Found {begin_count} '{BEGIN_MARKER}' and {end_count} '{END_MARKER}'. "
+            "Refusing to write — add both markers to the file by hand first."
+        )
+    if begin_count > 1 or end_count > 1:
+        raise ValueError(
+            f"{TARGET_PATH}: duplicate generated-section marker(s). "
+            f"Found {begin_count} '{BEGIN_MARKER}' and {end_count} '{END_MARKER}'. "
+            "Refusing to write — there must be exactly one of each."
+        )
+
+    begin_idx = original_text.index(BEGIN_MARKER)
+    end_idx = original_text.index(END_MARKER)
+    if end_idx < begin_idx:
+        raise ValueError(
+            f"{TARGET_PATH}: END marker appears before BEGIN marker. "
+            "Refusing to write — check the marker order."
+        )
+
+    before = original_text[: begin_idx + len(BEGIN_MARKER)]
+    after = original_text[end_idx:]
+    return before + "\n" + generated_block + "\n" + after
+
+
 def main():
     config = load_tasknotes_config(TASKNOTES_CONFIG)
     tasks = load_tasks(TASKS_DIR, config["task_tag"])
     today = date.today()
     board_html = render_board(tasks, config, today)
-
     generated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
-    note = f'''---
-tags: [orra-erp, project-management, kanban]
-aliases: [Live Task Board, Kanban Snapshot, Page 20]
-Up: [[00 Overview]]
----
 
-# Live Task Board
+    generated_block = (
+        f"*Last generated {generated_at}, from `TaskNotes/Tasks/*.md` "
+        f"({len(tasks)} tasks), grouped and colored per "
+        "`.obsidian/plugins/tasknotes/data.json`. This block is rewritten on "
+        "every push by `scripts/build_task_board.py` — do not hand-edit it; "
+        "edit the task notes in Obsidian instead.*\n"
+        f"{board_html}"
+    )
 
-> [!summary] What this note is
-> A read-only snapshot of the TaskNotes Kanban board kept in Obsidian ([[kanban-default]]), regenerated automatically every time this wiki is pushed to GitHub. It shows where things stood as of the last push — **{generated_at}** — not live, and visitors can't move cards here; to change the board itself, use Obsidian.
+    if not os.path.exists(TARGET_PATH):
+        print(f"error: {TARGET_PATH} does not exist", file=sys.stderr)
+        sys.exit(1)
 
-{board_html}
+    with open(TARGET_PATH, encoding="utf-8") as f:
+        original_text = f.read()
 
----
+    try:
+        new_text = splice_generated_section(original_text, generated_block)
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        sys.exit(1)
 
-*Auto-generated by `scripts/build_task_board.py`, run as a step in the deploy workflow before each Quartz build. Source: `TaskNotes/Tasks/*.md`, grouped and colored per `.obsidian/plugins/tasknotes/data.json`. Do not hand-edit this note — edits are overwritten on the next push.*
-'''
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(note)
-    print(f"Wrote {OUTPUT_PATH} ({len(tasks)} tasks across {len(config['statuses'])} columns)")
+    with open(TARGET_PATH, "w", encoding="utf-8") as f:
+        f.write(new_text)
+
+    changed = " (unchanged)" if new_text == original_text else ""
+    print(
+        f"Updated generated section in {TARGET_PATH} "
+        f"({len(tasks)} tasks across {len(config['statuses'])} columns){changed}"
+    )
 
 
 if __name__ == "__main__":

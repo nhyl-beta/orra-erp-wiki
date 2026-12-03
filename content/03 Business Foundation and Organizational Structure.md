@@ -24,7 +24,7 @@ Orra ERP is a cloud-based construction operations and management system for **Or
 **Two codebases exist and must never be mixed:**
 | | Thesis: EasyConstruct | Client: Orra-ERP (this wiki) |
 |---|---|---|
-| Repo | `nhyl-beta/EasyConstruct` / `construction-system-easyconstruct` (`thesis-final` + staging/test) | `nhyl-beta/orra-erp`, local `C:\Users\nhylc\Dev\OrraERP\orra-erp` |
+| Repo | `nhyl-beta/EasyConstruct` / `construction-system-easyconstruct` (`thesis-final` + staging/test) | `nhyl-beta/orra-erp` |
 | Purpose | Capstone submission, fixed 10 role modules | Real use at ORRA; roles driven by interviews, not fixed |
 | Hosting | Cloudflare Pages + Render + Neon + Filebase | Cloudflare Pages + Render + Neon, with an own-server option |
 

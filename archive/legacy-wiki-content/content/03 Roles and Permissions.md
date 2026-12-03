@@ -11,7 +11,7 @@ Up: [[00 Overview]]
 - **Admin and HR are explicitly not merged** in the backend — every Workforce-module route gates them separately.
 - Permissions are **not stored as database rows**. They are route- and UI-level checks in code (`apps/web/src/config/{role-resources,can,route-access,sidebar-nav}.ts`, `apps/web/src/hooks/use-can.ts`, and the API's own per-route authorization). Changing who can do what currently needs a code change and redeploy, not a database edit — the "roles as data, no redeploy" idea below was never built.
 - Document access uses a **fixed 4-type deny-list** (NOA, Contract, NTP, restricted-legal) blocked for Consultant, Engineer and Site Personnel — not the per-module confidentiality grant (`G`) cells shown in the table below. See [[05 Documents and Confidentiality]].
-- One real gap, still open: `POST /documents` has no role gate at all in the API (tracked as DEC-13 in the repo's open-decisions register) — unlike every other route, which is gated.
+- One real gap, still open, tracked as **DEC-13** in the repo's open-decisions register — detail intentionally not published here; see [[15 Open Decisions and Confirmation Register]].
 - The authoritative, current role-by-module permission mapping lives in the code repo at `refactor-notes/wp7-14-permission-matrix.md`, not in this note. This vault note is kept below as a historical record of what was proposed before the client interviews, not as a current reference.
 
 ## Original proposal (pre-interview, 21 Nov 2026 — historical, not built as described)

@@ -51,8 +51,8 @@ No pointer range (reference page).
 - **Webhook** — a server-to-server HTTP callback triggered automatically when an event occurs (e.g. a notification service calling out on a new approval).
 - **Workflow template** — a predefined, reusable sequence of approval/review steps; discussed as a **Recommended** future capability, not shipped generically today.
 - **Break-glass role** — an emergency-access pattern (temporary elevated permissions with audit logging) discussed as a **Recommended** safeguard, not a shipped mechanism.
-- **Quartz** — the static-site generator that publishes this Obsidian vault to `https://nhyl-beta.github.io/orra-erp-wiki/`. See [[15 Deploy Wiki to GitHub Pages]] (archived).
-- **JSON Canvas** — the open file format behind Obsidian's `.canvas` files (used by `System Flowchart.canvas`).
+- **Quartz** — the static-site generator that publishes this Obsidian vault to `https://nhyl-beta.github.io/orra-erp-wiki/`. See [[13 Technical Architecture, Hosting and Integrations]].
+- **JSON Canvas** — the open file format behind Obsidian's `.canvas` files. This wiki no longer publishes any `.canvas` file on-site; the two that existed (`System Flowchart.canvas`, `Orra-ERP Mind Map.canvas`) were retired to `archive/legacy-wiki-content/content/` on 2026-12-04, superseded respectively by [[02 System Flowchart]] and the 00-16 page structure.
 - **Gate** (in a workflow sense) — a mandatory checkpoint a record must pass before moving to the next lifecycle stage; see [[15 Open Decisions and Confirmation Register]] §12.11 for the hard-gate-vs-conditional-gate open decision.
 - **Advisory signal** — a non-blocking dashboard indicator (e.g. "budget trending over") that flags a condition without stopping a workflow; part of the Recommended decision-support direction in [[11 AI Assistance and Decision Support]].
 

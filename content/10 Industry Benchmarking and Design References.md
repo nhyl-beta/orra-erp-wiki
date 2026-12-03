@@ -50,4 +50,4 @@ The current, shipped direction is **Board-as-Home** (three information levels, o
 ## Related pages and sources
 [[08 UI-UX Design and Navigation]] · [[01 Task View]] · [[05 Technical and Document Workflows]]
 
-Deeper platform-by-platform notes from the original benchmarking pass are preserved in the archive (`archive/legacy-wiki-content/16 Platform Benchmarking (Procore, Monday, Payroll).md`) for anyone who wants the full original detail; this page distills the parts that actually inform current Orra-ERP decisions.
+Deeper platform-by-platform notes from the original benchmarking pass are preserved in the archive (`archive/legacy-wiki-content/content/16 Platform Benchmarking (Procore, Monday, Payroll).md`) for anyone who wants the full original detail; this page distills the parts that actually inform current Orra-ERP decisions.

@@ -32,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate task board snapshot
+      - name: Splice task board snapshot into 01 Task View.md
         run: python3 scripts/build_task_board.py .
 
       - name: Build Quartz

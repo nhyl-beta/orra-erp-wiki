@@ -28,7 +28,7 @@ In scope: project-centered operations, technical/document workflows, procurement
 ## Two codebases — do not confuse them
 There are two separate repositories and two separate products, and this wiki is only about the second one:
 - **EasyConstruct** (thesis build) — `nhyl-beta/EasyConstruct` / `construction-system-easyconstruct`, academic capstone version.
-- **Orra-ERP** (client build, this wiki) — `nhyl-beta/orra-erp`, local copy `C:\Users\nhylc\Dev\OrraERP\orra-erp`, due first week of December 2026.
+- **Orra-ERP** (client build, this wiki) — `nhyl-beta/orra-erp`, due first week of December 2026.
 See [[03 Business Foundation and Organizational Structure]] §1.1. Technical claims sourced from the thesis repo are marked as such throughout this wiki (notably in [[13 Technical Architecture, Hosting and Integrations]]) and must not be assumed true of Orra-ERP without checking the actual client repo.
 
 ## The main organizational roles

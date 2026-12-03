@@ -69,3 +69,110 @@ This is the part of "Task View" that genuinely exists today, in this vault — i
 - **This page must not be hand-edited for its task-board content** — edits to task data must go through TaskNotes in Obsidian itself; the generator overwrites any manual edit on the next push. (This restructuring did not touch the generator or the underlying TaskNotes files — only retired the separately-numbered page wrapper.)
 
 Do not read this generated snapshot as evidence of Orra-ERP application progress — it describes the wiki/documentation team's own backlog, built from whatever the team has tagged `task` in Obsidian, not from the `orra-erp` repository's commit or WP7 history. For that, see `refactor-notes/wp7-progress.md` in the code repository.
+
+### Generated snapshot (do not hand-edit below this line)
+Everything between the markers below is written by `scripts/build_task_board.py` on every push and overwritten on the next run. Nothing above this heading is touched by the generator.
+
+<!-- BEGIN GENERATED DEVELOPMENT TASK BOARD -->
+*Last generated 2026-12-04 01:23, from `TaskNotes/Tasks/*.md` (9 tasks), grouped and colored per `.obsidian/plugins/tasknotes/data.json`. This block is rewritten on every push by `scripts/build_task_board.py` — do not hand-edit it; edit the task notes in Obsidian instead.*
+
+<style>
+.ltb-board { display: flex; gap: 0.9rem; overflow-x: auto; padding: 0.25rem 0 1rem 0; }
+.ltb-col { flex: 0 0 260px; background: var(--lightgray); border-radius: 8px; padding: 0.6rem; }
+.ltb-col-header { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.35rem; }
+.ltb-col-count { color: var(--gray); font-weight: 400; font-size: 0.85rem; }
+.ltb-col-icon { font-size: 0.8rem; }
+.ltb-col-body { display: flex; flex-direction: column; gap: 0.5rem; }
+.ltb-card { background: var(--light); border-left: 4px solid var(--gray); border-radius: 4px; padding: 0.5rem 0.6rem; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+.ltb-card-title { font-size: 0.88rem; font-weight: 500; display: flex; align-items: flex-start; gap: 0.35rem; }
+.ltb-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-top: 0.4rem; flex: 0 0 auto; }
+.ltb-card-meta { margin-top: 0.35rem; font-size: 0.78rem; color: var(--darkgray); display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.ltb-date { opacity: 0.85; }
+.ltb-arrow { opacity: 0.5; font-size: 0.7rem; }
+.ltb-tag { background: var(--highlight); border-radius: 3px; padding: 0.05rem 0.35rem; }
+.ltb-empty { color: var(--gray); font-size: 0.82rem; font-style: italic; }
+</style>
+<div class="ltb-board">
+    <div class="ltb-col">
+      <div class="ltb-col-header" style="color:#808080">
+        <span class="ltb-col-icon">&#9676;</span>
+        None <span class="ltb-col-count">(1)</span>
+      </div>
+      <div class="ltb-col-body">
+      <div class="ltb-card" style="border-left-color: #808080">
+        <div class="ltb-card-title">
+          <span class="ltb-dot" style="background:#808080"></span>Integration Documentation for implementing on ORRA
+        </div>
+        <div class="ltb-card-meta"><span class="ltb-date">4 days ago (overdue)</span></div>
+      </div></div>
+    </div>
+    <div class="ltb-col">
+      <div class="ltb-col-header" style="color:#808080">
+        <span class="ltb-col-icon">&#9675;</span>
+        Open <span class="ltb-col-count">(6)</span>
+      </div>
+      <div class="ltb-col-body">
+      <div class="ltb-card" style="border-left-color: #808080">
+        <div class="ltb-card-title">
+          <span class="ltb-dot" style="background:#808080"></span>2nd login authentication thru gmail/email methods
+        </div>
+        <div class="ltb-card-meta"><span class="ltb-date">4 days ago (overdue)</span><span class="ltb-arrow">&#9656;</span><span class="ltb-date">3 days ago (overdue)</span><span class="ltb-tag">#programmer</span></div>
+      </div>
+      <div class="ltb-card" style="border-left-color: #808080">
+        <div class="ltb-card-title">
+          <span class="ltb-dot" style="background:#808080"></span>Detailed flow chart of the business process for development
+        </div>
+        <div class="ltb-card-meta"><span class="ltb-date">4 days ago (overdue)</span><span class="ltb-arrow">&#9656;</span><span class="ltb-date">3 days ago (overdue)</span><span class="ltb-tag">#quality-assurance</span></div>
+      </div>
+      <div class="ltb-card" style="border-left-color: #ff8800">
+        <div class="ltb-card-title">
+          <span class="ltb-dot" style="background:#ff8800"></span>Integrate Google Drive into the system
+        </div>
+        <div class="ltb-card-meta"><span class="ltb-date">4 days ago (overdue)</span><span class="ltb-arrow">&#9656;</span><span class="ltb-date">2 days ago (overdue)</span><span class="ltb-tag">#programmer</span></div>
+      </div>
+      <div class="ltb-card" style="border-left-color: #808080">
+        <div class="ltb-card-title">
+          <span class="ltb-dot" style="background:#808080"></span>Detailed flow of the business process of ORRA
+        </div>
+        <div class="ltb-card-meta"><span class="ltb-date">4 days ago (overdue)</span><span class="ltb-arrow">&#9656;</span><span class="ltb-date">2 days ago (overdue)</span><span class="ltb-tag">#quality-assurance</span><span class="ltb-tag">#system-anaylst</span></div>
+      </div>
+      <div class="ltb-card" style="border-left-color: #808080">
+        <div class="ltb-card-title">
+          <span class="ltb-dot" style="background:#808080"></span>Refactoring of roles and their specific interaction
+        </div>
+        <div class="ltb-card-meta"><span class="ltb-date">4 days ago (overdue)</span><span class="ltb-arrow">&#9656;</span><span class="ltb-date">Tomorrow</span><span class="ltb-tag">#programmer</span></div>
+      </div>
+      <div class="ltb-card" style="border-left-color: #ff8800">
+        <div class="ltb-card-title">
+          <span class="ltb-dot" style="background:#ff8800"></span>Security Pentesting for the entire system
+        </div>
+        <div class="ltb-card-meta"><span class="ltb-date">4 days ago (overdue)</span><span class="ltb-arrow">&#9656;</span><span class="ltb-date">Today</span><span class="ltb-tag">#programmer</span><span class="ltb-tag">#system-anaylst</span></div>
+      </div></div>
+    </div>
+    <div class="ltb-col">
+      <div class="ltb-col-header" style="color:#0066cc">
+        <span class="ltb-col-icon">&#9679;</span>
+        In progress <span class="ltb-col-count">(2)</span>
+      </div>
+      <div class="ltb-col-body">
+      <div class="ltb-card" style="border-left-color: #808080">
+        <div class="ltb-card-title">
+          <span class="ltb-dot" style="background:#808080"></span>Deployment of ORRA SaaS(ERP)
+        </div>
+        <div class="ltb-card-meta"><span class="ltb-date">4 days ago (overdue)</span><span class="ltb-arrow">&#9656;</span><span class="ltb-date">3 days ago (overdue)</span><span class="ltb-tag">#programmer</span></div>
+      </div>
+      <div class="ltb-card" style="border-left-color: #808080">
+        <div class="ltb-card-title">
+          <span class="ltb-dot" style="background:#808080"></span>UI/UX interface must be finished
+        </div>
+        <div class="ltb-card-meta"><span class="ltb-date">4 days ago (overdue)</span><span class="ltb-arrow">&#9656;</span><span class="ltb-date">3 days ago (overdue)</span></div>
+      </div></div>
+    </div>
+    <div class="ltb-col">
+      <div class="ltb-col-header" style="color:#00aa00">
+        <span class="ltb-col-icon">&#10003;</span>
+        Done <span class="ltb-col-count">(0)</span>
+      </div>
+      <div class="ltb-col-body"><div class="ltb-empty">No tasks</div></div>
+    </div></div>
+<!-- END GENERATED DEVELOPMENT TASK BOARD -->

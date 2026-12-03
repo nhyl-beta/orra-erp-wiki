@@ -1,7 +1,7 @@
 ---
 tags: [orra-erp, project-management, kanban]
 aliases: [Live Task Board, Kanban Snapshot, Page 20]
-Up: [[00 Start Here]]
+Up: [[00 Overview]]
 ---
 
 # Live Task Board

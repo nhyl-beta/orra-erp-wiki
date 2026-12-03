@@ -1,12 +1,9 @@
 ---
-tags: [orra-erp, repo]
+title: 12 Repo and Working Rules (moved)
+tags: [orra-erp, archived]
 ---
-# Repo and Working Rules
-Up: [[00 Overview]]
 
-- Client repo: `https://github.com/nhyl-beta/orra-erp.git` (separate from the thesis repo, decided).
-- Local copy: `C:\Users\nhylc\Dev\OrraERP`.
-- Thesis work continues on `thesis-final` (+ `thesis-final-staging`, `thesis-final-test`), updated by PR from staging.
-- **Repo hygiene:** personal notes (docs, .claude, changelog, scratch) stay local and uncommitted; only real project docs (architecture, adr, setup, test accounts) are tracked.
-- Architecture is inherited from the thesis monorepo: npm workspaces, `apps/web` (React + Refine), `apps/api` (Express + Drizzle), API modules with repository → service → controller → routes, cross-module imports only through each module's `index.ts`. See the thesis wiki *Monorepo Structure* and *Backend Layering*.
-- Work in half-day pieces; small, finishable changes.
+> [!warning] This page has moved
+> As part of the 4 Dec 2026 wiki restructuring, this page's content was consolidated into **[[14 Implementation, Testing and Development Standards]]** (§11.9) and is no longer maintained at this location.
+>
+> The original, unmodified text of this page is preserved for the record in `archive/legacy-wiki-content/content/` at the repository root (outside the published site). See [[00 Overview]] for the full new navigation, or [[15 Open Decisions and Confirmation Register]] for anything here that was still open.
